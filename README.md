@@ -14,6 +14,7 @@ Hydrogen-rich polymers such as polyethylene are good shields against neutrons an
 | `src/polyshield/` | Version 2 code |
 | `results/` | Generated numbers, totals only |
 | `scripts/` | Rebuilds the NIST table |
+| `DOWNLOADS.md` | Large files fetched for the project, and which are safe to delete |
 | `audit/` | Script and results behind AUDIT.md |
 | `tests/` | Tests |
 | `archive_v1/` | Version 1, unchanged |

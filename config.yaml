@@ -3,13 +3,14 @@
 
 data:
   # Local datasets, not in the repo. Override with the POLYSHIELD_DATA variable.
-  root: ../UsedDatasets
-  v1_table: ../DevelopedData/PI1M_Tg_MAC.csv
+  root: ../data/UsedDatasets
+  v1_table: ../data/DevelopedData/PI1M_Tg_MAC.csv
   polyinfo: Tg_SMILES_class_pid_polyinfo_median.csv   # restricted by NIMS, never commit
   bicerano: Bicerano_bigsmiles.csv                    # Tg in kelvin
   jcim: JCIM_sup_bigsmiles.csv                        # outside check only, not training
   pi1m: PI1M.csv
   pi1m_mf1: PI1M_MF_1.csv                             # source of the v1 model-made Tg labels
+  downloads: ../downloads                             # large fetched files, listed in DOWNLOADS.md
   local_dir: local                                    # caches and weights, git-ignored
 
 goal:
