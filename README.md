@@ -12,6 +12,8 @@ Hydrogen-rich polymers such as polyethylene are good shields against neutrons an
 |---|---|
 | `config.yaml` | Every setting, in one place |
 | `src/polyshield/` | Version 2 code |
+| `results/` | Generated numbers, totals only |
+| `scripts/` | Rebuilds the NIST table |
 | `audit/` | Script and results behind AUDIT.md |
 | `tests/` | Tests |
 | `archive_v1/` | Version 1, unchanged |
@@ -25,10 +27,11 @@ uv sync
 uv run pytest
 ```
 
-The audit also needs the datasets, which are not in this repository. Put them in the folders named in `config.yaml`, then run:
+The steps below also need the datasets, which are not in this repository. Put them in the folders named in `config.yaml`, then run:
 
 ```bash
-uv run python audit/reproduce_v1.py
+uv run python audit/reproduce_v1.py      # recheck version 1
+uv run python -m polyshield.measured     # build the measured Tg table
 ```
 
 PolyInfo data cannot be shared here because its terms do not allow it. Request access from [NIMS](https://polymer.nims.go.jp/).

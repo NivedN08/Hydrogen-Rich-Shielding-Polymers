@@ -18,6 +18,13 @@ goal:
   # Secondary target. A proxy for radiation tolerance, not a damage measurement.
   aromatic_atom_fraction_min: 0.20
 
+measured_tg:
+  # A polymer is dropped if its reported values differ by more than this.
+  max_disagreement_c: 40.0
+  # Rules for values that are probably not a real Tg (see measured.py).
+  implausible_above_c: 150.0
+  polyacetylene_reporting_limit_c: 200.0
+
 shielding:
   photon_energies_kev: [60, 100, 662, 1250]
 

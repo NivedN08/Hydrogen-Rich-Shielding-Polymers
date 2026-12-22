@@ -1,0 +1,21 @@
+{
+  "rows_read": 7512,
+  "rows_with_isotope_labels_dropped": 13,
+  "rows_not_linear_dropped": 4,
+  "distinct_polymers": 7211,
+  "polymers_reported_more_than_once": 272,
+  "polymers_dropped_for_disagreement": 13,
+  "polymers_kept": 7198,
+  "dropped_by_quality_rule": {
+    "charged unit with its counter-ion missing, so the formula is wrong": 15,
+    "polyacetylene at exactly the reporting limit, Tg probably not observed": 14,
+    "flexible chain without rings, value is probably a melting point": 8
+  },
+  "flagged_to_check": 60,
+  "polymers_used": 7161,
+  "meeting_goal_before_quality_rules": 44,
+  "meeting_goal": 32,
+  "meeting_goal_and_flagged_to_check": 8,
+  "meeting_goal_and_aromatic": 18,
+  "correlation_hydrogen_vs_tg": -0.5762668734785862
+}
