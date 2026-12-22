@@ -2,7 +2,7 @@
 
 Version 1 of this project claimed to design radiation-resistant polymers with a closed-loop generative model. Rechecking its data, code and logs showed that its main results do not hold. This page lists each problem, the evidence and what version 2 does about it.
 
-**Please do not use the version 1 `MAC` or `Tg` columns, or cite its three lead polymers.**
+**Please do not use the version 1 `MAC` or `Tg` columns, or cite its three lead polymers.** This includes `PI1M_Tg_MAC.csv` in the [Zenodo release](https://zenodo.org/records/17033425).
 
 Every number below comes from [`audit/reproduce_v1.py`](audit/reproduce_v1.py), which writes [`audit/results.json`](audit/results.json). The version 1 files are kept unchanged in [`archive_v1/`](archive_v1) and under the git tag `v1`.
 
