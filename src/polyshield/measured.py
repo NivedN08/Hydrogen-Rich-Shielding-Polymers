@@ -59,6 +59,15 @@ def merge(rows, max_disagreement):
 
 
 LONG_ALKYL = Chem.MolFromSmarts("[CH2]" * 10)
+NORBORNANE = Chem.MolFromSmarts("[#6]1~[#6]~[#6]2~[#6]~[#6]~[#6]1~[#6]2")
+
+
+def is_polynorbornene(smiles):
+    """True if the main chain runs through a norbornane ring (addition polynorbornene)."""
+    mol = Chem.MolFromSmiles(smiles)
+    ends = [a.GetIdx() for a in mol.GetAtoms() if a.GetAtomicNum() == 0]
+    path = set(Chem.GetShortestPath(mol, *ends))
+    return any(len(path & set(m)) >= 2 for m in mol.GetSubstructMatches(NORBORNANE, uniquify=False))
 
 
 def quality(smiles, tg_c, settings):
@@ -106,6 +115,9 @@ def build():
     counts["meeting_goal_before_quality_rules"] = int(hits.sum())
     counts["meeting_goal"] = int((hits & kept).sum())
     counts["meeting_goal_and_flagged_to_check"] = int((hits & (table.quality == "check")).sum())
+    reliable = table[hits & (table.quality == "ok")]
+    counts["meeting_goal_not_flagged"] = len(reliable)
+    counts["meeting_goal_not_flagged_polynorbornene"] = int(reliable.smiles.map(is_polynorbornene).sum())
     counts["meeting_goal_and_aromatic"] = int((hits & kept & aromatic).sum())
     counts["correlation_hydrogen_vs_tg"] = float(
         table[kept].hydrogen_mass_fraction.corr(table[kept].tg_c))

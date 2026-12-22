@@ -9,7 +9,6 @@ dependencies = [
     "pandas",
     "scipy",
     "scikit-learn",
-    "lightgbm",
     "rdkit",
     "xraylib",
     "torch",

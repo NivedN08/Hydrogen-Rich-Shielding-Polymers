@@ -24,7 +24,7 @@ curl -L -o ../downloads/ORNL-1843_neutron_removal_1955.pdf https://www.osti.gov/
 | Folder | Size | Safe to delete? |
 |---|---|---|
 | `repo/.venv/` | about 950 MB | Yes. `uv sync` rebuilds it |
-| `repo/local/` | about 25 MB now, more once models are trained | Not without checking. It will hold trained models |
+| `repo/local/` | about 520 MB, more once the generator is trained | Mostly. `measured_tg.csv`, `tg_*` and `models/` can be rebuilt with the steps in the README, which take about an hour. Keep `polyinfo_values_to_check.csv`, which holds hand-checked notes |
 | `data/` | about 490 MB | No. The code reads these files, and PolyInfo needs an account to download |
 
 NIST values were read from web pages, so there is no file to keep. `scripts/fetch_xcom.py` fetches them again.

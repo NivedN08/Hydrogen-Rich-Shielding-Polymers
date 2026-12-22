@@ -29,6 +29,18 @@ measured_tg:
 shielding:
   photon_energies_kev: [60, 100, 662, 1250]
 
+tg_model:
+  # Default-style settings, not tuned for accuracy. Boosting was made coarser once, for speed.
+  fingerprint_radius: 3
+  fingerprint_bits: 4096
+  folds: 5
+  forest_v1: {n_estimators: 500, max_depth: 20, min_samples_leaf: 2, min_samples_split: 6}   # v1's final settings
+  boosting: {max_iter: 500, learning_rate: 0.06, max_leaf_nodes: 31, min_samples_leaf: 5,
+             max_features: 0.2, max_bins: 32, early_stopping: false}
+  gaussian_process_tuning_rows: 1500    # rows used to fit the kernel settings, from training data only
+  use_flagged_values: false             # leave doubtful Tg values (measured.py) out of the steering and judge models
+  halves_similarity: 0.7                # no judge polymer is this similar to any steering polymer
+
 # The one list of 17 descriptors. Used only to compare against the v1 model type.
 descriptors_v1:
   [MolWt, ExactMolWt, HeavyAtomMolWt, MolLogP, TPSA, NumHAcceptors, NumHDonors,

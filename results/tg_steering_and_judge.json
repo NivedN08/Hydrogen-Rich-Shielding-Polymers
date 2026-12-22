@@ -1,0 +1,52 @@
+{
+  "steering_polymers": 3551,
+  "judge_polymers": 3550,
+  "goal_polymers_in_each_half": [
+    12,
+    12
+  ],
+  "highest_similarity_across_halves": 0.6999999284744263,
+  "judge_candidates": {
+    "gaussian": {
+      "mae": 28.633884345549312,
+      "error_correlation_with_steering": 0.796251315072714
+    },
+    "boosting": {
+      "mae": 30.7397814640882,
+      "error_correlation_with_steering": 0.7291926325233306
+    }
+  },
+  "judge_type": "boosting",
+  "steering_tested_on_judge_half": {
+    "polymers": 3550,
+    "mae": 27.057399041840995,
+    "rmse": 39.12944597164329,
+    "bias": 1.5116654694220466,
+    "r2": 0.8760591362252554,
+    "hits": {
+      "hydrogen_rich": 666,
+      "hydrogen_rich_mae": 27.967839259209313,
+      "passing": 12,
+      "predicted_to_pass": 7,
+      "correct": 5,
+      "passing_mae": 47.85276674986549,
+      "passing_bias": -47.303720826609265
+    }
+  },
+  "judge_tested_on_steering_half": {
+    "polymers": 3551,
+    "mae": 28.95101488131365,
+    "rmse": 40.81724559652207,
+    "bias": -1.84512317570248,
+    "r2": 0.8704428602389729,
+    "hits": {
+      "hydrogen_rich": 552,
+      "hydrogen_rich_mae": 29.209532795613626,
+      "passing": 12,
+      "predicted_to_pass": 5,
+      "correct": 3,
+      "passing_mae": 91.79458264031099,
+      "passing_bias": -84.5101541802515
+    }
+  }
+}

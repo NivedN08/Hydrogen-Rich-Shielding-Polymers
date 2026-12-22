@@ -50,3 +50,14 @@ def test_isotopes_and_branched_units_are_dropped_and_counted():
 def test_quality_rules(smiles, tg_c, verdict):
     settings = {"implausible_above_c": 150.0, "polyacetylene_reporting_limit_c": 200.0}
     assert measured.quality(smiles, tg_c, settings)[0] == verdict
+
+
+@pytest.mark.parametrize("smiles, expected", [
+    ("*C1C2CCC(C2)C1*", True),                       # addition polynorbornene
+    ("*C1CC2CC1C(*)C2CCCC", True),                   # butyl version, cut elsewhere
+    ("*/C=C/C1CC(*)CC1", False),                     # ring-opened, so no norbornane is left
+    ("*CC(*)(C)C(=O)OC1CC2CCC1C2", False),           # norbornane only in the side group
+    ("*C1CCC(*)CC1", False),
+])
+def test_polynorbornene(smiles, expected):
+    assert measured.is_polynorbornene(smiles) == expected

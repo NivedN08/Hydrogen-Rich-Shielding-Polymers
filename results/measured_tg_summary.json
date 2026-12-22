@@ -16,6 +16,8 @@
   "meeting_goal_before_quality_rules": 44,
   "meeting_goal": 32,
   "meeting_goal_and_flagged_to_check": 8,
+  "meeting_goal_not_flagged": 24,
+  "meeting_goal_not_flagged_polynorbornene": 9,
   "meeting_goal_and_aromatic": 18,
   "correlation_hydrogen_vs_tg": -0.5762668734785862
 }

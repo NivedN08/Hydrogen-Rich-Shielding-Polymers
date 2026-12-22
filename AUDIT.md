@@ -72,10 +72,10 @@ The counts of 8,752 valid, 8,123 unique and 426 clusters are withdrawn along wit
 
 ## What version 2 improves
 
-Items 1 and 3 are done. The others are in progress.
+Items 1 to 3 are done. The others are in progress.
 
 1. Shielding is calculated from the chemical formula, including hydrogen. No model is involved.
-2. The Tg model will be trained on measured values only, and tested on polymer families it has not seen.
+2. The Tg model is trained on measured values only, and tested on polymer families it has not seen. See [TG_MODEL.md](TG_MODEL.md).
 3. The goal is heat-resistant, hydrogen-rich polymers. Version 2 makes no claim of radiation resistance.
 4. The generator will be compared with random picks, simpler versions of itself, a genetic algorithm and direct screening of PI1M.
 5. Hit rates will count every string sampled, including invalid ones and repeats, in run order and over several seeds.
