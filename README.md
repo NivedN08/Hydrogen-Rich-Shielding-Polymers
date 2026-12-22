@@ -1,0 +1,38 @@
+# Heat-resistant, hydrogen-rich polymers for radiation shielding
+
+**Question:** can a generative model find polymers with a better balance of hydrogen content and heat resistance than screening existing ones?
+
+Hydrogen-rich polymers such as polyethylene are good shields against neutrons and space radiation, but most soften at low temperatures. Polymers with more hydrogen tend to have a lower glass transition temperature (Tg), so the two goals compete.
+
+> **Status:** version 2 is in progress and has no results yet. Version 1 had serious errors and should not be used. See [AUDIT.md](AUDIT.md).
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `config.yaml` | Every setting, in one place |
+| `src/polyshield/` | Version 2 code |
+| `audit/` | Script and results behind AUDIT.md |
+| `tests/` | Tests |
+| `archive_v1/` | Version 1, unchanged |
+
+## Setup
+
+Needs [uv](https://docs.astral.sh/uv/) and Python 3.12.
+
+```bash
+uv sync
+uv run pytest
+```
+
+The audit also needs the datasets, which are not in this repository. Put them in the folders named in `config.yaml`, then run:
+
+```bash
+uv run python audit/reproduce_v1.py
+```
+
+PolyInfo data cannot be shared here because its terms do not allow it. Request access from [NIMS](https://polymer.nims.go.jp/).
+
+## Author
+
+Nived Nandakumar
