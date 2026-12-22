@@ -1,0 +1,40 @@
+# Every setting used by the code, README and paper lives here, once.
+# Goal thresholds were fixed before any v2 generator was trained.
+
+data:
+  # Local datasets, not in the repo. Override with the POLYSHIELD_DATA variable.
+  root: ../UsedDatasets
+  v1_table: ../DevelopedData/PI1M_Tg_MAC.csv
+  polyinfo: Tg_SMILES_class_pid_polyinfo_median.csv   # restricted by NIMS, never commit
+  bicerano: Bicerano_bigsmiles.csv                    # Tg in kelvin
+  jcim: JCIM_sup_bigsmiles.csv                        # outside check only, not training
+  pi1m: PI1M.csv
+  pi1m_mf1: PI1M_MF_1.csv                             # source of the v1 model-made Tg labels
+  local_dir: local                                    # caches and weights, git-ignored
+
+goal:
+  hydrogen_mass_fraction_min: 0.08
+  tg_min_c: 200.0
+  # Secondary target. A proxy for radiation tolerance, not a damage measurement.
+  aromatic_atom_fraction_min: 0.20
+
+shielding:
+  photon_energies_kev: [60, 100, 662, 1250]
+
+# The one list of 17 descriptors. Used only to compare against the v1 model type.
+descriptors_v1:
+  [MolWt, ExactMolWt, HeavyAtomMolWt, MolLogP, TPSA, NumHAcceptors, NumHDonors,
+   NumRings, FractionCSP3, LabuteASA, BalabanJ, BertzCT, Chi0v, Chi1n, Kappa1,
+   Kappa2, NumHeavyAtoms]
+
+loop:
+  rounds: 10
+  samples_per_round: 2000
+  arms: [random_pi1m, generator_plain, conditioning, loop, conditioning_loop, genetic]
+
+diversity:
+  fingerprint_radius: 2
+  fingerprint_bits: 2048
+  butina_distance_cutoff: 0.4   # Tanimoto distance, so clusters share similarity >= 0.6
+
+seeds: [0, 1, 2]

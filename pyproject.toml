@@ -1,0 +1,33 @@
+[project]
+name = "polyshield"
+version = "2.0.0.dev0"
+description = "Heat-resistant, hydrogen-rich polymers for radiation shielding: generative design versus screening"
+authors = [{ name = "Nived Nandakumar" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "lightgbm",
+    "rdkit",
+    "xraylib",
+    "torch",
+    "pyyaml",
+    "matplotlib",
+    "joblib",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/polyshield"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["data: needs the local datasets, which are not in the repo"]
