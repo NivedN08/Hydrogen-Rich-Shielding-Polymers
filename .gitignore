@@ -3,3 +3,7 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.venv/
+.pytest_cache/
+# Local only: restricted data, caches and model weights
+local/
