@@ -29,6 +29,8 @@ Every number below comes from [`audit/reproduce_v1.py`](audit/reproduce_v1.py), 
 - As stored, 4.3% of rows reach the 0.0569 cutoff. With hydrogen, 97.0% do, so the cutoff selects nothing.
 - With hydrogen, MAC at 1.25 MeV mostly tracks hydrogen content (correlation 0.97). Only 0.13% of rows match or beat polyethylene.
 
+**Two elemental values were also wrong.** The other 24 of 26 match NIST exactly, but phosphorus was entered as 0.05150 (NIST: 0.05515) and tellurium as 0.04822 (NIST: 0.04882). This affected 34,273 rows.
+
 **The leads shield poorly.** Using a separate library (xraylib), with the share of the dataset that scores lower:
 
 | | 100 keV | 662 keV |

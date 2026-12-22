@@ -16,6 +16,20 @@
     "percent_of_rows_at_or_above_polyethylene": 0.13019969391650904,
     "correlation_hydrogen_fraction_vs_tg_label": -0.5456662496283484
   },
+  "elemental_values": {
+    "elements": 26,
+    "wrong": {
+      "P": {
+        "v1": 0.0515,
+        "nist": 0.05515
+      },
+      "Te": {
+        "v1": 0.04822,
+        "nist": 0.04882
+      }
+    },
+    "rows_containing_a_wrong_element": 34273
+  },
   "leads_shielding": {
     "100_kev": {
       "polyethylene": 0.17191556450139225,

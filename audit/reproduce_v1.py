@@ -136,6 +136,20 @@ def check_mac(table, ok, heavy, full):
     }
 
 
+def check_elemental_values(full):
+    """Compare v1's typed-in elemental values with NIST XCOM."""
+    nist = pd.read_csv(config.ROOT / "src/polyshield/data/nist_xcom.csv", keep_default_na=False)
+    nist = nist.set_index("symbol").kev_1250_without_coherent
+    wrong = {e: {"v1": V1_MAC[e], "nist": float(nist[e])}
+             for e in ELEMENTS if abs(V1_MAC[e] - nist[e]) > 5e-6}
+    return {
+        "elements": len(ELEMENTS),
+        "wrong": wrong,
+        "rows_containing_a_wrong_element": int(
+            (full[:, [INDEX[e] for e in wrong]] > 0).any(axis=1).sum()),
+    }
+
+
 def check_leads(full):
     """Rank the three leads against the dataset using an independent library."""
     out = {}
@@ -357,6 +371,7 @@ def main():
     tg_labels = check_tg_labels(table)
     results = {
         "mac_labels": check_mac(table, ok, heavy, full),
+        "elemental_values": check_elemental_values(full),
         "leads_shielding": check_leads(full),
         "tg_labels": tg_labels,
         "tg_model": check_tg_model(tg_labels["label_standard_deviation"]),

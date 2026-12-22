@@ -75,6 +75,9 @@ def test_audit_page_agrees_with_the_results_file():
         f"({gen['hits_percent_of_unique']:.2f}%)",
         f"{gen['existing_pi1m_passing']:,} of {mac['rows']:,} did ({gen['existing_pi1m_passing_percent']:.2f}%)",
     ]
+    elements = r["elemental_values"]
+    expected.append(f"affected {elements['rows_containing_a_wrong_element']:,} rows")
+    expected += [f"NIST: {v['nist']:.5f}" for v in elements["wrong"].values()]
     for lead in (1, 2, 3):
         ranks = [r["leads_shielding"][f"{kev}_kev"][f"lead_{lead}_percent_of_dataset_below"]
                  for kev in (100, 662)]
