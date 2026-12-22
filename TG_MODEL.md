@@ -58,7 +58,14 @@ The widening factor was checked on families that were not used to set it. Versio
 
 ## Doubtful values
 
-60 polymers have a long alkyl chain and a high reported Tg, which may be a melting point. Leaving them out of training changes the random-test error by less than 0.1 °C. Eight of them meet the goal, so they are left out of the two models below until they are checked by hand.
+60 polymers have a long alkyl chain and a high reported Tg, which may be a melting point. Leaving them out of training changes the random-test error by less than 0.1 °C. Eight of them meet the goal, so those eight were checked against published papers:
+
+- **One is probably a real Tg.** It is a rigid polyimide, its value fits its close relatives, and [the group that makes polyimides from the same diamine](https://doi.org/10.5772/26601) measures Tg with standard methods. The exact value was not found in a paper.
+- **Seven could not be confirmed.** They belong to one series of polyamides whose source paper was not found, and three of them don't fit the trend of the rest.
+
+All 60 therefore stay out of the two models below.
+
+Three other high-hydrogen values had already been removed as probable melting points, and the check supports that. Two are above the polymer's melting point, which is impossible for a Tg: one polymer [melts at about 110 °C](https://patents.google.com/patent/US4833183A/en), and the other lies between two nylons that melt at 164 and 167 °C (*Review of Physical Chemistry of Japan* 37, 1967, p. 108). The third is far above two related polymers, but no published value was found for it.
 
 ## Steering and judge models
 
