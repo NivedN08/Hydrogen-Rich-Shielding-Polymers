@@ -4,7 +4,7 @@
 
 Hydrogen-rich polymers such as polyethylene are good shields against neutrons and space radiation, but most soften at low temperatures. Polymers with more hydrogen tend to have a lower glass transition temperature (Tg), so the two goals compete.
 
-> **Status:** version 2 is in progress. The shielding calculator, the measured data and the [Tg model](TG_MODEL.md) are ready, and all three [generator](GENERATOR.md) training runs are done. There are no design results yet.
+> **Status:** version 2 is in progress. The shielding calculator, the measured data and the [Tg model](TG_MODEL.md) are ready, and all three [generator](GENERATOR.md) training runs are done. The [search](LOOP.md) for new polymers is written but not run, so there are no design results yet.
 >
 > **If you used version 1** (*Closed-Loop Deep Generative Framework for Radiation-Resistant Polymer Inverse Design*): it had serious errors, and its results should not be used. [AUDIT.md](AUDIT.md) explains what was wrong. The original files are in [`archive_v1/`](archive_v1) and under the [`v1` tag](https://github.com/NivedN08/Hydrogen-Rich-Shielding-Polymers/tree/v1).
 
@@ -16,6 +16,7 @@ Hydrogen-rich polymers such as polyethylene are good shields against neutrons an
 | `src/polyshield/` | Version 2 code |
 | `TG_MODEL.md` | How accurate the Tg model is, and where not to trust it |
 | `GENERATOR.md` | How new polymers are written and counted |
+| `LOOP.md` | How the search for better polymers works, and how methods will be compared |
 | `results/` | Generated numbers, totals only |
 | `scripts/` | Rebuilds the NIST table |
 | `DOWNLOADS.md` | Large files fetched for the project, and which are safe to delete |

@@ -68,6 +68,13 @@ generator:
 loop:
   rounds: 10
   samples_per_round: 2000
+  error_bar: 0.90               # the search rewards the low end of this range, not the plain prediction
+  chosen: 100                   # best polymers so far, without near-copies, that each round learns from
+  learn_passes: 8               # times the generator goes through the chosen polymers each round
+  learn_rate: 0.0002
+  learn_batch: 32
+  reminders: 1                  # PI1M training polymers mixed in per chosen one, so it keeps writing well
+  genetic_mutation_rate: 0.2    # share of joined polymers that also get a small random edit
   arms: [random_pi1m, generator_plain, conditioning, loop, conditioning_loop, genetic]
 
 diversity:

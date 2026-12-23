@@ -18,10 +18,9 @@ from statistics import NormalDist
 import numpy as np
 import pandas as pd
 from rdkit import Chem, DataStructs
-from rdkit.Chem import rdFingerprintGenerator
 from rdkit.ML.Cluster import Butina
 
-from . import candidates, config, generator, tg
+from . import candidates, config, generator, scoring, tg
 from .label_pi1m import load_model
 from .train_generator import load_polymers
 
@@ -40,10 +39,11 @@ def describe_all(strings, pool, steering):
         table[name] = np.nan
     if good:
         x = np.stack([found[i][2] for i in good])
-        value, spread = steering.predict(x, spread=True)
+        near = tg.similarity(x, steering.x)
+        value, spread = steering.predict(x, near, spread=True)
         table.loc[good, ["hydrogen_mass_fraction", "aromatic_atom_fraction"]] = x[:, :2].astype(float)
         table.loc[good, "tg_steering_c"], table.loc[good, "tg_steering_spread_c"] = value, spread
-        table.loc[good, "nearest_measured"] = tg.similarity(x, steering.x).max(1)
+        table.loc[good, "nearest_measured"] = near.max(1)
     return table
 
 
@@ -81,12 +81,10 @@ def measured_identities():
 
 def groups(smiles):
     """Number of clusters of similar structures, so near-copies aren't counted as variety."""
-    settings = config.load()["diversity"]
-    maker = rdFingerprintGenerator.GetMorganGenerator(radius=settings["fingerprint_radius"],
-                                                      fpSize=settings["fingerprint_bits"])
-    prints = [maker.GetFingerprint(Chem.MolFromSmiles(s)) for s in smiles]
+    prints = scoring.fingerprints(smiles)
     gaps = [1 - v for i in range(1, len(prints)) for v in DataStructs.BulkTanimotoSimilarity(prints[i], prints[:i])]
-    return len(Butina.ClusterData(gaps, len(prints), settings["butina_distance_cutoff"], isDistData=True))
+    return len(Butina.ClusterData(gaps, len(prints), config.load()["diversity"]["butina_distance_cutoff"],
+                                  isDistData=True))
 
 
 def closer_look(hits, known, goal, widening):

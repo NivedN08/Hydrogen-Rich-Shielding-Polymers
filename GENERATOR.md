@@ -2,7 +2,7 @@
 
 This page describes the version 2 generator: what it is, what it learns from and how its output is counted.
 
-> **Status:** all three planned training runs are done, and they agree closely. The improvement loop has not been run, and the judge model has not scored any generated polymer yet.
+> **Status:** all three planned training runs are done, and they agree closely. The [improvement loop](LOOP.md) has not been run, and the judge model has not scored any generated polymer yet.
 
 ## The model
 
