@@ -1,0 +1,397 @@
+{
+  "version": "mac_version",
+  "training_polymers": 295759,
+  "pi1m_by_steering_model": {
+    "polymers": 300759,
+    "meeting_goal": 129
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "final_pass": {
+    "validation_loss": {
+      "mean": 0.4126357533081249,
+      "lowest": 0.4116503610324863,
+      "highest": 0.4133072368016518
+    },
+    "validation_loss_no_request": {
+      "mean": 0.49086777740523235,
+      "lowest": 0.49047119295076613,
+      "highest": 0.49116403883682
+    }
+  },
+  "requests": {
+    "none": {
+      "strings_written": {
+        "mean": 1000.0,
+        "lowest": 1000,
+        "highest": 1000
+      },
+      "usable": {
+        "mean": 959.6666666666666,
+        "lowest": 952,
+        "highest": 965
+      },
+      "unique": {
+        "mean": 959.6666666666666,
+        "lowest": 952,
+        "highest": 965
+      },
+      "new": {
+        "mean": 826.3333333333334,
+        "lowest": 811,
+        "highest": 839
+      },
+      "usable_share": {
+        "mean": 0.9596666666666667,
+        "lowest": 0.952,
+        "highest": 0.965
+      },
+      "unique_share": {
+        "mean": 0.9596666666666667,
+        "lowest": 0.952,
+        "highest": 0.965
+      },
+      "new_share": {
+        "mean": 0.8263333333333334,
+        "lowest": 0.811,
+        "highest": 0.839
+      },
+      "median_hydrogen_mass_fraction": {
+        "mean": 0.07050600275397301,
+        "lowest": 0.06892642006278038,
+        "highest": 0.0719098448753357
+      },
+      "median_tg_steering_c": {
+        "mean": 52.47742857307109,
+        "lowest": 49.54577313754634,
+        "highest": 57.01173037383263
+      },
+      "median_similarity_to_measured": {
+        "mean": 0.3805527885754903,
+        "lowest": 0.37455371022224426,
+        "highest": 0.3841401934623718
+      },
+      "meeting_goal_by_steering_model": {
+        "polymers": {
+          "mean": 0.0,
+          "lowest": 0,
+          "highest": 0
+        }
+      }
+    },
+    "ordinary": {
+      "strings_written": {
+        "mean": 1000.0,
+        "lowest": 1000,
+        "highest": 1000
+      },
+      "usable": {
+        "mean": 950.0,
+        "lowest": 942,
+        "highest": 963
+      },
+      "unique": {
+        "mean": 948.6666666666666,
+        "lowest": 941,
+        "highest": 961
+      },
+      "new": {
+        "mean": 864.0,
+        "lowest": 862,
+        "highest": 865
+      },
+      "usable_share": {
+        "mean": 0.9499999999999998,
+        "lowest": 0.942,
+        "highest": 0.963
+      },
+      "unique_share": {
+        "mean": 0.9486666666666667,
+        "lowest": 0.941,
+        "highest": 0.961
+      },
+      "new_share": {
+        "mean": 0.864,
+        "lowest": 0.862,
+        "highest": 0.865
+      },
+      "median_hydrogen_mass_fraction": {
+        "mean": 0.06979698687791824,
+        "lowest": 0.06954101473093033,
+        "highest": 0.07019580155611038
+      },
+      "median_tg_steering_c": {
+        "mean": 67.14484616328578,
+        "lowest": 64.90356923173414,
+        "highest": 69.85407961040518
+      },
+      "median_similarity_to_measured": {
+        "mean": 0.36196402211983997,
+        "lowest": 0.3525455594062805,
+        "highest": 0.36779578030109406
+      },
+      "meeting_goal_by_steering_model": {
+        "polymers": {
+          "mean": 0.0,
+          "lowest": 0,
+          "highest": 0
+        }
+      },
+      "hydrogen_mean_absolute_error": {
+        "mean": 0.0021994035117487323,
+        "lowest": 0.0021668797032762537,
+        "highest": 0.002234642475273959
+      },
+      "tg_mean_absolute_error_c": {
+        "mean": 19.1728798288662,
+        "lowest": 18.769324626857976,
+        "highest": 19.712300709961404
+      }
+    },
+    "hydrogen_rich": {
+      "strings_written": {
+        "mean": 1000.0,
+        "lowest": 1000,
+        "highest": 1000
+      },
+      "usable": {
+        "mean": 972.0,
+        "lowest": 966,
+        "highest": 981
+      },
+      "unique": {
+        "mean": 970.6666666666666,
+        "lowest": 965,
+        "highest": 978
+      },
+      "new": {
+        "mean": 876.6666666666666,
+        "lowest": 863,
+        "highest": 901
+      },
+      "usable_share": {
+        "mean": 0.972,
+        "lowest": 0.966,
+        "highest": 0.981
+      },
+      "unique_share": {
+        "mean": 0.9706666666666667,
+        "lowest": 0.965,
+        "highest": 0.978
+      },
+      "new_share": {
+        "mean": 0.8766666666666666,
+        "lowest": 0.863,
+        "highest": 0.901
+      },
+      "median_hydrogen_mass_fraction": {
+        "mean": 0.09958804398775101,
+        "lowest": 0.0995432659983635,
+        "highest": 0.09967241436243057
+      },
+      "median_tg_steering_c": {
+        "mean": 1.4042986952756944,
+        "lowest": 0.11162780571405051,
+        "highest": 2.6332692716978556
+      },
+      "median_similarity_to_measured": {
+        "mean": 0.4110068678855896,
+        "lowest": 0.40269044041633606,
+        "highest": 0.4185654819011688
+      },
+      "meeting_goal_by_steering_model": {
+        "polymers": {
+          "mean": 0.0,
+          "lowest": 0,
+          "highest": 0
+        }
+      },
+      "hydrogen_mean_absolute_error": {
+        "mean": 0.0024793811682752858,
+        "lowest": 0.002285047181550638,
+        "highest": 0.0026057416394399055
+      },
+      "tg_mean_absolute_error_c": {
+        "mean": 17.65669861795892,
+        "lowest": 17.075643805999654,
+        "highest": 18.47038402048783
+      }
+    },
+    "heat_resistant": {
+      "strings_written": {
+        "mean": 1000.0,
+        "lowest": 1000,
+        "highest": 1000
+      },
+      "usable": {
+        "mean": 903.3333333333334,
+        "lowest": 881,
+        "highest": 934
+      },
+      "unique": {
+        "mean": 895.0,
+        "lowest": 874,
+        "highest": 926
+      },
+      "new": {
+        "mean": 784.6666666666666,
+        "lowest": 771,
+        "highest": 798
+      },
+      "usable_share": {
+        "mean": 0.9033333333333333,
+        "lowest": 0.881,
+        "highest": 0.934
+      },
+      "unique_share": {
+        "mean": 0.895,
+        "lowest": 0.874,
+        "highest": 0.926
+      },
+      "new_share": {
+        "mean": 0.7846666666666667,
+        "lowest": 0.771,
+        "highest": 0.798
+      },
+      "median_hydrogen_mass_fraction": {
+        "mean": 0.04981004074215889,
+        "lowest": 0.04940224438905716,
+        "highest": 0.05008549615740776
+      },
+      "median_tg_steering_c": {
+        "mean": 215.82438894069242,
+        "lowest": 212.19944475993793,
+        "highest": 217.65572165072726
+      },
+      "median_similarity_to_measured": {
+        "mean": 0.4183621754248937,
+        "lowest": 0.4113253802061081,
+        "highest": 0.4261241853237152
+      },
+      "meeting_goal_by_steering_model": {
+        "polymers": {
+          "mean": 0.0,
+          "lowest": 0,
+          "highest": 0
+        }
+      },
+      "hydrogen_mean_absolute_error": {
+        "mean": 0.0019652044465782704,
+        "lowest": 0.001843223061475008,
+        "highest": 0.0020769073857229833
+      },
+      "tg_mean_absolute_error_c": {
+        "mean": 27.508657675035234,
+        "lowest": 26.87798666322912,
+        "highest": 28.72911653144632
+      }
+    },
+    "goal": {
+      "strings_written": {
+        "mean": 1000.0,
+        "lowest": 1000,
+        "highest": 1000
+      },
+      "usable": {
+        "mean": 823.3333333333334,
+        "lowest": 805,
+        "highest": 842
+      },
+      "unique": {
+        "mean": 778.0,
+        "lowest": 754,
+        "highest": 796
+      },
+      "new": {
+        "mean": 683.6666666666666,
+        "lowest": 668,
+        "highest": 693
+      },
+      "usable_share": {
+        "mean": 0.8233333333333333,
+        "lowest": 0.805,
+        "highest": 0.842
+      },
+      "unique_share": {
+        "mean": 0.778,
+        "lowest": 0.754,
+        "highest": 0.796
+      },
+      "new_share": {
+        "mean": 0.6836666666666668,
+        "lowest": 0.668,
+        "highest": 0.693
+      },
+      "median_hydrogen_mass_fraction": {
+        "mean": 0.08851770684123039,
+        "lowest": 0.08817233517765999,
+        "highest": 0.0888131782412529
+      },
+      "median_tg_steering_c": {
+        "mean": 182.49667552243386,
+        "lowest": 178.04716236837157,
+        "highest": 184.8952218178133
+      },
+      "median_similarity_to_measured": {
+        "mean": 0.18305094291766486,
+        "lowest": 0.17647062242031097,
+        "highest": 0.19197703152894974
+      },
+      "meeting_goal_by_steering_model": {
+        "polymers": {
+          "mean": 239.0,
+          "lowest": 223,
+          "highest": 253
+        },
+        "new": {
+          "mean": 216.0,
+          "lowest": 199,
+          "highest": 228
+        },
+        "groups": {
+          "mean": 230.0,
+          "lowest": 215,
+          "highest": 243
+        },
+        "median_tg_steering_c": {
+          "mean": 220.99063291430073,
+          "lowest": 220.3215297479834,
+          "highest": 221.7969754505681
+        },
+        "median_90_percent_range_c": {
+          "mean": 224.92478568925767,
+          "lowest": 221.81794700544495,
+          "highest": 226.6241295266911
+        },
+        "whole_90_percent_range_passes": {
+          "mean": 0.0,
+          "lowest": 0,
+          "highest": 0
+        },
+        "median_similarity_to_measured": {
+          "mean": 0.16984590391318002,
+          "lowest": 0.16504855453968048,
+          "highest": 0.1764705926179886
+        },
+        "unfamiliar": {
+          "mean": 227.66666666666666,
+          "lowest": 209,
+          "highest": 239
+        }
+      },
+      "hydrogen_mean_absolute_error": {
+        "mean": 0.004382188887992614,
+        "lowest": 0.004269976737939571,
+        "highest": 0.004590623274723194
+      },
+      "tg_mean_absolute_error_c": {
+        "mean": 52.15095083250959,
+        "lowest": 49.78532088278419,
+        "highest": 56.14801186450623
+      }
+    }
+  }
+}

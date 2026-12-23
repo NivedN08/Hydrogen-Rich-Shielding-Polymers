@@ -3,6 +3,7 @@
 Every string counts, including unusable and repeated ones. Tg here is the steering
 model's prediction, so it shows whether requests are followed, not whether leads are real.
 Run: python -m polyshield.evaluate_generator test_version|mac_version [seed] [strings per request]
+     python -m polyshield.evaluate_generator mac_version summary    (after every seed is measured)
 """
 
 import json
@@ -157,5 +158,32 @@ def main(version, seed=0, count=1000, workers=2):
     return out
 
 
+def across_runs(values):
+    """Average, lowest and highest of each number. `values` holds the same nested dict for each run."""
+    if isinstance(values[0], dict):
+        shared = [k for k in values[0] if all(k in v for v in values)]
+        return {k: across_runs([v[k] for v in values]) for k in shared}
+    return {"mean": sum(values) / len(values), "lowest": min(values), "highest": max(values)}
+
+
+def combine(version):
+    """One file with averages and ranges over every seed in the config. A missing seed is an error."""
+    seeds, folder = config.load()["seeds"], config.ROOT / "results"
+    runs = [json.loads((folder / f"generator_{version}_seed{s}.json").read_text()) for s in seeds]
+    same = [{k: r[k] for k in ("version", "training_polymers", "pi1m_by_steering_model")} for r in runs]
+    assert all(s == same[0] for s in same), "the runs were not trained or compared on the same polymers"
+    asked = [{name: {k: v for k, v in r.items() if k not in ("problems", "requested", "seconds_to_write")}
+              for name, r in run["requests"].items()} for run in runs]
+    out = {**same[0], "seeds": seeds,
+           "final_pass": across_runs([{k: r["history"][-1][k] for k in ("validation_loss", "validation_loss_no_request")}
+                                      for r in runs]),
+           "requests": across_runs(asked)}
+    (folder / f"generator_{version}.json").write_text(json.dumps(out, indent=2) + "\n")
+    return out
+
+
 if __name__ == "__main__":
-    print(json.dumps(main(sys.argv[1], *map(int, sys.argv[2:4])), indent=2))
+    if sys.argv[2:] == ["summary"]:
+        print(json.dumps(combine(sys.argv[1]), indent=2))
+    else:
+        print(json.dumps(main(sys.argv[1], *map(int, sys.argv[2:4])), indent=2))

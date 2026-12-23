@@ -1,0 +1,182 @@
+{
+  "version": "mac_version",
+  "seed": 1,
+  "training_polymers": 295759,
+  "history": [
+    {
+      "pass": 1,
+      "train_loss": 0.8990644216537476,
+      "validation_loss": 0.5186127314259534,
+      "validation_loss_no_request": 0.5740784440039153,
+      "seconds": 356.0254909992218
+    },
+    {
+      "pass": 2,
+      "train_loss": 0.5653973817825317,
+      "validation_loss": 0.45873211413112003,
+      "validation_loss_no_request": 0.5204725333532635,
+      "seconds": 354.1765971183777
+    },
+    {
+      "pass": 3,
+      "train_loss": 0.5169124007225037,
+      "validation_loss": 0.4363322526563854,
+      "validation_loss_no_request": 0.5084568181350889,
+      "seconds": 352.27040100097656
+    },
+    {
+      "pass": 4,
+      "train_loss": 0.49287208914756775,
+      "validation_loss": 0.4210890602504629,
+      "validation_loss_no_request": 0.49562355245182727,
+      "seconds": 349.8188269138336
+    },
+    {
+      "pass": 5,
+      "train_loss": 0.4808295667171478,
+      "validation_loss": 0.4133072368016518,
+      "validation_loss_no_request": 0.49116403883682,
+      "seconds": 356.45174193382263
+    }
+  ],
+  "requests": {
+    "none": {
+      "strings_written": 1000,
+      "usable": 965,
+      "unique": 965,
+      "new": 829,
+      "usable_share": 0.965,
+      "unique_share": 0.965,
+      "new_share": 0.829,
+      "problems": {
+        "unreadable": 31,
+        "not a linear repeat unit": 3,
+        "unpaired electrons": 1
+      },
+      "median_hydrogen_mass_fraction": 0.07068174332380295,
+      "median_tg_steering_c": 50.874782207834286,
+      "median_similarity_to_measured": 0.3841401934623718,
+      "meeting_goal_by_steering_model": {
+        "polymers": 0
+      },
+      "seconds_to_write": 5.923066139221191
+    },
+    "ordinary": {
+      "strings_written": 1000,
+      "usable": 963,
+      "unique": 961,
+      "new": 865,
+      "usable_share": 0.963,
+      "unique_share": 0.961,
+      "new_share": 0.865,
+      "problems": {
+        "unreadable": 32,
+        "not a linear repeat unit": 3,
+        "unpaired electrons": 2
+      },
+      "median_hydrogen_mass_fraction": 0.07019580155611038,
+      "median_tg_steering_c": 64.90356923173414,
+      "median_similarity_to_measured": 0.3655507266521454,
+      "meeting_goal_by_steering_model": {
+        "polymers": 0
+      },
+      "requested": {
+        "hydrogen_mass_fraction": 0.07,
+        "tg_c": 70.0
+      },
+      "hydrogen_mean_absolute_error": 0.0021668797032762537,
+      "tg_mean_absolute_error_c": 19.712300709961404,
+      "seconds_to_write": 6.4776389598846436
+    },
+    "hydrogen_rich": {
+      "strings_written": 1000,
+      "usable": 981,
+      "unique": 978,
+      "new": 901,
+      "usable_share": 0.981,
+      "unique_share": 0.978,
+      "new_share": 0.901,
+      "problems": {
+        "unreadable": 18,
+        "not a linear repeat unit": 1
+      },
+      "median_hydrogen_mass_fraction": 0.09967241436243057,
+      "median_tg_steering_c": 0.11162780571405051,
+      "median_similarity_to_measured": 0.4185654819011688,
+      "meeting_goal_by_steering_model": {
+        "polymers": 0
+      },
+      "requested": {
+        "hydrogen_mass_fraction": 0.1,
+        "tg_c": 0.0
+      },
+      "hydrogen_mean_absolute_error": 0.002285047181550638,
+      "tg_mean_absolute_error_c": 17.075643805999654,
+      "seconds_to_write": 5.666574716567993
+    },
+    "heat_resistant": {
+      "strings_written": 1000,
+      "usable": 934,
+      "unique": 926,
+      "new": 798,
+      "usable_share": 0.934,
+      "unique_share": 0.926,
+      "new_share": 0.798,
+      "problems": {
+        "unreadable": 62,
+        "not a linear repeat unit": 2,
+        "unpaired electrons": 2
+      },
+      "median_hydrogen_mass_fraction": 0.05008549615740776,
+      "median_tg_steering_c": 212.19944475993793,
+      "median_similarity_to_measured": 0.4113253802061081,
+      "meeting_goal_by_steering_model": {
+        "polymers": 0
+      },
+      "requested": {
+        "hydrogen_mass_fraction": 0.05,
+        "tg_c": 230.0
+      },
+      "hydrogen_mean_absolute_error": 0.0020769073857229833,
+      "tg_mean_absolute_error_c": 28.72911653144632,
+      "seconds_to_write": 6.479363679885864
+    },
+    "goal": {
+      "strings_written": 1000,
+      "usable": 842,
+      "unique": 796,
+      "new": 690,
+      "usable_share": 0.842,
+      "unique_share": 0.796,
+      "new_share": 0.69,
+      "problems": {
+        "unreadable": 157,
+        "unpaired electrons": 1
+      },
+      "median_hydrogen_mass_fraction": 0.08817233517765999,
+      "median_tg_steering_c": 178.04716236837157,
+      "median_similarity_to_measured": 0.19197703152894974,
+      "meeting_goal_by_steering_model": {
+        "polymers": 223,
+        "new": 199,
+        "groups": 215,
+        "median_tg_steering_c": 220.8533935443507,
+        "median_90_percent_range_c": 221.81794700544495,
+        "whole_90_percent_range_passes": 0,
+        "median_similarity_to_measured": 0.1764705926179886,
+        "unfamiliar": 209
+      },
+      "requested": {
+        "hydrogen_mass_fraction": 0.09,
+        "tg_c": 230.0
+      },
+      "hydrogen_mean_absolute_error": 0.004285966651315076,
+      "tg_mean_absolute_error_c": 56.14801186450623,
+      "seconds_to_write": 4.7881081104278564
+    }
+  },
+  "pi1m_by_steering_model": {
+    "polymers": 300759,
+    "meeting_goal": 129
+  }
+}
