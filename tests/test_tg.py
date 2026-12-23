@@ -61,13 +61,24 @@ def test_scores_by_hand():
     assert h["passing_bias"] == pytest.approx(-5)
 
 
+def test_goal_predictions_count_each_polymer_once():
+    rows = pd.DataFrame({
+        "split": ["random"] * 4 + ["rings", "family"], "row": [1, 1, 2, 3, 1, 4],
+        "measured": [150.0, 150.0, 220.0, 250.0, 150.0, 90.0], "predicted": [210.0, 230.0, 205.0, 190.0, 180.0, 300.0],
+        "nearest": [0.2, 0.2, 0.6, 0.6, 0.2, 0.1], "hydrogen": [0.1, 0.1, 0.1, 0.1, 0.1, 0.05]})
+    out = compare_tg.goal_predictions(rows)
+    assert out["unfamiliar"]["random"] == {"predicted_to_pass": 1, "correct": 0}
+    assert out["familiar"]["random"] == {"predicted_to_pass": 1, "correct": 1}
+    assert out["unfamiliar"]["rings"]["predicted_to_pass"] == out["unfamiliar"]["family"]["predicted_to_pass"] == 0
+
+
 def test_widening_restores_the_promised_coverage():
     rng = np.random.default_rng(1)
     n = 6000
     rows = pd.DataFrame({
         "split": np.repeat(["random", "rings", "family"], n // 3), "part": np.tile(list("abcd"), n // 4),
         "measured": 0.0, "predicted": rng.normal(0, 20, n), "spread": 10.0,   # bars half as wide as they should be
-        "nearest": rng.random(n), "hydrogen": 0.1})
+        "nearest": rng.random(n), "hydrogen": 0.1, "row": np.arange(n)})
     bars = compare_tg.error_bars(rows)
     assert bars["family"]["coverage"]["90%"] < 0.65
     assert bars["widening"] == pytest.approx(2, abs=0.1)

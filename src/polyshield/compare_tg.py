@@ -161,6 +161,24 @@ def error_bars(rows):
         str(b): {"predictions": len(r), "mae": float((r.predicted - r.measured).abs().mean()),
                  "median_spread": float(r.spread.median())}
         for b, r in rows.groupby(bins, observed=True)}
+    out["goal_predictions"] = goal_predictions(rows)
+    return out
+
+
+def goal_predictions(rows):
+    """Of the polymers predicted to meet the goal, how many really do, near and far from known ones.
+
+    Each polymer counts once per test, by its average prediction there, however many seeds it was in.
+    """
+    settings = config.load()
+    goal, limit = settings["goal"], settings["tg_model"]["unfamiliar_similarity"]
+    out = {}
+    for split in ("random", "rings", "family"):
+        one = rows[rows.split == split].groupby("row")[["measured", "predicted", "nearest", "hydrogen"]].mean()
+        called = one[(one.hydrogen >= goal["hydrogen_mass_fraction_min"]) & (one.predicted >= goal["tg_min_c"])]
+        for name, part in (("unfamiliar", called[called.nearest < limit]), ("familiar", called[called.nearest >= limit])):
+            out.setdefault(name, {})[split] = {"predicted_to_pass": len(part),
+                                               "correct": int((part.measured >= goal["tg_min_c"]).sum())}
     return out
 
 

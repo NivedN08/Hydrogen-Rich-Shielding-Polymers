@@ -75,5 +75,35 @@
       "mae": 13.195595450197706,
       "median_spread": 22.346191294324523
     }
+  },
+  "goal_predictions": {
+    "unfamiliar": {
+      "random": {
+        "predicted_to_pass": 4,
+        "correct": 1
+      },
+      "rings": {
+        "predicted_to_pass": 4,
+        "correct": 2
+      },
+      "family": {
+        "predicted_to_pass": 5,
+        "correct": 0
+      }
+    },
+    "familiar": {
+      "random": {
+        "predicted_to_pass": 23,
+        "correct": 15
+      },
+      "rings": {
+        "predicted_to_pass": 6,
+        "correct": 5
+      },
+      "family": {
+        "predicted_to_pass": 1,
+        "correct": 1
+      }
+    }
   }
 }

@@ -40,6 +40,7 @@ tg_model:
   gaussian_process_tuning_rows: 1500    # rows used to fit the kernel settings, from training data only
   use_flagged_values: false             # leave doubtful Tg values (measured.py) out of the steering and judge models
   halves_similarity: 0.7                # no judge polymer is this similar to any steering polymer
+  unfamiliar_similarity: 0.3            # below this, a polymer is unlike every measured one the model learned from
 
 # The one list of 17 descriptors. Used only to compare against the v1 model type.
 descriptors_v1:

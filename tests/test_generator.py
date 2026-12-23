@@ -109,9 +109,30 @@ def test_failures_and_repeats_stay_in_the_count():
         "smiles": ["*CC*", "*CC*", None, "*CC(*)C", None], "identity": ["a", "a", None, "b", None],
         "problem": ["", "", "unreadable", "", "net charge"],
         "hydrogen_mass_fraction": [0.14, 0.14, np.nan, 0.09, np.nan],
-        "tg_steering_c": [-50.0, -50.0, np.nan, 210.0, np.nan]})
+        "tg_steering_c": [-50.0, -50.0, np.nan, 210.0, np.nan],
+        "tg_steering_spread_c": 10.0, "nearest_measured": [0.9, 0.9, np.nan, 0.2, np.nan]})
     goal = {"hydrogen_mass_fraction_min": 0.08, "tg_min_c": 200.0}
     out = summarise(table, {"a"}, None, goal)
     assert (out["strings_written"], out["usable"], out["unique"], out["new"]) == (5, 3, 2, 1)
     assert out["usable_share"] == 0.6 and out["unique_share"] == 0.4 and out["new_share"] == 0.2
-    assert out["unique_meeting_goal_by_steering_model"] == 1
+    hits = out["meeting_goal_by_steering_model"]
+    assert (hits["polymers"], hits["new"], hits["groups"], hits["unfamiliar"]) == (1, 1, 1, 1)
+    assert hits["whole_90_percent_range_passes"] == 0        # 210 °C with a range of +-16 °C reaches below 200
+    assert hits["median_90_percent_range_c"] == pytest.approx(32.9, abs=0.1)
+    assert out["median_similarity_to_measured"] == pytest.approx(0.55)
+
+
+def test_known_polymers_are_found_wherever_the_unit_is_cut():
+    from multiprocessing.pool import ThreadPool
+
+    from polyshield.evaluate_generator import _identity, already_in
+    existing = ["*CC(C)O*", "*CCCCCC*", "*CC(*)c1ccccc1", "not a polymer"]        # the second is polyethylene
+    with ThreadPool(1) as pool:
+        known = already_in(existing, ["*OCC(*)C", "*CC*", "*CC(*)C#N"], pool)
+    assert _identity("*OCC(*)C") in known and _identity("*CC*") in known
+    assert _identity("*CC(*)C#N") not in known
+
+
+def test_near_copies_are_one_group():
+    from polyshield.evaluate_generator import groups
+    assert groups(["*CCCCCCCC*", "*CCCCCCCCC*", "*c1ccc(*)cc1"]) == 2
