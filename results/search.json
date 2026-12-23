@@ -1,0 +1,784 @@
+{
+  "version": "mac_version",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "measured_front_polymers": 2,
+  "methods": {
+    "random_pi1m": {
+      "strings_written": {
+        "mean": 20000.0,
+        "lowest": 20000,
+        "highest": 20000
+      },
+      "usable": {
+        "mean": 18376.0,
+        "lowest": 18354,
+        "highest": 18393
+      },
+      "different": {
+        "mean": 18361.666666666668,
+        "lowest": 18339,
+        "highest": 18381
+      },
+      "hits": {
+        "mean": 9.0,
+        "lowest": 6,
+        "highest": 11
+      },
+      "dependable_hits": {
+        "mean": 0.3333333333333333,
+        "lowest": 0,
+        "highest": 1
+      },
+      "dependable_hits_not_in_pi1m": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "dependable_hits_with_all_three_goals": {
+        "mean": 0.3333333333333333,
+        "lowest": 0,
+        "highest": 1
+      },
+      "beyond_the_measured_front": {
+        "mean": 0.3333333333333333,
+        "lowest": 0,
+        "highest": 1
+      },
+      "front_volume_gain": {
+        "mean": 0.004197550440922404,
+        "lowest": 0.0,
+        "highest": 0.012592651322767212
+      },
+      "dependable_hit_share": {
+        "mean": 1.6666666666666667e-05,
+        "lowest": 0.0,
+        "highest": 5e-05
+      }
+    },
+    "generator_plain": {
+      "strings_written": {
+        "mean": 20000.0,
+        "lowest": 20000,
+        "highest": 20000
+      },
+      "usable": {
+        "mean": 19135.666666666668,
+        "lowest": 19102,
+        "highest": 19163
+      },
+      "different": {
+        "mean": 19027.666666666668,
+        "lowest": 19004,
+        "highest": 19054
+      },
+      "hits": {
+        "mean": 5.666666666666667,
+        "lowest": 4,
+        "highest": 9
+      },
+      "dependable_hits": {
+        "mean": 0.3333333333333333,
+        "lowest": 0,
+        "highest": 1
+      },
+      "dependable_hits_not_in_pi1m": {
+        "mean": 0.3333333333333333,
+        "lowest": 0,
+        "highest": 1
+      },
+      "dependable_hits_with_all_three_goals": {
+        "mean": 0.3333333333333333,
+        "lowest": 0,
+        "highest": 1
+      },
+      "beyond_the_measured_front": {
+        "mean": 0.3333333333333333,
+        "lowest": 0,
+        "highest": 1
+      },
+      "front_volume_gain": {
+        "mean": 0.04549278014496753,
+        "lowest": 0.0,
+        "highest": 0.1364783404349026
+      },
+      "dependable_hit_share": {
+        "mean": 1.6666666666666667e-05,
+        "lowest": 0.0,
+        "highest": 5e-05
+      }
+    },
+    "conditioning": {
+      "strings_written": {
+        "mean": 20000.0,
+        "lowest": 20000,
+        "highest": 20000
+      },
+      "usable": {
+        "mean": 16465.666666666668,
+        "lowest": 16378,
+        "highest": 16555
+      },
+      "different": {
+        "mean": 12981.0,
+        "lowest": 12532,
+        "highest": 13340
+      },
+      "hits": {
+        "mean": 1715.6666666666667,
+        "lowest": 1625,
+        "highest": 1766
+      },
+      "dependable_hits": {
+        "mean": 114.33333333333333,
+        "lowest": 97,
+        "highest": 127
+      },
+      "dependable_hits_not_in_pi1m": {
+        "mean": 105.0,
+        "lowest": 88,
+        "highest": 118
+      },
+      "dependable_hits_with_all_three_goals": {
+        "mean": 114.0,
+        "lowest": 97,
+        "highest": 127
+      },
+      "beyond_the_measured_front": {
+        "mean": 85.66666666666667,
+        "lowest": 66,
+        "highest": 100
+      },
+      "front_volume_gain": {
+        "mean": 2.185954173573162,
+        "lowest": 1.976759291767221,
+        "highest": 2.431665597571026
+      },
+      "dependable_hit_share": {
+        "mean": 0.005716666666666666,
+        "lowest": 0.00485,
+        "highest": 0.00635
+      }
+    },
+    "loop": {
+      "strings_written": {
+        "mean": 20000.0,
+        "lowest": 20000,
+        "highest": 20000
+      },
+      "usable": {
+        "mean": 18679.666666666668,
+        "lowest": 18660,
+        "highest": 18714
+      },
+      "different": {
+        "mean": 16712.666666666668,
+        "lowest": 15927,
+        "highest": 17193
+      },
+      "hits": {
+        "mean": 1249.6666666666667,
+        "lowest": 701,
+        "highest": 1559
+      },
+      "dependable_hits": {
+        "mean": 721.6666666666666,
+        "lowest": 493,
+        "highest": 945
+      },
+      "dependable_hits_not_in_pi1m": {
+        "mean": 715.6666666666666,
+        "lowest": 487,
+        "highest": 943
+      },
+      "dependable_hits_with_all_three_goals": {
+        "mean": 721.6666666666666,
+        "lowest": 493,
+        "highest": 945
+      },
+      "beyond_the_measured_front": {
+        "mean": 635.0,
+        "lowest": 480,
+        "highest": 747
+      },
+      "front_volume_gain": {
+        "mean": 2.858647765139571,
+        "lowest": 2.768507216628403,
+        "highest": 2.930542190770545
+      },
+      "dependable_hit_share": {
+        "mean": 0.036083333333333335,
+        "lowest": 0.02465,
+        "highest": 0.04725
+      }
+    },
+    "conditioning_loop": {
+      "strings_written": {
+        "mean": 20000.0,
+        "lowest": 20000,
+        "highest": 20000
+      },
+      "usable": {
+        "mean": 17663.666666666668,
+        "lowest": 17252,
+        "highest": 18035
+      },
+      "different": {
+        "mean": 13203.0,
+        "lowest": 12993,
+        "highest": 13435
+      },
+      "hits": {
+        "mean": 3679.6666666666665,
+        "lowest": 3148,
+        "highest": 4274
+      },
+      "dependable_hits": {
+        "mean": 1737.3333333333333,
+        "lowest": 1277,
+        "highest": 2307
+      },
+      "dependable_hits_not_in_pi1m": {
+        "mean": 1728.3333333333333,
+        "lowest": 1266,
+        "highest": 2298
+      },
+      "dependable_hits_with_all_three_goals": {
+        "mean": 1737.3333333333333,
+        "lowest": 1277,
+        "highest": 2307
+      },
+      "beyond_the_measured_front": {
+        "mean": 1569.6666666666667,
+        "lowest": 1067,
+        "highest": 2198
+      },
+      "front_volume_gain": {
+        "mean": 2.9887802785220727,
+        "lowest": 2.8489408923357025,
+        "highest": 3.215371808488462
+      },
+      "dependable_hit_share": {
+        "mean": 0.08686666666666666,
+        "lowest": 0.06385,
+        "highest": 0.11535
+      }
+    },
+    "genetic": {
+      "strings_written": {
+        "mean": 20000.0,
+        "lowest": 20000,
+        "highest": 20000
+      },
+      "usable": {
+        "mean": 19563.0,
+        "lowest": 19548,
+        "highest": 19571
+      },
+      "different": {
+        "mean": 9184.333333333334,
+        "lowest": 8939,
+        "highest": 9451
+      },
+      "hits": {
+        "mean": 2301.3333333333335,
+        "lowest": 2112,
+        "highest": 2567
+      },
+      "dependable_hits": {
+        "mean": 796.6666666666666,
+        "lowest": 559,
+        "highest": 1034
+      },
+      "dependable_hits_not_in_pi1m": {
+        "mean": 793.0,
+        "lowest": 554,
+        "highest": 1032
+      },
+      "dependable_hits_with_all_three_goals": {
+        "mean": 796.3333333333334,
+        "lowest": 558,
+        "highest": 1034
+      },
+      "beyond_the_measured_front": {
+        "mean": 756.0,
+        "lowest": 486,
+        "highest": 1019
+      },
+      "front_volume_gain": {
+        "mean": 2.576869993479606,
+        "lowest": 2.26918031207432,
+        "highest": 2.8472148378033943
+      },
+      "dependable_hit_share": {
+        "mean": 0.03983333333333333,
+        "lowest": 0.02795,
+        "highest": 0.0517
+      }
+    }
+  },
+  "each_seed": {
+    "random_pi1m": [
+      {
+        "strings_written": 20000,
+        "usable": 18393,
+        "different": 18381,
+        "hits": 10,
+        "dependable_hits": 0,
+        "dependable_hits_not_in_pi1m": 0,
+        "dependable_hits_with_all_three_goals": 0,
+        "beyond_the_measured_front": 0,
+        "front_volume_gain": 0.0,
+        "dependable_hits_by_round": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dependable_hit_share": 0.0
+      },
+      {
+        "strings_written": 20000,
+        "usable": 18381,
+        "different": 18365,
+        "hits": 11,
+        "dependable_hits": 1,
+        "dependable_hits_not_in_pi1m": 0,
+        "dependable_hits_with_all_three_goals": 1,
+        "beyond_the_measured_front": 1,
+        "front_volume_gain": 0.012592651322767212,
+        "dependable_hits_by_round": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dependable_hit_share": 5e-05
+      },
+      {
+        "strings_written": 20000,
+        "usable": 18354,
+        "different": 18339,
+        "hits": 6,
+        "dependable_hits": 0,
+        "dependable_hits_not_in_pi1m": 0,
+        "dependable_hits_with_all_three_goals": 0,
+        "beyond_the_measured_front": 0,
+        "front_volume_gain": 0.0,
+        "dependable_hits_by_round": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dependable_hit_share": 0.0
+      }
+    ],
+    "generator_plain": [
+      {
+        "strings_written": 20000,
+        "usable": 19102,
+        "different": 19004,
+        "hits": 9,
+        "dependable_hits": 1,
+        "dependable_hits_not_in_pi1m": 1,
+        "dependable_hits_with_all_three_goals": 1,
+        "beyond_the_measured_front": 1,
+        "front_volume_gain": 0.1364783404349026,
+        "dependable_hits_by_round": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dependable_hit_share": 5e-05
+      },
+      {
+        "strings_written": 20000,
+        "usable": 19163,
+        "different": 19054,
+        "hits": 4,
+        "dependable_hits": 0,
+        "dependable_hits_not_in_pi1m": 0,
+        "dependable_hits_with_all_three_goals": 0,
+        "beyond_the_measured_front": 0,
+        "front_volume_gain": 0.0,
+        "dependable_hits_by_round": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dependable_hit_share": 0.0
+      },
+      {
+        "strings_written": 20000,
+        "usable": 19142,
+        "different": 19025,
+        "hits": 4,
+        "dependable_hits": 0,
+        "dependable_hits_not_in_pi1m": 0,
+        "dependable_hits_with_all_three_goals": 0,
+        "beyond_the_measured_front": 0,
+        "front_volume_gain": 0.0,
+        "dependable_hits_by_round": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dependable_hit_share": 0.0
+      }
+    ],
+    "conditioning": [
+      {
+        "strings_written": 20000,
+        "usable": 16378,
+        "different": 13071,
+        "hits": 1756,
+        "dependable_hits": 119,
+        "dependable_hits_not_in_pi1m": 109,
+        "dependable_hits_with_all_three_goals": 118,
+        "beyond_the_measured_front": 91,
+        "front_volume_gain": 2.431665597571026,
+        "dependable_hits_by_round": [
+          23,
+          36,
+          47,
+          63,
+          74,
+          80,
+          95,
+          104,
+          110,
+          119
+        ],
+        "dependable_hit_share": 0.00595
+      },
+      {
+        "strings_written": 20000,
+        "usable": 16555,
+        "different": 13340,
+        "hits": 1625,
+        "dependable_hits": 127,
+        "dependable_hits_not_in_pi1m": 118,
+        "dependable_hits_with_all_three_goals": 127,
+        "beyond_the_measured_front": 100,
+        "front_volume_gain": 2.1494376313812373,
+        "dependable_hits_by_round": [
+          14,
+          29,
+          47,
+          57,
+          73,
+          87,
+          96,
+          110,
+          119,
+          127
+        ],
+        "dependable_hit_share": 0.00635
+      },
+      {
+        "strings_written": 20000,
+        "usable": 16464,
+        "different": 12532,
+        "hits": 1766,
+        "dependable_hits": 97,
+        "dependable_hits_not_in_pi1m": 88,
+        "dependable_hits_with_all_three_goals": 97,
+        "beyond_the_measured_front": 66,
+        "front_volume_gain": 1.976759291767221,
+        "dependable_hits_by_round": [
+          10,
+          26,
+          41,
+          50,
+          59,
+          72,
+          81,
+          90,
+          94,
+          97
+        ],
+        "dependable_hit_share": 0.00485
+      }
+    ],
+    "loop": [
+      {
+        "strings_written": 20000,
+        "usable": 18665,
+        "different": 15927,
+        "hits": 701,
+        "dependable_hits": 493,
+        "dependable_hits_not_in_pi1m": 487,
+        "dependable_hits_with_all_three_goals": 493,
+        "beyond_the_measured_front": 480,
+        "front_volume_gain": 2.768507216628403,
+        "dependable_hits_by_round": [
+          0,
+          0,
+          0,
+          2,
+          8,
+          25,
+          46,
+          110,
+          239,
+          493
+        ],
+        "dependable_hit_share": 0.02465
+      },
+      {
+        "strings_written": 20000,
+        "usable": 18714,
+        "different": 17018,
+        "hits": 1489,
+        "dependable_hits": 727,
+        "dependable_hits_not_in_pi1m": 717,
+        "dependable_hits_with_all_three_goals": 727,
+        "beyond_the_measured_front": 678,
+        "front_volume_gain": 2.930542190770545,
+        "dependable_hits_by_round": [
+          0,
+          1,
+          2,
+          5,
+          15,
+          41,
+          109,
+          253,
+          496,
+          727
+        ],
+        "dependable_hit_share": 0.03635
+      },
+      {
+        "strings_written": 20000,
+        "usable": 18660,
+        "different": 17193,
+        "hits": 1559,
+        "dependable_hits": 945,
+        "dependable_hits_not_in_pi1m": 943,
+        "dependable_hits_with_all_three_goals": 945,
+        "beyond_the_measured_front": 747,
+        "front_volume_gain": 2.876893888019766,
+        "dependable_hits_by_round": [
+          0,
+          1,
+          3,
+          4,
+          11,
+          50,
+          173,
+          355,
+          622,
+          945
+        ],
+        "dependable_hit_share": 0.04725
+      }
+    ],
+    "conditioning_loop": [
+      {
+        "strings_written": 20000,
+        "usable": 17252,
+        "different": 13435,
+        "hits": 4274,
+        "dependable_hits": 2307,
+        "dependable_hits_not_in_pi1m": 2298,
+        "dependable_hits_with_all_three_goals": 2307,
+        "beyond_the_measured_front": 2198,
+        "front_volume_gain": 3.215371808488462,
+        "dependable_hits_by_round": [
+          23,
+          74,
+          242,
+          479,
+          723,
+          1000,
+          1340,
+          1646,
+          1938,
+          2307
+        ],
+        "dependable_hit_share": 0.11535
+      },
+      {
+        "strings_written": 20000,
+        "usable": 18035,
+        "different": 13181,
+        "hits": 3148,
+        "dependable_hits": 1277,
+        "dependable_hits_not_in_pi1m": 1266,
+        "dependable_hits_with_all_three_goals": 1277,
+        "beyond_the_measured_front": 1067,
+        "front_volume_gain": 2.8489408923357025,
+        "dependable_hits_by_round": [
+          14,
+          62,
+          172,
+          311,
+          459,
+          596,
+          776,
+          944,
+          1141,
+          1277
+        ],
+        "dependable_hit_share": 0.06385
+      },
+      {
+        "strings_written": 20000,
+        "usable": 17704,
+        "different": 12993,
+        "hits": 3617,
+        "dependable_hits": 1628,
+        "dependable_hits_not_in_pi1m": 1621,
+        "dependable_hits_with_all_three_goals": 1628,
+        "beyond_the_measured_front": 1444,
+        "front_volume_gain": 2.9020281347420536,
+        "dependable_hits_by_round": [
+          10,
+          60,
+          178,
+          353,
+          571,
+          844,
+          1102,
+          1338,
+          1438,
+          1628
+        ],
+        "dependable_hit_share": 0.0814
+      }
+    ],
+    "genetic": [
+      {
+        "strings_written": 20000,
+        "usable": 19570,
+        "different": 8939,
+        "hits": 2225,
+        "dependable_hits": 559,
+        "dependable_hits_not_in_pi1m": 554,
+        "dependable_hits_with_all_three_goals": 558,
+        "beyond_the_measured_front": 486,
+        "front_volume_gain": 2.26918031207432,
+        "dependable_hits_by_round": [
+          14,
+          41,
+          84,
+          126,
+          196,
+          278,
+          363,
+          435,
+          503,
+          559
+        ],
+        "dependable_hit_share": 0.02795
+      },
+      {
+        "strings_written": 20000,
+        "usable": 19571,
+        "different": 9451,
+        "hits": 2112,
+        "dependable_hits": 797,
+        "dependable_hits_not_in_pi1m": 793,
+        "dependable_hits_with_all_three_goals": 797,
+        "beyond_the_measured_front": 763,
+        "front_volume_gain": 2.6142148305611035,
+        "dependable_hits_by_round": [
+          18,
+          43,
+          93,
+          165,
+          247,
+          337,
+          423,
+          529,
+          645,
+          797
+        ],
+        "dependable_hit_share": 0.03985
+      },
+      {
+        "strings_written": 20000,
+        "usable": 19548,
+        "different": 9163,
+        "hits": 2567,
+        "dependable_hits": 1034,
+        "dependable_hits_not_in_pi1m": 1032,
+        "dependable_hits_with_all_three_goals": 1034,
+        "beyond_the_measured_front": 1019,
+        "front_volume_gain": 2.8472148378033943,
+        "dependable_hits_by_round": [
+          15,
+          38,
+          100,
+          188,
+          312,
+          452,
+          597,
+          739,
+          863,
+          1034
+        ],
+        "dependable_hit_share": 0.0517
+      }
+    ]
+  },
+  "screening_pi1m": {
+    "strings_written": 20000,
+    "usable": 20000,
+    "different": 20000,
+    "hits": 110,
+    "dependable_hits": 11,
+    "dependable_hits_not_in_pi1m": 0,
+    "dependable_hits_with_all_three_goals": 11,
+    "beyond_the_measured_front": 8,
+    "front_volume_gain": 0.766505856470943,
+    "dependable_hits_by_round": [
+      11
+    ],
+    "dependable_hit_share": 0.00055
+  }
+}

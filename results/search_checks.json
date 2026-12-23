@@ -1,0 +1,772 @@
+{
+  "version": "mac_version",
+  "measured_polymers_meeting_the_goal": 24,
+  "measured_polymers_meeting_all_three_goals": 10,
+  "methods": {
+    "random_pi1m": {
+      "dependable_hits": {
+        "mean": 0.3333333333333333,
+        "lowest": 0,
+        "highest": 1
+      },
+      "groups_of_similar_structures": {
+        "mean": 0.3333333333333333,
+        "lowest": 0,
+        "highest": 1
+      },
+      "tg_at_least_250_c": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "hydrogen_at_least_9%": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "similarity_at_least_0.35": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "similarity_at_least_0.40": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "similarity_at_least_0.50": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "steering_model_agrees": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "steering_low_end_passes_too": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "unbeaten_on_hydrogen_and_tg_alone": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "last_round_share": {
+        "mean": 0.0,
+        "lowest": 0.0,
+        "highest": 0.0
+      },
+      "share_of_different_polymers": {
+        "mean": 1.8150467374534894e-05,
+        "lowest": 0.0,
+        "highest": 5.445140212360468e-05
+      }
+    },
+    "generator_plain": {
+      "dependable_hits": {
+        "mean": 0.3333333333333333,
+        "lowest": 0,
+        "highest": 1
+      },
+      "groups_of_similar_structures": {
+        "mean": 0.3333333333333333,
+        "lowest": 0,
+        "highest": 1
+      },
+      "tg_at_least_250_c": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "hydrogen_at_least_9%": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "similarity_at_least_0.35": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "similarity_at_least_0.40": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "similarity_at_least_0.50": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "steering_model_agrees": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "steering_low_end_passes_too": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "unbeaten_on_hydrogen_and_tg_alone": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "last_round_share": {
+        "mean": 0.0,
+        "lowest": 0.0,
+        "highest": 0.0
+      },
+      "share_of_different_polymers": {
+        "mean": 1.754016698238967e-05,
+        "lowest": 0.0,
+        "highest": 5.2620500947169015e-05
+      }
+    },
+    "conditioning": {
+      "dependable_hits": {
+        "mean": 114.33333333333333,
+        "lowest": 97,
+        "highest": 127
+      },
+      "groups_of_similar_structures": {
+        "mean": 87.66666666666667,
+        "lowest": 76,
+        "highest": 97
+      },
+      "tg_at_least_250_c": {
+        "mean": 19.333333333333332,
+        "lowest": 17,
+        "highest": 22
+      },
+      "hydrogen_at_least_9%": {
+        "mean": 12.0,
+        "lowest": 7,
+        "highest": 16
+      },
+      "similarity_at_least_0.35": {
+        "mean": 21.666666666666668,
+        "lowest": 20,
+        "highest": 24
+      },
+      "similarity_at_least_0.40": {
+        "mean": 7.0,
+        "lowest": 7,
+        "highest": 7
+      },
+      "similarity_at_least_0.50": {
+        "mean": 0.6666666666666666,
+        "lowest": 0,
+        "highest": 1
+      },
+      "steering_model_agrees": {
+        "mean": 77.0,
+        "lowest": 71,
+        "highest": 88
+      },
+      "steering_low_end_passes_too": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "unbeaten_on_hydrogen_and_tg_alone": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "last_round_share": {
+        "mean": 0.0033333333333333335,
+        "lowest": 0.0015,
+        "highest": 0.0045
+      },
+      "median_hydrogen_mass_fraction": {
+        "mean": 0.08529544373353322,
+        "lowest": 0.08466266840696335,
+        "highest": 0.08592931926250458
+      },
+      "median_tg_c": {
+        "mean": 221.95929571182475,
+        "lowest": 220.06001220607249,
+        "highest": 224.0882162548835
+      },
+      "median_similarity": {
+        "mean": 0.31883156333333335,
+        "lowest": 0.31821212,
+        "highest": 0.31923884
+      },
+      "share_of_different_polymers": {
+        "mean": 0.008788182879535346,
+        "lowest": 0.0077401851260772425,
+        "highest": 0.00952023988005997
+      }
+    },
+    "loop": {
+      "dependable_hits": {
+        "mean": 721.6666666666666,
+        "lowest": 493,
+        "highest": 945
+      },
+      "groups_of_similar_structures": {
+        "mean": 268.6666666666667,
+        "lowest": 209,
+        "highest": 314
+      },
+      "tg_at_least_250_c": {
+        "mean": 157.0,
+        "lowest": 121,
+        "highest": 183
+      },
+      "hydrogen_at_least_9%": {
+        "mean": 38.0,
+        "lowest": 19,
+        "highest": 49
+      },
+      "similarity_at_least_0.35": {
+        "mean": 183.33333333333334,
+        "lowest": 134,
+        "highest": 251
+      },
+      "similarity_at_least_0.40": {
+        "mean": 41.333333333333336,
+        "lowest": 29,
+        "highest": 63
+      },
+      "similarity_at_least_0.50": {
+        "mean": 0.6666666666666666,
+        "lowest": 0,
+        "highest": 2
+      },
+      "steering_model_agrees": {
+        "mean": 655.0,
+        "lowest": 465,
+        "highest": 841
+      },
+      "steering_low_end_passes_too": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "unbeaten_on_hydrogen_and_tg_alone": {
+        "mean": 1.3333333333333333,
+        "lowest": 0,
+        "highest": 2
+      },
+      "last_round_share": {
+        "mean": 0.13466666666666668,
+        "lowest": 0.1155,
+        "highest": 0.1615
+      },
+      "median_hydrogen_mass_fraction": {
+        "mean": 0.08372699966033299,
+        "lowest": 0.0828874334692955,
+        "highest": 0.08441653847694397
+      },
+      "median_tg_c": {
+        "mean": 225.381238776048,
+        "lowest": 223.90843586995652,
+        "highest": 227.80612868141995
+      },
+      "median_similarity": {
+        "mean": 0.32948450333333335,
+        "lowest": 0.323234,
+        "highest": 0.33612394
+      },
+      "share_of_different_polymers": {
+        "mean": 0.0428791431678596,
+        "lowest": 0.030953726376593205,
+        "highest": 0.054964229628337115
+      }
+    },
+    "conditioning_loop": {
+      "dependable_hits": {
+        "mean": 1737.3333333333333,
+        "lowest": 1277,
+        "highest": 2307
+      },
+      "groups_of_similar_structures": {
+        "mean": 539.0,
+        "lowest": 412,
+        "highest": 660
+      },
+      "tg_at_least_250_c": {
+        "mean": 531.3333333333334,
+        "lowest": 272,
+        "highest": 795
+      },
+      "hydrogen_at_least_9%": {
+        "mean": 25.333333333333332,
+        "lowest": 10,
+        "highest": 53
+      },
+      "similarity_at_least_0.35": {
+        "mean": 391.3333333333333,
+        "lowest": 283,
+        "highest": 523
+      },
+      "similarity_at_least_0.40": {
+        "mean": 64.33333333333333,
+        "lowest": 58,
+        "highest": 69
+      },
+      "similarity_at_least_0.50": {
+        "mean": 3.0,
+        "lowest": 1,
+        "highest": 5
+      },
+      "steering_model_agrees": {
+        "mean": 1676.6666666666667,
+        "lowest": 1205,
+        "highest": 2234
+      },
+      "steering_low_end_passes_too": {
+        "mean": 0.6666666666666666,
+        "lowest": 0,
+        "highest": 1
+      },
+      "unbeaten_on_hydrogen_and_tg_alone": {
+        "mean": 6.666666666666667,
+        "lowest": 1,
+        "highest": 13
+      },
+      "last_round_share": {
+        "mean": 0.11583333333333334,
+        "lowest": 0.068,
+        "highest": 0.1845
+      },
+      "median_hydrogen_mass_fraction": {
+        "mean": 0.08240717897812526,
+        "lowest": 0.08217188715934753,
+        "highest": 0.08254757523536682
+      },
+      "median_tg_c": {
+        "mean": 228.5250424267309,
+        "lowest": 221.18988737985796,
+        "highest": 233.69047177904008
+      },
+      "median_similarity": {
+        "mean": 0.3267714316666667,
+        "lowest": 0.3252413,
+        "highest": 0.3281853
+      },
+      "share_of_different_polymers": {
+        "mean": 0.13129859365683966,
+        "lowest": 0.09688187542675063,
+        "highest": 0.17171566803126162
+      }
+    },
+    "genetic": {
+      "dependable_hits": {
+        "mean": 796.6666666666666,
+        "lowest": 559,
+        "highest": 1034
+      },
+      "groups_of_similar_structures": {
+        "mean": 164.66666666666666,
+        "lowest": 145,
+        "highest": 192
+      },
+      "tg_at_least_250_c": {
+        "mean": 235.0,
+        "lowest": 98,
+        "highest": 399
+      },
+      "hydrogen_at_least_9%": {
+        "mean": 24.0,
+        "lowest": 14,
+        "highest": 36
+      },
+      "similarity_at_least_0.35": {
+        "mean": 210.0,
+        "lowest": 121,
+        "highest": 293
+      },
+      "similarity_at_least_0.40": {
+        "mean": 20.666666666666668,
+        "lowest": 17,
+        "highest": 27
+      },
+      "similarity_at_least_0.50": {
+        "mean": 0.6666666666666666,
+        "lowest": 0,
+        "highest": 2
+      },
+      "steering_model_agrees": {
+        "mean": 776.6666666666666,
+        "lowest": 538,
+        "highest": 1019
+      },
+      "steering_low_end_passes_too": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "unbeaten_on_hydrogen_and_tg_alone": {
+        "mean": 0.6666666666666666,
+        "lowest": 0,
+        "highest": 2
+      },
+      "last_round_share": {
+        "mean": 0.06316666666666666,
+        "lowest": 0.028,
+        "highest": 0.0855
+      },
+      "median_hydrogen_mass_fraction": {
+        "mean": 0.08304580301046371,
+        "lowest": 0.08304580301046371,
+        "highest": 0.08304580301046371
+      },
+      "median_tg_c": {
+        "mean": 229.39635269324617,
+        "lowest": 224.0110053137122,
+        "highest": 237.0069327251768
+      },
+      "median_similarity": {
+        "mean": 0.3286910966666667,
+        "lowest": 0.32463634,
+        "highest": 0.33112695000000003
+      },
+      "share_of_different_polymers": {
+        "mean": 0.08656993259456715,
+        "lowest": 0.06253495916769214,
+        "highest": 0.11284513805522209
+      }
+    }
+  },
+  "all_seeds_together": {
+    "random_pi1m": {
+      "different_polymers": 1,
+      "found_by_more_than_one_seed": 0
+    },
+    "generator_plain": {
+      "different_polymers": 1,
+      "found_by_more_than_one_seed": 0
+    },
+    "conditioning": {
+      "different_polymers": 295,
+      "found_by_more_than_one_seed": 38
+    },
+    "loop": {
+      "different_polymers": 2077,
+      "found_by_more_than_one_seed": 80
+    },
+    "conditioning_loop": {
+      "different_polymers": 4765,
+      "found_by_more_than_one_seed": 360
+    },
+    "genetic": {
+      "different_polymers": 2288,
+      "found_by_more_than_one_seed": 85
+    }
+  },
+  "each_seed": {
+    "random_pi1m": [
+      {
+        "dependable_hits": 0,
+        "groups_of_similar_structures": 0,
+        "tg_at_least_250_c": 0,
+        "hydrogen_at_least_9%": 0,
+        "similarity_at_least_0.35": 0,
+        "similarity_at_least_0.40": 0,
+        "similarity_at_least_0.50": 0,
+        "steering_model_agrees": 0,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 0,
+        "last_round_share": 0.0,
+        "share_of_different_polymers": 0.0
+      },
+      {
+        "dependable_hits": 1,
+        "groups_of_similar_structures": 1,
+        "tg_at_least_250_c": 0,
+        "hydrogen_at_least_9%": 0,
+        "similarity_at_least_0.35": 0,
+        "similarity_at_least_0.40": 0,
+        "similarity_at_least_0.50": 0,
+        "steering_model_agrees": 0,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 0,
+        "last_round_share": 0.0,
+        "share_of_different_polymers": 5.445140212360468e-05
+      },
+      {
+        "dependable_hits": 0,
+        "groups_of_similar_structures": 0,
+        "tg_at_least_250_c": 0,
+        "hydrogen_at_least_9%": 0,
+        "similarity_at_least_0.35": 0,
+        "similarity_at_least_0.40": 0,
+        "similarity_at_least_0.50": 0,
+        "steering_model_agrees": 0,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 0,
+        "last_round_share": 0.0,
+        "share_of_different_polymers": 0.0
+      }
+    ],
+    "generator_plain": [
+      {
+        "dependable_hits": 1,
+        "groups_of_similar_structures": 1,
+        "tg_at_least_250_c": 0,
+        "hydrogen_at_least_9%": 0,
+        "similarity_at_least_0.35": 0,
+        "similarity_at_least_0.40": 0,
+        "similarity_at_least_0.50": 0,
+        "steering_model_agrees": 0,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 0,
+        "last_round_share": 0.0,
+        "share_of_different_polymers": 5.2620500947169015e-05
+      },
+      {
+        "dependable_hits": 0,
+        "groups_of_similar_structures": 0,
+        "tg_at_least_250_c": 0,
+        "hydrogen_at_least_9%": 0,
+        "similarity_at_least_0.35": 0,
+        "similarity_at_least_0.40": 0,
+        "similarity_at_least_0.50": 0,
+        "steering_model_agrees": 0,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 0,
+        "last_round_share": 0.0,
+        "share_of_different_polymers": 0.0
+      },
+      {
+        "dependable_hits": 0,
+        "groups_of_similar_structures": 0,
+        "tg_at_least_250_c": 0,
+        "hydrogen_at_least_9%": 0,
+        "similarity_at_least_0.35": 0,
+        "similarity_at_least_0.40": 0,
+        "similarity_at_least_0.50": 0,
+        "steering_model_agrees": 0,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 0,
+        "last_round_share": 0.0,
+        "share_of_different_polymers": 0.0
+      }
+    ],
+    "conditioning": [
+      {
+        "dependable_hits": 119,
+        "groups_of_similar_structures": 90,
+        "tg_at_least_250_c": 19,
+        "hydrogen_at_least_9%": 16,
+        "similarity_at_least_0.35": 21,
+        "similarity_at_least_0.40": 7,
+        "similarity_at_least_0.50": 1,
+        "steering_model_agrees": 72,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 0,
+        "last_round_share": 0.0045,
+        "median_hydrogen_mass_fraction": 0.08592931926250458,
+        "median_tg_c": 220.06001220607249,
+        "median_similarity": 0.31904373,
+        "share_of_different_polymers": 0.009104123632468824
+      },
+      {
+        "dependable_hits": 127,
+        "groups_of_similar_structures": 97,
+        "tg_at_least_250_c": 22,
+        "hydrogen_at_least_9%": 13,
+        "similarity_at_least_0.35": 24,
+        "similarity_at_least_0.40": 7,
+        "similarity_at_least_0.50": 1,
+        "steering_model_agrees": 88,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 0,
+        "last_round_share": 0.004,
+        "median_hydrogen_mass_fraction": 0.08466266840696335,
+        "median_tg_c": 221.72965867451828,
+        "median_similarity": 0.31923884,
+        "share_of_different_polymers": 0.00952023988005997
+      },
+      {
+        "dependable_hits": 97,
+        "groups_of_similar_structures": 76,
+        "tg_at_least_250_c": 17,
+        "hydrogen_at_least_9%": 7,
+        "similarity_at_least_0.35": 20,
+        "similarity_at_least_0.40": 7,
+        "similarity_at_least_0.50": 0,
+        "steering_model_agrees": 71,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 0,
+        "last_round_share": 0.0015,
+        "median_hydrogen_mass_fraction": 0.08529434353113174,
+        "median_tg_c": 224.0882162548835,
+        "median_similarity": 0.31821212,
+        "share_of_different_polymers": 0.0077401851260772425
+      }
+    ],
+    "loop": [
+      {
+        "dependable_hits": 493,
+        "groups_of_similar_structures": 209,
+        "tg_at_least_250_c": 121,
+        "hydrogen_at_least_9%": 19,
+        "similarity_at_least_0.35": 165,
+        "similarity_at_least_0.40": 32,
+        "similarity_at_least_0.50": 0,
+        "steering_model_agrees": 465,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 2,
+        "last_round_share": 0.127,
+        "median_hydrogen_mass_fraction": 0.0828874334692955,
+        "median_tg_c": 223.90843586995652,
+        "median_similarity": 0.33612394,
+        "share_of_different_polymers": 0.030953726376593205
+      },
+      {
+        "dependable_hits": 727,
+        "groups_of_similar_structures": 283,
+        "tg_at_least_250_c": 183,
+        "hydrogen_at_least_9%": 46,
+        "similarity_at_least_0.35": 134,
+        "similarity_at_least_0.40": 29,
+        "similarity_at_least_0.50": 2,
+        "steering_model_agrees": 659,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 2,
+        "last_round_share": 0.1155,
+        "median_hydrogen_mass_fraction": 0.08441653847694397,
+        "median_tg_c": 227.80612868141995,
+        "median_similarity": 0.323234,
+        "share_of_different_polymers": 0.04271947349864849
+      },
+      {
+        "dependable_hits": 945,
+        "groups_of_similar_structures": 314,
+        "tg_at_least_250_c": 167,
+        "hydrogen_at_least_9%": 49,
+        "similarity_at_least_0.35": 251,
+        "similarity_at_least_0.40": 63,
+        "similarity_at_least_0.50": 0,
+        "steering_model_agrees": 841,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 0,
+        "last_round_share": 0.1615,
+        "median_hydrogen_mass_fraction": 0.08387702703475952,
+        "median_tg_c": 224.42915177676753,
+        "median_similarity": 0.32909557,
+        "share_of_different_polymers": 0.054964229628337115
+      }
+    ],
+    "conditioning_loop": [
+      {
+        "dependable_hits": 2307,
+        "groups_of_similar_structures": 660,
+        "tg_at_least_250_c": 795,
+        "hydrogen_at_least_9%": 53,
+        "similarity_at_least_0.35": 523,
+        "similarity_at_least_0.40": 69,
+        "similarity_at_least_0.50": 3,
+        "steering_model_agrees": 2234,
+        "steering_low_end_passes_too": 1,
+        "unbeaten_on_hydrogen_and_tg_alone": 13,
+        "last_round_share": 0.1845,
+        "median_hydrogen_mass_fraction": 0.08254757523536682,
+        "median_tg_c": 233.69047177904008,
+        "median_similarity": 0.3281853,
+        "share_of_different_polymers": 0.17171566803126162
+      },
+      {
+        "dependable_hits": 1277,
+        "groups_of_similar_structures": 412,
+        "tg_at_least_250_c": 272,
+        "hydrogen_at_least_9%": 10,
+        "similarity_at_least_0.35": 283,
+        "similarity_at_least_0.40": 58,
+        "similarity_at_least_0.50": 5,
+        "steering_model_agrees": 1205,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 1,
+        "last_round_share": 0.068,
+        "median_hydrogen_mass_fraction": 0.08217188715934753,
+        "median_tg_c": 221.18988737985796,
+        "median_similarity": 0.3252413,
+        "share_of_different_polymers": 0.09688187542675063
+      },
+      {
+        "dependable_hits": 1628,
+        "groups_of_similar_structures": 545,
+        "tg_at_least_250_c": 527,
+        "hydrogen_at_least_9%": 13,
+        "similarity_at_least_0.35": 368,
+        "similarity_at_least_0.40": 66,
+        "similarity_at_least_0.50": 1,
+        "steering_model_agrees": 1591,
+        "steering_low_end_passes_too": 1,
+        "unbeaten_on_hydrogen_and_tg_alone": 6,
+        "last_round_share": 0.095,
+        "median_hydrogen_mass_fraction": 0.08250207453966141,
+        "median_tg_c": 230.69476812129454,
+        "median_similarity": 0.32688769500000003,
+        "share_of_different_polymers": 0.12529823751250674
+      }
+    ],
+    "genetic": [
+      {
+        "dependable_hits": 559,
+        "groups_of_similar_structures": 145,
+        "tg_at_least_250_c": 98,
+        "hydrogen_at_least_9%": 14,
+        "similarity_at_least_0.35": 121,
+        "similarity_at_least_0.40": 17,
+        "similarity_at_least_0.50": 2,
+        "steering_model_agrees": 538,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 0,
+        "last_round_share": 0.028,
+        "median_hydrogen_mass_fraction": 0.08304580301046371,
+        "median_tg_c": 224.0110053137122,
+        "median_similarity": 0.32463634,
+        "share_of_different_polymers": 0.06253495916769214
+      },
+      {
+        "dependable_hits": 797,
+        "groups_of_similar_structures": 157,
+        "tg_at_least_250_c": 208,
+        "hydrogen_at_least_9%": 22,
+        "similarity_at_least_0.35": 216,
+        "similarity_at_least_0.40": 18,
+        "similarity_at_least_0.50": 0,
+        "steering_model_agrees": 773,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 0,
+        "last_round_share": 0.076,
+        "median_hydrogen_mass_fraction": 0.08304580301046371,
+        "median_tg_c": 227.1711200408496,
+        "median_similarity": 0.33031,
+        "share_of_different_polymers": 0.08432970056078722
+      },
+      {
+        "dependable_hits": 1034,
+        "groups_of_similar_structures": 192,
+        "tg_at_least_250_c": 399,
+        "hydrogen_at_least_9%": 36,
+        "similarity_at_least_0.35": 293,
+        "similarity_at_least_0.40": 27,
+        "similarity_at_least_0.50": 0,
+        "steering_model_agrees": 1019,
+        "steering_low_end_passes_too": 0,
+        "unbeaten_on_hydrogen_and_tg_alone": 2,
+        "last_round_share": 0.0855,
+        "median_hydrogen_mass_fraction": 0.08304580301046371,
+        "median_tg_c": 237.0069327251768,
+        "median_similarity": 0.33112695000000003,
+        "share_of_different_polymers": 0.11284513805522209
+      }
+    ]
+  },
+  "every_labelled_pi1m_polymer": {
+    "polymers": 301229,
+    "hits": 113,
+    "hits_missed_by_the_shortlist": 3
+  }
+}

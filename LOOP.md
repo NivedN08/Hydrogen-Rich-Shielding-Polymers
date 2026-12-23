@@ -1,12 +1,67 @@
 # Searching for polymers that meet the goal
 
-This page describes how version 2 searches for hydrogen-rich, heat-resistant polymers, and how the methods will be compared. The rules were fixed before any full search was run.
+This page describes how version 2 searches for hydrogen-rich, heat-resistant polymers, how the methods were compared, and what was found. The rules were fixed before any full search was run, and were not changed afterwards.
 
-> **Status:** the search and scoring code is written and tested on small samples. The full searches have not been run, and there are no results yet.
+> **Status:** all 18 searches (six methods, three seeds each) are finished and scored. The leads have not been chosen yet. Every Tg on this page is a prediction, not a measurement.
 
 ## The question
 
 Does a generator that learns from its own best polymers find more polymers that meet the goal than simpler methods do? The goal is at least 8% hydrogen and a Tg of at least 200 °C. A third goal, at least 20% aromatic atoms, is a rough proxy for radiation tolerance. It is not a damage measurement.
+
+## Results
+
+**The generator that is given a request and also learns found the most.** Its worst seed found more than the best seed of any other method.
+
+| Method | Dependable hits in 20,000 strings | Groups of similar structures | Not in PI1M | Not beaten by a measured polymer |
+|---|---|---|---|---|
+| `conditioning_loop` | **1,737** (1,277–2,307) | **539** (412–660) | 1,728 | 1,570 |
+| `genetic` | 797 (559–1,034) | 165 (145–192) | 793 | 756 |
+| `loop` | 722 (493–945) | 269 (209–314) | 716 | 635 |
+| `conditioning` | 114 (97–127) | 88 (76–97) | 105 | 86 |
+| `generator_plain` | 0.3 (0–1) | 0.3 (0–1) | 0.3 | 0.3 |
+| `random_pi1m` | 0.3 (0–1) | 0.3 (0–1) | 0 | 0.3 |
+| Plain screening of PI1M | 11 | – | 0 | 8 |
+
+Numbers are averages over three seeds, with the lowest and highest seed in brackets. "Dependable" and "not beaten" are defined in [How the methods were compared](#how-the-methods-were-compared). The groups column was added after the results were known, so that near-copies are not mistaken for variety.
+
+As a share of all strings written, that is 8.7% for `conditioning_loop`, 4.0% for `genetic`, 3.6% for `loop` and 0.6% for `conditioning`.
+
+**Screening could not catch up with a bigger budget.** Scoring all 301,229 labelled PI1M polymers, instead of the best 20,000, raises the judge's hits only from 110 to 113. About two thirds of PI1M has not been labelled.
+
+**Both the request and the learning matter.** The request gives a head start, and learning does most of the work after that:
+
+| Average dependable hits after | Round 1 | Round 5 | Round 10 |
+|---|---|---|---|
+| `conditioning_loop` | 16 | 584 | 1,737 |
+| `genetic` | 16 | 252 | 797 |
+| `loop` | 0 | 11 | 722 |
+| `conditioning` | 16 | 69 | 114 |
+
+The three methods that learn were still finding more at round 10, so the totals depend on the budget. By the last round `loop` was finding dependable hits as often as `conditioning_loop` (13% and 12% of strings), so its gap could narrow in a longer search.
+
+**On the three-goal trade-off**, dependable hits from `conditioning_loop` add 299% to the volume covered by measured polymers, against 286% for `loop`, 258% for `genetic`, 219% for `conditioning` and 77% for plain screening.
+
+### Does the lead hold up?
+
+These checks were added after the results were known. They test the main result and do not replace it.
+
+| Stricter rule | `conditioning_loop` | `genetic` | `loop` |
+|---|---|---|---|
+| Tg of at least 250 °C | **531** (272–795) | 235 (98–399) | 157 (121–183) |
+| Similarity of at least 0.40 | **64** (58–69) | 21 (17–27) | 41 (29–63) |
+| Hydrogen of at least 9% | 25 (10–53) | 24 (14–36) | **38** (19–49) |
+| Share of the different polymers written | **13.1%** (9.7–17.2) | 8.7% (6.3–11.3) | 4.3% (3.1–5.5) |
+
+- It leads on average in three of the four, but **not when more hydrogen is required**. There, the methods are about equal.
+- Over half of the strings from the genetic method repeated earlier ones, and repeats count against it. Counting each polymer once, `conditioning_loop` still leads on average, but the seeds overlap.
+
+### What these results do not show
+
+- **None of these polymers is known to reach 200 °C.** When the judge was tested on measured polymers it had not seen, it said 5 meet the goal and 3 of them did. It also shares some errors with the steering model (correlation 0.73), so the two agreeing is weaker evidence than it sounds.
+- **Most hits are close to the limits.** The typical one from `conditioning_loop` has 8.2% hydrogen and a predicted Tg of 229 °C, and a similarity of 0.33 to a polymer the judge learned from, where 0.3 is the cutoff.
+- **Only 2 of the 5,212 hits from `conditioning_loop` have a cautious Tg of 200 °C or more.**
+- **The three-goal gain depends on the aromatic goal.** Only 10 measured polymers meet all three goals, so they are easy to add to. On hydrogen and Tg alone, about 7 of the 1,737 dependable hits are not beaten by a measured polymer. Measured polynorbornenes already reach 350 °C with 11% hydrogen.
+- **Feasible means it passed a filter**, not that a route to make it has been found.
 
 ## The methods
 
@@ -77,9 +132,9 @@ The learning settings were picked with a short trial: 2,000 strings per option, 
 
 `loop` uses the same settings as `conditioning_loop`. These numbers only choose settings. They are not results.
 
-## How the methods will be compared
+## How the methods were compared
 
-The judge model is never used during a search. It runs once, on the finished searches.
+The judge model was never used during a search. It ran once, on the finished searches.
 
 - **Hit:** meets the hydrogen and Tg goals according to the judge model, and is not already measured.
 - **Dependable hit:** a hit that is also feasible and has a similarity of at least 0.3 to a polymer the judge learned from.
@@ -104,6 +159,7 @@ uv run python -m polyshield.feasible                               # build the f
 uv run python -m polyshield.loop_trial conditioning_loop           # settings trial, also for genetic
 uv run python -m polyshield.loop mac_version conditioning_loop 0   # one method, one seed
 uv run python -m polyshield.compare_search                         # once, after every search is done
+uv run python -m polyshield.search_checks                          # the stricter checks
 ```
 
 Each round is saved, so a search can be stopped and resumed.
