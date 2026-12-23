@@ -65,16 +65,32 @@ generator:
   mac_version: {parts: 33, passes: 5}      # about 300,000 polymers
   request: {hydrogen_mass_fraction: 0.09, tg_c: 230.0}   # asked for when steering to the goal
 
+# A filter for odd structures, based on polymers that have really been made (feasible.py).
+feasibility:
+  sa_percentile: 95             # SA score no worse than this share of measured polymers
+  surroundings_radius: 1        # each atom with its direct neighbours must occur in a measured polymer
+  pi1m_checked: 2000            # PI1M polymers used to see how strict the filter is
+
 loop:
   rounds: 10
   samples_per_round: 2000
   error_bar: 0.90               # the search rewards the low end of this range, not the plain prediction
   chosen: 100                   # best polymers so far, without near-copies, that each round learns from
-  learn_passes: 8               # times the generator goes through the chosen polymers each round
-  learn_rate: 0.0002
+  learn_passes: 4               # times the generator goes through the chosen polymers each round
+  learn_rate: 0.0001
   learn_batch: 32
   reminders: 1                  # PI1M training polymers mixed in per chosen one, so it keeps writing well
   genetic_mutation_rate: 0.2    # share of joined polymers that also get a small random edit
+  starters_checked: 10000       # best PI1M polymers considered as the genetic method's first parents
+  # Options tried by loop_trial.py before any full search. The steering model scored them, not the judge.
+  trial:
+    rounds: 4
+    samples_per_round: 500
+    stream: 90                  # random numbers no real search uses
+    min_different_share: 0.5    # an option is out if fewer strings of its last round are usable and different
+    conditioning_loop: [{learn_passes: 4, learn_rate: 0.0001}, {learn_passes: 8, learn_rate: 0.0002},
+                        {learn_passes: 4, learn_rate: 0.0005}]
+    genetic: [{genetic_mutation_rate: 0.2}, {genetic_mutation_rate: 0.5}, {genetic_mutation_rate: 0.9}]
   arms: [random_pi1m, generator_plain, conditioning, loop, conditioning_loop, genetic]
 
 diversity:

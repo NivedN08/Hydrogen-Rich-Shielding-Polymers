@@ -1,0 +1,68 @@
+{
+  "genetic": {
+    "tried": [
+      {
+        "genetic_mutation_rate": 0.2,
+        "median_cautious_tg_c": 97.14952442938736,
+        "median_tg_steering_c": 185.44098095181533,
+        "chosen": 100,
+        "usable_share": 0.974,
+        "different_share": 0.754
+      },
+      {
+        "genetic_mutation_rate": 0.5,
+        "median_cautious_tg_c": 90.70683692293102,
+        "median_tg_steering_c": 180.46934061006147,
+        "chosen": 100,
+        "usable_share": 0.946,
+        "different_share": 0.82
+      },
+      {
+        "genetic_mutation_rate": 0.9,
+        "median_cautious_tg_c": 90.67441646676563,
+        "median_tg_steering_c": 179.90765186931333,
+        "chosen": 100,
+        "usable_share": 0.914,
+        "different_share": 0.88
+      }
+    ],
+    "won": {
+      "genetic_mutation_rate": 0.2
+    }
+  },
+  "conditioning_loop": {
+    "tried": [
+      {
+        "learn_passes": 4,
+        "learn_rate": 0.0001,
+        "median_cautious_tg_c": 128.56308841470155,
+        "median_tg_steering_c": 216.6497146434696,
+        "chosen": 100,
+        "usable_share": 0.94,
+        "different_share": 0.87
+      },
+      {
+        "learn_passes": 8,
+        "learn_rate": 0.0002,
+        "median_cautious_tg_c": 113.43843155043842,
+        "median_tg_steering_c": 202.20983216488725,
+        "chosen": 100,
+        "usable_share": 0.922,
+        "different_share": 0.762
+      },
+      {
+        "learn_passes": 4,
+        "learn_rate": 0.0005,
+        "median_cautious_tg_c": 97.33180357334743,
+        "median_tg_steering_c": 183.91596861541294,
+        "chosen": 100,
+        "usable_share": 0.864,
+        "different_share": 0.758
+      }
+    ],
+    "won": {
+      "learn_passes": 4,
+      "learn_rate": 0.0001
+    }
+  }
+}

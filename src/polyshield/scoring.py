@@ -1,7 +1,9 @@
-"""What the improvement loop rewards: a cautious Tg among hydrogen-rich polymers.
+"""What the improvement loop rewards: a cautious Tg among hydrogen-rich, familiar, feasible polymers.
 
 The cautious Tg is the low end of the steering model's error bar, so a polymer has to look
-good even if the model is somewhat wrong. This only steers the search. A hit is still judged
+good even if the model is somewhat wrong. Familiar means similar enough to a polymer the
+model learned from, because its high predictions for other polymers are often wrong. Feasible
+is defined in feasible.py. This only steers the search. A hit is still judged
 against the goal in config.yaml, by the separate judge model.
 """
 
@@ -34,12 +36,18 @@ def fingerprints(smiles):
     return [maker.GetFingerprint(Chem.MolFromSmiles(s)) for s in smiles]
 
 
+def allowed(table, measured=frozenset()):
+    """Rows the search may learn from: usable, hydrogen-rich, familiar, feasible and not yet measured."""
+    c = config.load()
+    return (table.smiles.notna() & (table.hydrogen_mass_fraction >= c["goal"]["hydrogen_mass_fraction_min"])
+            & (table.nearest_measured >= c["tg_model"]["unfamiliar_similarity"])
+            & table.not_feasible.isna() & ~table.identity.isin(measured))
+
+
 def choose(table, count, measured=frozenset()):
-    """The best `count` polymers, best first, without repeats, near-copies or already measured ones."""
+    """The best `count` allowed polymers, best first, without repeats or near-copies."""
     alike = 1 - config.load()["diversity"]["butina_distance_cutoff"]
-    good = table[table.smiles.notna()
-                 & (table.hydrogen_mass_fraction >= config.load()["goal"]["hydrogen_mass_fraction_min"])]
-    good = good[~good.identity.isin(measured)].drop_duplicates("identity")
+    good = table[allowed(table, measured)].drop_duplicates("identity")
     good = good.assign(cautious_tg_c=cautious_tg(good.tg_steering_c, good.tg_steering_spread_c))
     good = good.sort_values("cautious_tg_c", ascending=False, kind="stable")
     rows, kept = [], []

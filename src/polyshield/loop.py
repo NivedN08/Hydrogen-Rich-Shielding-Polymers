@@ -7,6 +7,7 @@ loop                no request, but it learns from its own best polymers after e
 conditioning_loop   both
 genetic             hand-written edits of the best polymers so far
 
+The methods that learn use the rule in scoring.py: cautious Tg, familiar and feasible polymers only.
 Every string counts, usable or not. Only the steering model is used here. The judge model is
 never loaded, and is run once on the finished searches. Can be stopped and resumed.
 Run: python -m polyshield.loop test_version|mac_version arm seed
@@ -20,7 +21,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from . import config, generator, genetic, scoring
+from . import config, features, feasible, generator, genetic, scoring, tg
 from .evaluate_generator import describe_all, measured_identities
 from .label_pi1m import load_model
 from .train_generator import LABELS, Data, load_polymers
@@ -63,23 +64,52 @@ def learn(model, chosen, reminders, asked, seed):
     model.eval()
 
 
-class Search:
-    """One method with one seed. Finished rounds are read back from disk, so it can resume."""
+def add_feasibility(table, pool):
+    """Adds the SA score and why a polymer is not feasible (empty if it is). Only for hydrogen-rich rows."""
+    rows = table.index[table.hydrogen_mass_fraction >= config.load()["goal"]["hydrogen_mass_fraction_min"]]
+    found = pool.map(feasible.check, table.smiles[rows].tolist(), chunksize=20)
+    table["sa_score"], table["not_feasible"] = np.nan, pd.Series(np.nan, index=table.index, dtype=object)
+    table.loc[rows, "sa_score"] = [f[0] for f in found]
+    table.loc[rows, "not_feasible"] = [f[1] or np.nan for f in found]
+    return table
 
-    def __init__(self, version, arm, seed, folder=None):
+
+def starters(version, pool, steering):
+    """The best labelled PI1M polymers the generator was trained on, with everything scoring.choose needs."""
+    path = config.local_dir() / "loop" / version / "starters.csv"
+    if not path.exists():
+        settings = config.load()
+        table = load_polymers(settings["generator"][version]["parts"])[0]
+        table = table[table.hydrogen_mass_fraction >= settings["goal"]["hydrogen_mass_fraction_min"]]
+        rank = scoring.cautious_tg(table.tg_steering_c, table.tg_steering_spread_c)
+        table = table.loc[rank.nlargest(settings["loop"]["starters_checked"]).index].reset_index(drop=True)
+        near = [tg.similarity(np.stack(pool.map(features._row, part, chunksize=20)), steering.x).max(1)
+                for part in np.array_split(table.smiles.to_numpy(object), max(1, len(table) // 1000))]
+        table["nearest_measured"] = np.concatenate(near)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        add_feasibility(table, pool).to_csv(path, index=False)
+    return pd.read_csv(path)
+
+
+class Search:
+    """One method with one seed. Finished rounds are read back from disk, so it can resume.
+
+    `stream` picks the random numbers, and is the seed unless a trial needs its own.
+    """
+
+    def __init__(self, version, arm, seed, folder=None, stream=None):
         assert arm in config.load()["loop"]["arms"], arm
         self.version, self.arm, self.seed, self.s = version, arm, seed, config.load()["loop"]
+        self.stream = seed if stream is None else stream
         self.folder = folder or config.local_dir() / "loop" / version / f"{arm}_seed{seed}"
         self.folder.mkdir(parents=True, exist_ok=True)
         self.measured = measured_identities()
         self.done = [pd.read_csv(f) for f in sorted(self.folder.glob("round_*.csv"))]
         if arm == "random_pi1m":
             everything = pd.read_csv(config.data_path("pi1m")).SMILES
-            pick = np.random.default_rng(seed).permutation(len(everything))
+            pick = np.random.default_rng(self.stream).permutation(len(everything))
             self.picks = everything.iloc[pick[:self.s["rounds"] * self.s["samples_per_round"]]].tolist()
-        elif arm == "genetic":
-            self.start = load_polymers(config.load()["generator"][version]["parts"])[0]     # as the generator had
-        else:
+        elif arm != "genetic":
             self.saved = self.folder / "learned.pt"        # weights ready to write round `ready`
             trained = config.local_dir() / "generator" / f"{version}_seed{seed}" / "model.pt"
             self.model, extra = generator.load(self.saved if self.saved.exists() else trained)
@@ -92,7 +122,7 @@ class Search:
 
     def write(self, number, count):
         """The strings for round `number`, counted from 1."""
-        mix = [self.seed, number]
+        mix = [self.stream, number]
         if self.arm == "random_pi1m":
             return self.picks[(number - 1) * count:number * count]
         if self.arm == "genetic":
@@ -104,21 +134,23 @@ class Search:
             learn(self.model, chosen, reminders, self.arm in ASKERS, mix)
             self.ready = number
             generator.save(self.model, self.saved, ready=number)
-        return self.model.sample(count, request() if self.arm in ASKERS else None, seed=100_000 * (self.seed + 1) + number)
+        return self.model.sample(count, request() if self.arm in ASKERS else None, seed=100_000 * (self.stream + 1) + number)
 
     def run(self, pool, steering, rounds=None, count=None, log=print):
+        if self.arm == "genetic":
+            self.start = starters(self.version, pool, steering)
         for number in range(len(self.done) + 1, (rounds or self.s["rounds"]) + 1):
             start = time.time()
             strings = self.write(number, count or self.s["samples_per_round"])
             wrote = time.time() - start
-            table = describe_all(strings, pool, steering)
+            table = add_feasibility(describe_all(strings, pool, steering), pool)
             table.to_csv(self.folder / f"round_{number:02d}.csv", index=False)
             self.done.append(table)
             best = self.best()
             log(f"{self.arm} seed {self.seed} round {number}: {table.smiles.notna().mean():.0%} usable, "
-                f"{table.identity.dropna().nunique()} different, {len(best)} chosen so far, "
+                f"{table.identity.dropna().nunique()} different, "
+                f"{table[scoring.allowed(table, self.measured)].identity.nunique()} allowed, {len(best)} chosen so far, "
                 f"median cautious Tg {best.cautious_tg_c.median():.0f} °C, "
-                f"{(best.nearest_measured < config.load()['tg_model']['unfamiliar_similarity']).sum()} unfamiliar, "
                 f"{wrote:.0f} s to write, {time.time() - start:.0f} s in all")
         return self.done
 

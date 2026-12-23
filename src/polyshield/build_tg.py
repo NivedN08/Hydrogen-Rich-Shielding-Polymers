@@ -50,7 +50,8 @@ def shared_errors(x, y, sim, first, group, kinds, folds=5):
             for k in kinds}
 
 
-def main():
+def two_halves():
+    """The measured data used for the two models, and the rows of the steering and judge halves."""
     settings = config.load()
     table = load_measured()
     data = prepared(table)
@@ -59,10 +60,17 @@ def main():
         keep = (table.quality == "ok").to_numpy()
     table = table[keep]
     x, sim, y = data["x"][keep], data["similarity"][np.ix_(keep, keep)], table.tg_c.to_numpy()
-    hydrogen, goal = table.hydrogen_mass_fraction.to_numpy(), settings["goal"]
-    passes = (hydrogen >= goal["hydrogen_mass_fraction_min"]) & (y >= goal["tg_min_c"])
-    limit = settings["tg_model"]["halves_similarity"]
-    first = splits.halves(sim, limit, passes)
+    goal = settings["goal"]
+    passes = ((table.hydrogen_mass_fraction >= goal["hydrogen_mass_fraction_min"]).to_numpy()
+              & (y >= goal["tg_min_c"]))
+    first = splits.halves(sim, settings["tg_model"]["halves_similarity"], passes)
+    return table, x, sim, y, passes, first
+
+
+def main():
+    table, x, sim, y, passes, first = two_halves()
+    hydrogen, goal = table.hydrogen_mass_fraction.to_numpy(), config.load()["goal"]
+    limit = config.load()["tg_model"]["halves_similarity"]
     a, b = np.flatnonzero(first), np.flatnonzero(~first)
 
     trial = shared_errors(x, y, sim, first, splits.clusters(sim, limit), ["gaussian", "boosting"])

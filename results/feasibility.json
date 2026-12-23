@@ -1,0 +1,17 @@
+{
+  "sa_limit": 4.125827003960041,
+  "measured_polymers_judged_by_the_others": {
+    "polymers": 7198,
+    "passing": 0.9134481800500139,
+    "failing: unseen surroundings": 0.041956098916365654,
+    "failing: unseen ring system": 0.006946373992775771,
+    "failing: high SA score": 0.05001389274798555
+  },
+  "pi1m": {
+    "polymers": 2000,
+    "passing": 0.621,
+    "failing: unseen surroundings": 0.371,
+    "failing: unseen ring system": 0.025,
+    "failing: high SA score": 0.0235
+  }
+}
