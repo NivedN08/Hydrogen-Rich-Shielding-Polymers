@@ -104,3 +104,11 @@ diversity:
   butina_distance_cutoff: 0.4   # Tanimoto distance, so clusters share similarity >= 0.6
 
 seeds: [0, 1, 2]
+
+# Molecular dynamics (simulate.py)
+simulation:
+  force_field: openff-2.3.0.offxml
+  charges: openff-gnn-am1bcc-1.0.0.pt
+  chains: 10
+  atoms_per_chain: 600
+  platform: OpenCL              # the Mac's graphics chip. Use CUDA on a cluster

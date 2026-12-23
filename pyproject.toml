@@ -17,6 +17,12 @@ dependencies = [
     "joblib",
 ]
 
+[project.optional-dependencies]
+md = [
+    "openff-toolkit>=0.19.1",
+    "openmm>=8.6.1",
+]
+
 [dependency-groups]
 dev = ["pytest"]
 

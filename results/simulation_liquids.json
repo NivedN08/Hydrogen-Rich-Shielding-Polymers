@@ -1,0 +1,20 @@
+[
+  {
+    "liquid": "Ethylbenzene",
+    "celsius": 25,
+    "measured": 0.8626,
+    "simulated": {
+      "openff-2.2.1.offxml": 0.8437121253623274,
+      "openff-2.3.0.offxml": 0.8688104924662541
+    }
+  },
+  {
+    "liquid": "tert-Butylbenzene",
+    "celsius": 20,
+    "measured": 0.8665,
+    "simulated": {
+      "openff-2.2.1.offxml": 0.8676735399644357,
+      "openff-2.3.0.offxml": 0.8907508683381296
+    }
+  }
+]

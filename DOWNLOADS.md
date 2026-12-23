@@ -23,7 +23,7 @@ curl -L -o ../downloads/ORNL-1843_neutron_removal_1955.pdf https://www.osti.gov/
 
 | Folder | Size | Safe to delete? |
 |---|---|---|
-| `repo/.venv/` | about 950 MB | Yes. `uv sync` rebuilds it |
+| `repo/.venv/` | about 1.2 GB, including the simulation packages (a 110 MB download) | Yes. `uv sync --extra md` rebuilds it |
 | `repo/local/` | about 520 MB, more once the generator is trained | Mostly. `measured_tg.csv`, `tg_*` and `models/` can be rebuilt with the steps in the README, which take about an hour. Keep `polyinfo_values_to_check.csv`, which holds hand-checked notes |
 | `data/` | about 490 MB | No. The code reads these files, and the PolyInfo table can't be shared from here |
 
