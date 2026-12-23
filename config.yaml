@@ -96,7 +96,7 @@ loop:
 # How leads are chosen from everything the searches found (leads.py). Fixed before any candidate was ranked.
 leads:
   min_chance: 0.80              # estimated chance that the real Tg meets the goal, from a model of all measured data
-  checked_by_hand: 40           # at most this many go on to the check by hand, best chance first
+  checked_by_hand: 40           # at most this many go on to the check by hand, best chance first (lifted later, see LEADS.md)
 
 diversity:
   fingerprint_radius: 2

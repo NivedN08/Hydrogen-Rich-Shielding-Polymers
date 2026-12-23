@@ -1,0 +1,1210 @@
+{
+  "leads": [
+    {
+      "name": "L1",
+      "rank": 1,
+      "repeat_unit": "*c1ccc(-c2ccc(*)c(-c3ccc(C(C)(C)C)cc3)c2C)c(C)c1C",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "Cc1c(B(O)O)ccc(B(O)O)c1C",
+          "from": [
+            "1,4-dibromo-2,3-dimethylbenzene"
+          ],
+          "steps": [
+            "Turn both bromides into boronic acids"
+          ]
+        },
+        {
+          "smiles": "Cc1c(Br)ccc(Br)c1-c2ccc(C(C)(C)C)cc2",
+          "from": [
+            "2-bromo-6-nitrotoluene",
+            "4-tert-butylphenylboronic acid"
+          ],
+          "steps": [
+            "Couple with 4-tert-butylphenylboronic acid",
+            "Reduce the nitro group to an amine",
+            "Brominate opposite the amine",
+            "Replace the amine with bromine"
+          ]
+        }
+      ],
+      "caution": "Some bromine goes to the wrong place in monomer 2's third step, so the right product must be separated."
+    },
+    {
+      "name": "L2",
+      "rank": 9,
+      "repeat_unit": "*c1ccc(C2(c3ccc(*)cc3)CCC(c3ccc(C(C)(C)C)cc3)C2)cc1",
+      "joined_by": "nickel",
+      "monomers": [
+        {
+          "smiles": "c1cc(OS(=O)(=O)C(F)(F)F)ccc1C1(c2ccc(OS(=O)(=O)C(F)(F)F)cc2)CCC(c2ccc(C(C)(C)C)cc2)C1",
+          "from": [
+            "2-cyclopentenone",
+            "4-tert-butylphenylboronic acid",
+            "phenol"
+          ],
+          "steps": [
+            "Add 4-tert-butylphenylboronic acid to the double bond",
+            "Join two phenols at the ketone carbon",
+            "Turn both phenols into triflates"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L3",
+      "rank": 13,
+      "repeat_unit": "*c1cc(-c2ccc(C(C)(C)C)cc2)cc(-c2cc(C)c(*)c(C)c2C)c1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "OB(O)c1cc(B(O)O)cc(-c2ccc(C(C)(C)C)cc2)c1",
+          "from": [
+            "1,3,5-tribromobenzene",
+            "4-tert-butylphenylboronic acid"
+          ],
+          "steps": [
+            "Couple with 4-tert-butylphenylboronic acid once",
+            "Turn both bromides into boronic acids"
+          ]
+        },
+        {
+          "smiles": "Cc1cc(Br)c(C)c(C)c1Br",
+          "from": [
+            "1,4-dibromo-2,3,5-trimethylbenzene"
+          ],
+          "steps": []
+        }
+      ],
+      "caution": "Adding one ring to tribromobenzene also gives products with two or three, which must be separated."
+    },
+    {
+      "name": "L4",
+      "rank": 17,
+      "repeat_unit": "*c1ccc(-c2cc(*)c(C)c(C)c2C)cc1-c1ccc(C(C)(C)C)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "Brc1ccc(Br)c(-c2ccc(C(C)(C)C)cc2)c1",
+          "from": [
+            "1,4-dibromo-2-iodobenzene",
+            "4-tert-butylphenylboronic acid"
+          ],
+          "steps": [
+            "Couple with 4-tert-butylphenylboronic acid at the iodine"
+          ]
+        },
+        {
+          "smiles": "Cc1c(B(O)O)cc(B(O)O)c(C)c1C",
+          "from": [
+            "1,5-dibromo-2,3,4-trimethylbenzene"
+          ],
+          "steps": [
+            "Turn both bromides into boronic acids"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L5",
+      "rank": 27,
+      "repeat_unit": "*Nc1ccc(C2(c3ccc(C(*)=O)cc3)CCC(C(C)(C)C)C2)cc1C",
+      "joined_by": "amide",
+      "monomers": [
+        {
+          "smiles": "Cc1cc(C2(c3ccc(C(=O)O)cc3)CCC(C(C)(C)C)C2)ccc1N",
+          "from": [
+            "3-tert-butylcyclopentanone",
+            "1,4-dibromobenzene",
+            "o-toluidine"
+          ],
+          "steps": [
+            "Add 4-bromophenyl to the ketone",
+            "Join o-toluidine at the same carbon",
+            "Replace the bromine with a nitrile",
+            "Hydrolyze the nitrile to the acid"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L6",
+      "rank": 28,
+      "repeat_unit": "*c1ccc(C2(c3ccc(-c4cc(*)c(C)c(C)c4C)cc3)CCCCC2)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "c1cc(OS(=O)(=O)C(F)(F)F)ccc1C1(c2ccc(OS(=O)(=O)C(F)(F)F)cc2)CCCCC1",
+          "from": [
+            "bisphenol Z"
+          ],
+          "steps": [
+            "Turn both phenols into triflates"
+          ]
+        },
+        {
+          "smiles": "Cc1c(B(O)O)cc(B(O)O)c(C)c1C",
+          "from": [
+            "1,5-dibromo-2,3,4-trimethylbenzene"
+          ],
+          "steps": [
+            "Turn both bromides into boronic acids"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L7",
+      "rank": 35,
+      "repeat_unit": "*c1ccc(-c2ccc(-c3ccc(C4(c5ccc(C(C)(C)C)cc5)CC(*)CC(C)(C)C4)cc3)cc2)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "OB(O)c1ccc(B(O)O)cc1",
+          "from": [
+            "1,4-benzenediboronic acid"
+          ],
+          "steps": []
+        },
+        {
+          "smiles": "CC1(C)CC(c2ccc(Br)cc2)CC(c2ccc(OS(=O)(=O)C(F)(F)F)cc2)(c2ccc(C(C)(C)C)cc2)C1",
+          "from": [
+            "5,5-dimethyl-2-cyclohexenone",
+            "4-bromophenylboronic acid",
+            "1-bromo-4-tert-butylbenzene",
+            "phenol"
+          ],
+          "steps": [
+            "Add 4-bromophenylboronic acid to the double bond",
+            "Add 4-tert-butylphenyl to the ketone",
+            "Join phenol at the same carbon",
+            "Turn the phenol into a triflate"
+          ]
+        }
+      ],
+      "caution": "Use a Grignard reagent for the ketone step. A lithium reagent would attack the bromine."
+    },
+    {
+      "name": "L8",
+      "rank": 7,
+      "repeat_unit": "*c1ccc(C2(c3ccc(*)c(-c4ccc(C(C)(C)C)cc4)c3C)CCC2)cc1",
+      "joined_by": "nickel",
+      "monomers": [
+        {
+          "smiles": "c1cc(OS(=O)(=O)C(F)(F)F)ccc1C1(c2ccc(OS(=O)(=O)C(F)(F)F)c(-c3ccc(C(C)(C)C)cc3)c2C)CCC1",
+          "from": [
+            "2-bromo-3-methylphenol",
+            "4-tert-butylphenylboronic acid",
+            "cyclobutanone",
+            "phenol"
+          ],
+          "steps": [
+            "Couple with 4-tert-butylphenylboronic acid",
+            "Brominate opposite the OH group",
+            "Swap the bromine for lithium and add the ring to cyclobutanone",
+            "Join phenol at the same carbon, in cool, mild acid",
+            "Turn both phenols into triflates"
+          ]
+        }
+      ],
+      "caution": "The route uses all five steps."
+    },
+    {
+      "name": "L9",
+      "rank": 11,
+      "repeat_unit": "*C(=O)Nc1ccc(C2(c3ccc(*)cc3)CCCCCC(CC)C2)cc1",
+      "joined_by": "amide",
+      "monomers": [
+        {
+          "smiles": "CCC1CCCCCC(c2ccc(N)cc2)(c2ccc(C(=O)O)cc2)C1",
+          "from": [
+            "2-cyclooctenone",
+            "bromoethane",
+            "1,4-dibromobenzene",
+            "aniline"
+          ],
+          "steps": [
+            "Add ethyl to the double bond",
+            "Add 4-bromophenyl to the ketone",
+            "Join aniline at the same carbon",
+            "Replace the bromine with a nitrile",
+            "Hydrolyze the nitrile to the acid"
+          ]
+        }
+      ],
+      "caution": "The route uses all five steps. The eight-membered ring may form a double bond instead of joining, so the yield may be low."
+    },
+    {
+      "name": "L10",
+      "rank": 16,
+      "repeat_unit": "*c1ccc(-c2ccc(-c3cc(*)c(C)c(C(C)C)c3C)c(-c3ccc(C(C)(C)C)cc3)c2C)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "Cc1c(Br)ccc(Br)c1-c2ccc(C(C)(C)C)cc2",
+          "from": [
+            "2-bromo-6-nitrotoluene",
+            "4-tert-butylphenylboronic acid"
+          ],
+          "steps": [
+            "Couple with 4-tert-butylphenylboronic acid",
+            "Reduce the nitro group to an amine",
+            "Brominate opposite the amine",
+            "Replace the amine with bromine"
+          ]
+        },
+        {
+          "smiles": "CC(C)c1c(C)c(B(O)O)cc(-c2ccc(B(O)O)cc2)c1C",
+          "from": [
+            "2-isopropyl-1,3-dimethylbenzene",
+            "4-hydroxyphenylboronic acid"
+          ],
+          "steps": [
+            "Brominate beside both methyl groups",
+            "Couple with 4-hydroxyphenylboronic acid once",
+            "Turn the phenol into a triflate",
+            "Turn the bromide and triflate into boronic acids"
+          ]
+        }
+      ],
+      "caution": "Some bromine goes to the wrong place in monomer 1's third step, so the right product must be separated. In monomer 2, the coupling has to stop after one bromine."
+    },
+    {
+      "name": "L11",
+      "rank": 34,
+      "repeat_unit": "*Nc1ccc(C2(c3ccc(C(*)=O)cc3)CCC(C(C)C)C2)cc1-c1ccc(C(C)(C)C)cc1",
+      "joined_by": "amide",
+      "monomers": [
+        {
+          "smiles": "CC(C)C1CCC(c2ccc(C(=O)O)cc2)(c2ccc(N)c(-c3ccc(C(C)(C)C)cc3)c2)C1",
+          "from": [
+            "3-isopropylcyclopentanone",
+            "1,4-dibromobenzene",
+            "4'-tert-butylbiphenyl-2-amine"
+          ],
+          "steps": [
+            "Add 4-bromophenyl to the ketone",
+            "Join 4'-tert-butylbiphenyl-2-amine at the same carbon",
+            "Replace the bromine with a nitrile",
+            "Hydrolyze the nitrile to the acid"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L12",
+      "rank": 49,
+      "repeat_unit": "*Nc1ccc(C2(c3ccc(C(*)=O)cc3)CCC(C)(C)C2)cc1C(C)(C)C",
+      "joined_by": "amide",
+      "monomers": [
+        {
+          "smiles": "CC1(C)CCC(c2ccc(C(=O)O)cc2)(c2ccc(N)c(C(C)(C)C)c2)C1",
+          "from": [
+            "3,3-dimethylcyclopentanone",
+            "1,4-dibromobenzene",
+            "2-tert-butylaniline"
+          ],
+          "steps": [
+            "Add 4-bromophenyl to the ketone",
+            "Join 2-tert-butylaniline at the same carbon",
+            "Replace the bromine with a nitrile",
+            "Hydrolyze the nitrile to the acid"
+          ]
+        }
+      ],
+      "caution": "The amine beside a tert-butyl group reacts slowly. Hydrolyze the nitrile with base, because hot strong acid can strip that group."
+    },
+    {
+      "name": "L13",
+      "rank": 51,
+      "repeat_unit": "*c1ccc(-c2cc(*)c(C)c(C)c2-c2ccc(C(C)(C)C)cc2)c(C)c1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "Cc1cc(B(O)O)ccc1B(O)O",
+          "from": [
+            "2,5-dibromotoluene"
+          ],
+          "steps": [
+            "Turn both bromides into boronic acids"
+          ]
+        },
+        {
+          "smiles": "Cc1c(C)c(-c2ccc(C(C)(C)C)cc2)c(Br)cc1Br",
+          "from": [
+            "4,6-dibromo-2,3-dimethylaniline",
+            "4-tert-butylphenylboronic acid"
+          ],
+          "steps": [
+            "Replace the amine with iodine",
+            "Couple with 4-tert-butylphenylboronic acid at the iodine"
+          ]
+        }
+      ],
+      "caution": "The iodine is crowded, so its coupling will be slow."
+    },
+    {
+      "name": "L14",
+      "rank": 69,
+      "repeat_unit": "*C(=O)Nc1ccc(C2(c3ccc(*)cc3)CCCCCCC2)cc1C(C)(C)C",
+      "joined_by": "amide",
+      "monomers": [
+        {
+          "smiles": "O=C(O)c1ccc(C2(c3ccc(N)c(C(C)(C)C)c3)CCCCCCC2)cc1",
+          "from": [
+            "cyclooctanone",
+            "1,4-dibromobenzene",
+            "2-tert-butylaniline"
+          ],
+          "steps": [
+            "Add 4-bromophenyl to the ketone",
+            "Join 2-tert-butylaniline at the same carbon",
+            "Replace the bromine with a nitrile",
+            "Hydrolyze the nitrile to the acid"
+          ]
+        }
+      ],
+      "caution": "The amine beside a tert-butyl group reacts slowly. Hydrolyze the nitrile with base, because hot strong acid can strip that group. The eight-membered ring may form a double bond instead of joining."
+    },
+    {
+      "name": "L15",
+      "rank": 100,
+      "repeat_unit": "*c1cc(C)c(-c2cc(C)c(*)cc2-c2ccc(C(C)(C)C)cc2)cc1C",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "Cc1cc(B(O)O)c(C)cc1B(O)O",
+          "from": [
+            "2,5-dibromo-p-xylene"
+          ],
+          "steps": [
+            "Turn both bromides into boronic acids"
+          ]
+        },
+        {
+          "smiles": "Cc1cc(Br)c(-c2ccc(C(C)(C)C)cc2)cc1Br",
+          "from": [
+            "1,4-dibromo-2-iodo-5-methylbenzene",
+            "4-tert-butylphenylboronic acid"
+          ],
+          "steps": [
+            "Couple with 4-tert-butylphenylboronic acid at the iodine"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L16",
+      "rank": 106,
+      "repeat_unit": "*c1ccc(C(C)(C)c2cc(C)c(NC(=O)c3cc(*)cc(C(C)(C)C)c3)c(C)c2C)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "Cc1cc(C(C)(C)c2ccc(Br)cc2)c(C)c(C)c1NC(=O)c1cc(Br)cc(C(C)(C)C)c1",
+          "from": [
+            "2-(4-bromophenyl)propan-2-ol",
+            "2,3,6-trimethylaniline",
+            "3-bromo-5-tert-butylbenzoic acid"
+          ],
+          "steps": [
+            "Join the alcohol and the amine's ring",
+            "Form the amide",
+            "Turn both bromides of half of it into boronic acids"
+          ]
+        }
+      ],
+      "caution": "The first step joins beside a methyl group. It will be slow and can reverse in hot acid."
+    },
+    {
+      "name": "L17",
+      "rank": 148,
+      "repeat_unit": "*c1ccc(-c2cc(*)c(-c3ccc(C(C)(C)C)cc3)c(C(C)C)c2)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "OB(O)c1ccc(B(O)O)cc1",
+          "from": [
+            "1,4-benzenediboronic acid"
+          ],
+          "steps": []
+        },
+        {
+          "smiles": "CC(C)c1cc(Br)cc(Br)c1-c2ccc(C(C)(C)C)cc2",
+          "from": [
+            "2,4-dibromo-6-isopropylaniline",
+            "4-tert-butylphenylboronic acid"
+          ],
+          "steps": [
+            "Replace the amine with iodine",
+            "Couple with 4-tert-butylphenylboronic acid at the iodine"
+          ]
+        }
+      ],
+      "caution": "The iodine is crowded, so some coupling may happen at a bromine instead."
+    },
+    {
+      "name": "L18",
+      "rank": 149,
+      "repeat_unit": "*c1cc(C(=O)Nc2ccc(-c3cc(*)c(-c4ccc(C(C)(C)C)cc4)c(C)c3)c(C)c2C)cc(C(C)(C)C)c1C",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "Cc1c(B(O)O)cc(C(=O)Nc2ccc(B(O)O)c(C)c2C)cc1C(C)(C)C",
+          "from": [
+            "3-tert-butyl-4-methylbenzoic acid",
+            "4-bromo-2,3-dimethylaniline"
+          ],
+          "steps": [
+            "Brominate beside the methyl group",
+            "Form the amide",
+            "Turn both bromides into boronic acids"
+          ]
+        },
+        {
+          "smiles": "Cc1cc(Br)cc(Br)c1-c2ccc(C(C)(C)C)cc2",
+          "from": [
+            "2,4-dibromo-6-methylaniline",
+            "4-tert-butylphenylboronic acid"
+          ],
+          "steps": [
+            "Replace the amine with iodine",
+            "Couple with 4-tert-butylphenylboronic acid at the iodine"
+          ]
+        }
+      ],
+      "caution": "Bromination may knock off some tert-butyl groups. The iodine in monomer 2 is crowded."
+    },
+    {
+      "name": "L19",
+      "rank": 158,
+      "repeat_unit": "*c1cc(-c2ccc(-c3cc(*)c(C)c(C)c3)cc2C(C)C)c(C)cc1-c1ccc(C(C)(C)C)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "Cc1cc(-c2ccc(C(C)(C)C)cc2)c(B(O)O)cc1B(O)O",
+          "from": [
+            "2,4-dibromo-5-methylaniline",
+            "4-tert-butylphenylboronic acid"
+          ],
+          "steps": [
+            "Replace the amine with iodine",
+            "Couple with 4-tert-butylphenylboronic acid at the iodine",
+            "Turn both bromides into boronic acids"
+          ]
+        },
+        {
+          "smiles": "Cc1cc(-c2ccc(OS(=O)(=O)C(F)(F)F)c(C(C)C)c2)cc(OS(=O)(=O)C(F)(F)F)c1C",
+          "from": [
+            "4-bromo-2-isopropylphenol",
+            "5-bromo-2,3-dimethylphenol"
+          ],
+          "steps": [
+            "Turn the first bromide into a boronic acid",
+            "Couple the two",
+            "Turn both phenols into triflates"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L20",
+      "rank": 162,
+      "repeat_unit": "*c1cc(-c2ccc(-c3ccc(*)c(C)c3C)cc2C(C)(C)C)ccc1C",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "Cc1c(B(O)O)ccc(B(O)O)c1C",
+          "from": [
+            "1,4-dibromo-2,3-dimethylbenzene"
+          ],
+          "steps": [
+            "Turn both bromides into boronic acids"
+          ]
+        },
+        {
+          "smiles": "Cc1ccc(-c2ccc(OS(=O)(=O)C(F)(F)F)cc2C(C)(C)C)cc1OS(=O)(=O)C(F)(F)F",
+          "from": [
+            "4-bromo-3-tert-butylphenol",
+            "3-hydroxy-4-methylphenylboronic acid"
+          ],
+          "steps": [
+            "Couple the two",
+            "Turn both phenols into triflates"
+          ]
+        }
+      ],
+      "caution": "The coupling beside the tert-butyl group needs a very active catalyst."
+    },
+    {
+      "name": "L21",
+      "rank": 188,
+      "repeat_unit": "*c1ccc(C2(C)CCc3cc(-c4cc(*)c(-c5ccc(C(C)(C)C)cc5)cc4C(C)(C)C)ccc32)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "CC1(c2ccc(B(O)O)cc2)CCc2cc(B(O)O)ccc21",
+          "from": [
+            "5-bromo-1-indanone",
+            "phenol"
+          ],
+          "steps": [
+            "Add methyl to the ketone",
+            "Join phenol at the same carbon",
+            "Turn the phenol into a triflate",
+            "Turn the bromide and triflate into boronic acids"
+          ]
+        },
+        {
+          "smiles": "CC(C)(C)c1cc(-c2ccc(C(C)(C)C)cc2)c(Br)cc1Br",
+          "from": [
+            "4-bromo-3-tert-butylaniline",
+            "4-tert-butylphenylboronic acid"
+          ],
+          "steps": [
+            "Brominate beside the amine",
+            "Replace the amine with iodine",
+            "Couple with 4-tert-butylphenylboronic acid at the iodine"
+          ]
+        }
+      ],
+      "caution": "The alcohol made in the first step can lose water and pair up. The chain-forming bromine is beside a tert-butyl group, which may keep chains short."
+    },
+    {
+      "name": "L22",
+      "rank": 304,
+      "repeat_unit": "*c1ccc(C2(c3ccc(*)cc3)CC(C(C)C)C2)cc1",
+      "joined_by": "nickel",
+      "monomers": [
+        {
+          "smiles": "CC(C)C1CC(c2ccc(OS(=O)(=O)C(F)(F)F)cc2)(c2ccc(OS(=O)(=O)C(F)(F)F)cc2)C1",
+          "from": [
+            "3-isopropylcyclobutanone",
+            "4-bromoanisole",
+            "phenol"
+          ],
+          "steps": [
+            "Add 4-methoxyphenyl to the ketone",
+            "Join phenol at the same carbon",
+            "Free the methoxy group to a phenol",
+            "Turn both phenols into triflates"
+          ]
+        }
+      ],
+      "caution": "No seller was found for the starting ketone. Adding two phenols to it directly might save two steps."
+    },
+    {
+      "name": "L23",
+      "rank": 315,
+      "repeat_unit": "*c1cc(-c2ccc(C(C)(C)C)cc2)cc(-c2ccc(-c3cc(*)c(C)c(C)c3)cc2C(C)(C)C)c1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "OB(O)c1cc(B(O)O)cc(-c2ccc(C(C)(C)C)cc2)c1",
+          "from": [
+            "1,3,5-tribromobenzene",
+            "4-tert-butylphenylboronic acid"
+          ],
+          "steps": [
+            "Couple with 4-tert-butylphenylboronic acid once",
+            "Turn both bromides into boronic acids"
+          ]
+        },
+        {
+          "smiles": "Cc1cc(-c2ccc(OS(=O)(=O)C(F)(F)F)c(C(C)(C)C)c2)cc(OS(=O)(=O)C(F)(F)F)c1C",
+          "from": [
+            "2-tert-butyl-4-(pinacolboronate)phenol",
+            "5-bromo-2,3-dimethylphenol"
+          ],
+          "steps": [
+            "Couple the two",
+            "Turn both phenols into triflates"
+          ]
+        }
+      ],
+      "caution": "Adding one ring to tribromobenzene also gives products with two or three, which must be separated. A triflate beside a tert-butyl group may keep chains short."
+    },
+    {
+      "name": "L24",
+      "rank": 342,
+      "repeat_unit": "*c1ccc(-c2cc(C(C)(C)C)c(-c3cc(C)c(*)c(C)c3)cc2-c2ccc(C(C)(C)C)cc2)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "Cc1cc(B(O)O)cc(C)c1-c1ccc(B(O)O)cc1",
+          "from": [
+            "4-bromo-3,5-dimethylphenol",
+            "4-hydroxyphenylboronic acid"
+          ],
+          "steps": [
+            "Couple the two",
+            "Turn both phenols into triflates",
+            "Turn both triflates into boronic acids"
+          ]
+        },
+        {
+          "smiles": "CC(C)(C)c1cc(Br)c(-c2ccc(C(C)(C)C)cc2)cc1Br",
+          "from": [
+            "3-bromo-4-tert-butylaniline",
+            "4-tert-butylphenylboronic acid"
+          ],
+          "steps": [
+            "Brominate beside the amine",
+            "Replace the amine with iodine",
+            "Couple with 4-tert-butylphenylboronic acid at the iodine"
+          ]
+        }
+      ],
+      "caution": "The chain-forming bromine is beside a tert-butyl group, which may keep chains short."
+    },
+    {
+      "name": "L25",
+      "rank": 359,
+      "repeat_unit": "*c1ccc(C2(c3ccc(*)cc3)CC(C3CCCC3)C2)cc1",
+      "joined_by": "nickel",
+      "monomers": [
+        {
+          "smiles": "C1CCCC1C1CC(c2ccc(OS(=O)(=O)C(F)(F)F)cc2)(c2ccc(OS(=O)(=O)C(F)(F)F)cc2)C1",
+          "from": [
+            "3-cyclopentylcyclobutanone",
+            "4-bromoanisole",
+            "phenol"
+          ],
+          "steps": [
+            "Add 4-methoxyphenyl to the ketone",
+            "Join phenol at the same carbon",
+            "Free the methoxy group to a phenol",
+            "Turn both phenols into triflates"
+          ]
+        }
+      ],
+      "caution": "Adding two phenols to the ketone directly might save two steps."
+    },
+    {
+      "name": "L26",
+      "rank": 361,
+      "repeat_unit": "*NC1CCC(NC(=O)c2cc(C(*)=O)cc(C(C)(C)C)c2)CC1",
+      "joined_by": "amide",
+      "monomers": [
+        {
+          "smiles": "NC1CCC(N)CC1",
+          "from": [
+            "1,4-cyclohexanediamine"
+          ],
+          "steps": []
+        },
+        {
+          "smiles": "CC(C)(C)c1cc(C(=O)Cl)cc(C(=O)Cl)c1",
+          "from": [
+            "5-tert-butylisophthaloyl dichloride"
+          ],
+          "steps": []
+        }
+      ],
+      "caution": "The amine comes in two shapes, cis and trans. A mixture should dissolve better."
+    },
+    {
+      "name": "L27",
+      "rank": 367,
+      "repeat_unit": "*c1ccc(-c2c(C)cc(-c3ccc(-c4ccc(*)c(C(C)(C)C)c4)c(C(C)(C)C)c3)cc2C)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "Cc1cc(B(O)O)cc(C)c1-c1ccc(B(O)O)cc1",
+          "from": [
+            "4-bromo-3,5-dimethylphenol",
+            "4-hydroxyphenylboronic acid"
+          ],
+          "steps": [
+            "Couple the two",
+            "Turn both phenols into triflates",
+            "Turn both triflates into boronic acids"
+          ]
+        },
+        {
+          "smiles": "CC(C)(C)c1cc(-c2ccc(OS(=O)(=O)C(F)(F)F)cc2C(C)(C)C)ccc1OS(=O)(=O)C(F)(F)F",
+          "from": [
+            "4-bromo-3-tert-butylphenol",
+            "2-tert-butyl-4-(pinacolboronate)phenol"
+          ],
+          "steps": [
+            "Couple the two",
+            "Turn both phenols into triflates"
+          ]
+        }
+      ],
+      "caution": "The coupling beside the tert-butyl group needs a very active catalyst. A triflate beside a tert-butyl group may keep chains short."
+    },
+    {
+      "name": "L28",
+      "rank": 373,
+      "repeat_unit": "*c1ccc(C(C)(C)c2cc(C)c(NC(=O)c3cc(*)c(C)c(C(C)(C)C)c3)cc2C)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "Cc1cc(C(C)(C)c2ccc(Br)cc2)c(C)cc1NC(=O)c1cc(Br)c(C)c(C(C)(C)C)c1",
+          "from": [
+            "2-(4-bromophenyl)propan-2-ol",
+            "2,5-dimethylaniline",
+            "3-tert-butyl-4-methylbenzoic acid"
+          ],
+          "steps": [
+            "Join the alcohol and the amine's ring",
+            "Brominate the acid beside its methyl group",
+            "Form the amide",
+            "Turn both bromides of half of it into boronic acids"
+          ]
+        }
+      ],
+      "caution": "The first step joins beside a methyl group. It will be slow and can reverse in hot acid. Bromination may knock off some tert-butyl groups."
+    },
+    {
+      "name": "L29",
+      "rank": 403,
+      "repeat_unit": "*c1cc(-c2cc(*)c(C)c(CC)c2C)ccc1-c1ccc(C(C)(C)C)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "CCc1c(C)c(B(O)O)cc(B(O)O)c1C",
+          "from": [
+            "2-ethyl-1,3-dimethylbenzene"
+          ],
+          "steps": [
+            "Brominate beside both methyl groups",
+            "Turn both bromides into boronic acids"
+          ]
+        },
+        {
+          "smiles": "Brc1ccc(-c2ccc(C(C)(C)C)cc2)c(Br)c1",
+          "from": [
+            "2,4-dibromo-1-iodobenzene",
+            "4-tert-butylphenylboronic acid"
+          ],
+          "steps": [
+            "Couple with 4-tert-butylphenylboronic acid at the iodine"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L30",
+      "rank": 416,
+      "repeat_unit": "*c1ccc(-c2cc(C(=O)Nc3cc(*)c(C(C)(C)C)cc3-c3ccc(C(C)(C)C)cc3)cc(C(C)(C)C)c2)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "OB(O)c1ccc(B(O)O)cc1",
+          "from": [
+            "1,4-benzenediboronic acid"
+          ],
+          "steps": []
+        },
+        {
+          "smiles": "CC(C)(C)c1cc(-c3ccc(C(C)(C)C)cc3)c(NC(=O)c2cc(Br)cc(C(C)(C)C)c2)cc1Br",
+          "from": [
+            "3-bromo-4-tert-butylaniline",
+            "4-tert-butylphenylboronic acid",
+            "3-bromo-5-tert-butylbenzoic acid"
+          ],
+          "steps": [
+            "Add iodine beside the amine",
+            "Couple with 4-tert-butylphenylboronic acid at the iodine",
+            "Form the amide"
+          ]
+        }
+      ],
+      "caution": "The chain-forming bromine is beside a tert-butyl group, which may keep chains short."
+    },
+    {
+      "name": "L31",
+      "rank": 419,
+      "repeat_unit": "*c1ccc(-c2ccc(C3(*)CCCCCCCCCCC3)cc2)c(-c2ccc(-c3ccccc3)cc2)c1",
+      "joined_by": "nickel",
+      "monomers": [
+        {
+          "smiles": "C1CCCCCCCCCCC1(c1ccc(OS(=O)(=O)C(F)(F)F)cc1)c1ccc(OS(=O)(=O)C(F)(F)F)c(-c2ccc(-c3ccccc3)cc2)c1",
+          "from": [
+            "cyclododecanone",
+            "4-bromoanisole",
+            "2-(4-biphenylyl)phenol"
+          ],
+          "steps": [
+            "Add 4-methoxyphenyl to the ketone",
+            "Join 2-(4-biphenylyl)phenol at the same carbon",
+            "Free the methoxy group to a phenol",
+            "Turn both phenols into triflates"
+          ]
+        }
+      ],
+      "caution": "Acid can swap the rings around, giving by-products, so it should be kept mild."
+    },
+    {
+      "name": "L32",
+      "rank": 421,
+      "repeat_unit": "*c1cc(C(=O)Nc2ccc(-c3cc(C)c(*)c(CC)c3)cc2C(C)(C)C)cc(C(C)(C)C)c1",
+      "joined_by": "amide",
+      "monomers": [
+        {
+          "smiles": "CCc1cc(-c2ccc(N)c(C(C)(C)C)c2)cc(C)c1-c1cc(C(=O)O)cc(C(C)(C)C)c1",
+          "from": [
+            "2-ethyl-4-iodo-6-methylaniline",
+            "2-tert-butyl-4-(pinacolboronate)aniline",
+            "3-bromo-5-tert-butylbenzoic acid"
+          ],
+          "steps": [
+            "Replace the amine with bromine",
+            "Couple with the second compound at the iodine",
+            "Turn the bromide of the acid into a boronic acid",
+            "Couple the two"
+          ]
+        }
+      ],
+      "caution": "The amine beside a tert-butyl group reacts slowly."
+    },
+    {
+      "name": "L33",
+      "rank": 510,
+      "repeat_unit": "*c1ccc(-c2cc(CC)c(-c3ccc(*)c(C(C)(C)C)c3)cc2C)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "CCc1cc(Br)c(C)cc1Br",
+          "from": [
+            "1,4-dibromo-2-ethyl-5-methylbenzene"
+          ],
+          "steps": []
+        },
+        {
+          "smiles": "CC(C)(C)c1cc(B(O)O)ccc1-c1ccc(B(O)O)cc1",
+          "from": [
+            "4-bromo-3-tert-butylphenol",
+            "4-hydroxyphenylboronic acid"
+          ],
+          "steps": [
+            "Couple the two",
+            "Turn both phenols into triflates",
+            "Turn both triflates into boronic acids"
+          ]
+        }
+      ],
+      "caution": "The coupling beside the tert-butyl group needs a very active catalyst."
+    },
+    {
+      "name": "L34",
+      "rank": 515,
+      "repeat_unit": "*c1ccc(C(C)(C)c2ccc(-c3cc(*)c(C)c(C)c3C)c(C)c2)cc1",
+      "joined_by": "suzuki",
+      "monomers": [
+        {
+          "smiles": "Cc1c(B(O)O)cc(B(O)O)c(C)c1C",
+          "from": [
+            "1,5-dibromo-2,3,4-trimethylbenzene"
+          ],
+          "steps": [
+            "Turn both bromides into boronic acids"
+          ]
+        },
+        {
+          "smiles": "Cc1cc(C(C)(C)c2ccc(OS(=O)(=O)C(F)(F)F)cc2)ccc1OS(=O)(=O)C(F)(F)F",
+          "from": [
+            "4-[2-(4-hydroxyphenyl)propan-2-yl]-2-methylphenol"
+          ],
+          "steps": [
+            "Turn both phenols into triflates"
+          ]
+        }
+      ]
+    }
+  ],
+  "room_only_one_way": [
+    {
+      "rank": 77,
+      "repeat_unit": "*c1cc(-c2c(C)cc(*)c(-c3ccc(C(C)(C)C)cc3)c2C)cc(C)c1C",
+      "monomers": [
+        "Cc1cc(B(O)O)cc(B(O)O)c1C",
+        "Cc1cc(Br)c(-c2ccc(C(C)(C)C)cc2)c(C)c1Br"
+      ]
+    },
+    {
+      "rank": 281,
+      "repeat_unit": "*c1ccc(-c2ccc(-c3cc(C)c(*)c(-c4ccc(-c5ccc(C(C)(C)C)cc5)cc4)c3C)c(CC)c2)c(C(C)(C)C)c1",
+      "monomers": [
+        "Cc1cc(B(O)O)c(C)c(-c2ccc(-c3ccc(C(C)(C)C)cc3)cc2)c1B(O)O",
+        "CCc1cc(-c2ccc(OS(=O)(=O)C(F)(F)F)cc2C(C)(C)C)ccc1OS(=O)(=O)C(F)(F)F"
+      ]
+    },
+    {
+      "rank": 288,
+      "repeat_unit": "*c1ccc(C2(c3cc(C)c(*)c(-c4ccc(C(C)(C)C)cc4)c3)CC(C(C)C)C2)cc1",
+      "monomers": [
+        "CC(C)C1CC(c2ccc(OS(=O)(=O)C(F)(F)F)cc2)(c2cc(C)c(OS(=O)(=O)C(F)(F)F)c(-c3ccc(C(C)(C)C)cc3)c2)C1"
+      ]
+    },
+    {
+      "rank": 377,
+      "repeat_unit": "*c1ccc(C(C)(c2ccc(C(C)(C)C)cc2)c2ccc(-c3cc(C)c(*)c(C)c3C)c(C)c2)cc1",
+      "monomers": [
+        "Cc1cc(B(O)O)c(C)c(C)c1B(O)O",
+        "CC(c2ccc(C(C)(C)C)cc2)(c2ccc(OS(=O)(=O)C(F)(F)F)cc2)c2ccc(OS(=O)(=O)C(F)(F)F)c(C)c2"
+      ]
+    }
+  ],
+  "starting_compounds": {
+    "1,3,5-tribromobenzene": {
+      "smiles": "Brc1cc(Br)cc(Br)c1",
+      "pubchem": 12279
+    },
+    "1,4-benzenediboronic acid": {
+      "smiles": "OB(O)c1ccc(B(O)O)cc1",
+      "pubchem": 230478
+    },
+    "1,4-cyclohexanediamine": {
+      "smiles": "NC1CCC(N)CC1",
+      "pubchem": 18374
+    },
+    "1,4-dibromo-2,3,5-trimethylbenzene": {
+      "smiles": "Cc1cc(Br)c(C)c(C)c1Br",
+      "pubchem": 59929166
+    },
+    "1,4-dibromo-2,3-dimethylbenzene": {
+      "smiles": "Cc1c(Br)ccc(Br)c1C",
+      "pubchem": 12100427
+    },
+    "1,4-dibromo-2-ethyl-5-methylbenzene": {
+      "smiles": "CCc1cc(Br)c(C)cc1Br",
+      "pubchem": 144761763
+    },
+    "1,4-dibromo-2-iodo-5-methylbenzene": {
+      "smiles": "Cc1cc(Br)c(I)cc1Br",
+      "pubchem": 14493511
+    },
+    "1,4-dibromo-2-iodobenzene": {
+      "smiles": "Brc1ccc(Br)c(I)c1",
+      "pubchem": 13406348
+    },
+    "1,4-dibromobenzene": {
+      "smiles": "Brc1ccc(Br)cc1",
+      "pubchem": 7804
+    },
+    "1,5-dibromo-2,3,4-trimethylbenzene": {
+      "smiles": "Cc1c(Br)cc(Br)c(C)c1C",
+      "pubchem": 12455987
+    },
+    "1-bromo-4-tert-butylbenzene": {
+      "smiles": "CC(C)(C)c1ccc(Br)cc1",
+      "pubchem": 77595
+    },
+    "2,3,6-trimethylaniline": {
+      "smiles": "Cc1ccc(C)c(N)c1C",
+      "pubchem": 11958947
+    },
+    "2,4-dibromo-1-iodobenzene": {
+      "smiles": "Brc1ccc(I)c(Br)c1",
+      "pubchem": 13466725
+    },
+    "2,4-dibromo-5-methylaniline": {
+      "smiles": "Cc1cc(N)c(Br)cc1Br",
+      "pubchem": 817220
+    },
+    "2,4-dibromo-6-isopropylaniline": {
+      "smiles": "CC(C)c1cc(Br)cc(Br)c1N",
+      "pubchem": 13218908
+    },
+    "2,4-dibromo-6-methylaniline": {
+      "smiles": "Cc1cc(Br)cc(Br)c1N",
+      "pubchem": 458688
+    },
+    "2,5-dibromo-p-xylene": {
+      "smiles": "Cc1cc(Br)c(C)cc1Br",
+      "pubchem": 66175
+    },
+    "2,5-dibromotoluene": {
+      "smiles": "Cc1cc(Br)ccc1Br",
+      "pubchem": 12006
+    },
+    "2,5-dimethylaniline": {
+      "smiles": "Cc1ccc(C)c(N)c1",
+      "pubchem": 7259
+    },
+    "2-(4-biphenylyl)phenol": {
+      "smiles": "Oc1ccccc1-c1ccc(-c2ccccc2)cc1",
+      "pubchem": 12654140
+    },
+    "2-(4-bromophenyl)propan-2-ol": {
+      "smiles": "CC(C)(O)c1ccc(Br)cc1",
+      "pubchem": 12681920
+    },
+    "2-bromo-3-methylphenol": {
+      "smiles": "Cc1cccc(O)c1Br",
+      "pubchem": 265090
+    },
+    "2-bromo-6-nitrotoluene": {
+      "smiles": "Cc1c(Br)cccc1[N+](=O)[O-]",
+      "pubchem": 123537
+    },
+    "2-cyclooctenone": {
+      "smiles": "O=C1C=CCCCCC1",
+      "pubchem": 137176
+    },
+    "2-cyclopentenone": {
+      "smiles": "O=C1C=CCC1",
+      "pubchem": 13588
+    },
+    "2-ethyl-1,3-dimethylbenzene": {
+      "smiles": "CCc1c(C)cccc1C",
+      "pubchem": 17877
+    },
+    "2-ethyl-4-iodo-6-methylaniline": {
+      "smiles": "CCc1cc(I)cc(C)c1N",
+      "pubchem": 9992797
+    },
+    "2-isopropyl-1,3-dimethylbenzene": {
+      "smiles": "Cc1cccc(C)c1C(C)C",
+      "pubchem": 10236015
+    },
+    "2-tert-butyl-4-(pinacolboronate)aniline": {
+      "smiles": "CC(C)(C)c1cc(B2OC(C)(C)C(C)(C)O2)ccc1N",
+      "pubchem": 169098569
+    },
+    "2-tert-butyl-4-(pinacolboronate)phenol": {
+      "smiles": "CC(C)(C)c1cc(B2OC(C)(C)C(C)(C)O2)ccc1O",
+      "pubchem": 72219366
+    },
+    "2-tert-butylaniline": {
+      "smiles": "CC(C)(C)c1ccccc1N",
+      "pubchem": 80574
+    },
+    "3,3-dimethylcyclopentanone": {
+      "smiles": "CC1(C)CCC(=O)C1",
+      "pubchem": 643102
+    },
+    "3-bromo-4-tert-butylaniline": {
+      "smiles": "CC(C)(C)c1ccc(N)cc1Br",
+      "pubchem": 423726
+    },
+    "3-bromo-5-tert-butylbenzoic acid": {
+      "smiles": "CC(C)(C)c1cc(Br)cc(C(=O)O)c1",
+      "pubchem": 21088299
+    },
+    "3-cyclopentylcyclobutanone": {
+      "smiles": "O=C1CC(C2CCCC2)C1",
+      "pubchem": 58227857
+    },
+    "3-hydroxy-4-methylphenylboronic acid": {
+      "smiles": "Cc1ccc(B(O)O)cc1O",
+      "pubchem": 4187664
+    },
+    "3-isopropylcyclobutanone": {
+      "smiles": "CC(C)C1CC(=O)C1",
+      "pubchem": 13485108
+    },
+    "3-isopropylcyclopentanone": {
+      "smiles": "CC(C)C1CCC(=O)C1",
+      "pubchem": 12570572
+    },
+    "3-tert-butyl-4-methylbenzoic acid": {
+      "smiles": "Cc1ccc(C(=O)O)cc1C(C)(C)C",
+      "pubchem": 57704816
+    },
+    "3-tert-butylcyclopentanone": {
+      "smiles": "CC(C)(C)C1CCC(=O)C1",
+      "pubchem": 316769
+    },
+    "4'-tert-butylbiphenyl-2-amine": {
+      "smiles": "CC(C)(C)c1ccc(-c2ccccc2N)cc1",
+      "pubchem": 16768771
+    },
+    "4,6-dibromo-2,3-dimethylaniline": {
+      "smiles": "Cc1c(C)c(N)c(Br)cc1Br",
+      "pubchem": 2774626
+    },
+    "4-[2-(4-hydroxyphenyl)propan-2-yl]-2-methylphenol": {
+      "smiles": "Cc1cc(C(C)(C)c2ccc(O)cc2)ccc1O",
+      "pubchem": 14389009
+    },
+    "4-bromo-2,3-dimethylaniline": {
+      "smiles": "Cc1c(N)ccc(Br)c1C",
+      "pubchem": 23436909
+    },
+    "4-bromo-2-isopropylphenol": {
+      "smiles": "CC(C)c1cc(Br)ccc1O",
+      "pubchem": 14793482
+    },
+    "4-bromo-3,5-dimethylphenol": {
+      "smiles": "Cc1cc(O)cc(C)c1Br",
+      "pubchem": 81970
+    },
+    "4-bromo-3-tert-butylaniline": {
+      "smiles": "CC(C)(C)c1cc(N)ccc1Br",
+      "pubchem": 21508122
+    },
+    "4-bromo-3-tert-butylphenol": {
+      "smiles": "CC(C)(C)c1cc(O)ccc1Br",
+      "pubchem": 10998772
+    },
+    "4-bromoanisole": {
+      "smiles": "COc1ccc(Br)cc1",
+      "pubchem": 7730
+    },
+    "4-bromophenylboronic acid": {
+      "smiles": "OB(O)c1ccc(Br)cc1",
+      "pubchem": 79599
+    },
+    "4-hydroxyphenylboronic acid": {
+      "smiles": "OB(O)c1ccc(O)cc1",
+      "pubchem": 2734360
+    },
+    "4-tert-butylphenylboronic acid": {
+      "smiles": "CC(C)(C)c1ccc(B(O)O)cc1",
+      "pubchem": 2734320
+    },
+    "5,5-dimethyl-2-cyclohexenone": {
+      "smiles": "CC1(C)CC=CC(=O)C1",
+      "pubchem": 138322
+    },
+    "5-bromo-1-indanone": {
+      "smiles": "O=C1CCc2cc(Br)ccc21",
+      "pubchem": 520695
+    },
+    "5-bromo-2,3-dimethylphenol": {
+      "smiles": "Cc1cc(Br)cc(O)c1C",
+      "pubchem": 18629345
+    },
+    "5-tert-butylisophthaloyl dichloride": {
+      "smiles": "CC(C)(C)c1cc(C(=O)Cl)cc(C(=O)Cl)c1",
+      "pubchem": 11230680
+    },
+    "aniline": {
+      "smiles": "Nc1ccccc1",
+      "pubchem": 6115
+    },
+    "bisphenol Z": {
+      "smiles": "Oc1ccc(C2(c3ccc(O)cc3)CCCCC2)cc1",
+      "pubchem": 232446
+    },
+    "bromoethane": {
+      "smiles": "CCBr",
+      "pubchem": 6332
+    },
+    "cyclobutanone": {
+      "smiles": "O=C1CCC1",
+      "pubchem": 14496
+    },
+    "cyclododecanone": {
+      "smiles": "O=C1CCCCCCCCCCC1",
+      "pubchem": 13246
+    },
+    "cyclooctanone": {
+      "smiles": "O=C1CCCCCCC1",
+      "pubchem": 10403
+    },
+    "o-toluidine": {
+      "smiles": "Cc1ccccc1N",
+      "pubchem": 7242
+    },
+    "phenol": {
+      "smiles": "Oc1ccccc1",
+      "pubchem": 996
+    }
+  }
+}

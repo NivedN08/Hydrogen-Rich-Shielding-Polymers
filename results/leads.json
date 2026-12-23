@@ -17,6 +17,7 @@
       "tg_steering_c": 276.14014596568893,
       "nearest_any_measured": 0.34803936,
       "sa_score": 1.9660151157753045,
+      "steps_to_monomers": 5,
       "found_by": [
         "loop_seed0"
       ]
@@ -38,6 +39,7 @@
       "tg_steering_c": 277.1027518316977,
       "nearest_any_measured": 0.4025974,
       "sa_score": 2.6004482908581465,
+      "steps_to_monomers": 3,
       "found_by": [
         "genetic_seed0"
       ]
@@ -59,6 +61,7 @@
       "tg_steering_c": 270.1264771983889,
       "nearest_any_measured": 0.33526856,
       "sa_score": 1.918233844872292,
+      "steps_to_monomers": 2,
       "found_by": [
         "conditioning_loop_seed2"
       ]
@@ -80,6 +83,7 @@
       "tg_steering_c": 266.9140926069107,
       "nearest_any_measured": 0.40575096,
       "sa_score": 1.900751570624804,
+      "steps_to_monomers": 2,
       "found_by": [
         "conditioning_loop_seed2"
       ]
@@ -101,6 +105,7 @@
       "tg_steering_c": 256.5818393628675,
       "nearest_any_measured": 0.3638185,
       "sa_score": 2.6255558306236466,
+      "steps_to_monomers": 4,
       "found_by": [
         "genetic_seed0"
       ]
@@ -122,6 +127,7 @@
       "tg_steering_c": 278.8809310435285,
       "nearest_any_measured": 0.4496644,
       "sa_score": 2.0488981511871334,
+      "steps_to_monomers": 2,
       "found_by": [
         "conditioning_loop_seed1"
       ]
@@ -143,10 +149,620 @@
       "tg_steering_c": 281.55916492464394,
       "nearest_any_measured": 0.3714286,
       "sa_score": 2.816480939943432,
+      "steps_to_monomers": 4,
       "found_by": [
         "genetic_seed1"
       ]
+    },
+    {
+      "name": "L8",
+      "rank": 7,
+      "smiles": "*c1ccc(C2(c3ccc(*)c(-c4ccc(C(C)(C)C)cc4)c3C)CCC2)cc1",
+      "hydrogen_mass_fraction": 0.08006331537695628,
+      "aromatic_atom_fraction": 0.6666666666666666,
+      "mac_60_kev": 0.1873655416273073,
+      "mac_100_kev": 0.16284905409890477,
+      "mac_662_kev": 0.08324000816972607,
+      "mac_1250_kev": 0.061383545661109554,
+      "tg_c": 285.7191752859808,
+      "tg_90_percent_range_c": 87.58612749491762,
+      "chance": 0.9462784249658245,
+      "tg_judge_c": 268.6521647667868,
+      "tg_steering_c": 272.11646000169776,
+      "nearest_any_measured": 0.34089062,
+      "sa_score": 1.9905599699351875,
+      "steps_to_monomers": 5,
+      "found_by": [
+        "conditioning_loop_seed0"
+      ]
+    },
+    {
+      "name": "L9",
+      "rank": 11,
+      "smiles": "*C(=O)Nc1ccc(C2(c3ccc(*)cc3)CCCCCC(CC)C2)cc1",
+      "hydrogen_mass_fraction": 0.08161331434140491,
+      "aromatic_atom_fraction": 0.48,
+      "mac_60_kev": 0.18860678641577333,
+      "mac_100_kev": 0.1633112221305945,
+      "mac_662_kev": 0.08336503294100009,
+      "mac_1250_kev": 0.06147496406027438,
+      "tg_c": 282.78160474392257,
+      "tg_90_percent_range_c": 86.00919686022516,
+      "chance": 0.9433039264301646,
+      "tg_judge_c": 209.45706937521268,
+      "tg_steering_c": 284.445413794174,
+      "nearest_any_measured": 0.3916068,
+      "sa_score": 2.4855719197400106,
+      "steps_to_monomers": 5,
+      "found_by": [
+        "conditioning_loop_seed2"
+      ]
+    },
+    {
+      "name": "L10",
+      "rank": 16,
+      "smiles": "*c1ccc(-c2ccc(-c3cc(*)c(C)c(C(C)C)c3C)c(-c3ccc(C(C)(C)C)cc3)c2C)cc1",
+      "hydrogen_mass_fraction": 0.08160805285812595,
+      "aromatic_atom_fraction": 0.7058823529411765,
+      "mac_60_kev": 0.1875983335657196,
+      "mac_100_kev": 0.163069951558712,
+      "mac_662_kev": 0.08335731553404609,
+      "mac_1250_kev": 0.06147005096005505,
+      "tg_c": 283.7552753657766,
+      "tg_90_percent_range_c": 89.37812716876337,
+      "chance": 0.9383871699839323,
+      "tg_judge_c": 326.5918679322608,
+      "tg_steering_c": 269.01156632915615,
+      "nearest_any_measured": 0.3327396,
+      "sa_score": 2.31599974477602,
+      "steps_to_monomers": 8,
+      "found_by": [
+        "conditioning_loop_seed2"
+      ]
+    },
+    {
+      "name": "L11",
+      "rank": 34,
+      "smiles": "*Nc1ccc(C2(c3ccc(C(*)=O)cc3)CCC(C(C)C)C2)cc1-c1ccc(C(C)(C)C)cc1",
+      "hydrogen_mass_fraction": 0.08061659815322182,
+      "aromatic_atom_fraction": 0.5454545454545454,
+      "mac_60_kev": 0.18821676564745776,
+      "mac_100_kev": 0.16311145016189588,
+      "mac_662_kev": 0.08328760071933407,
+      "mac_1250_kev": 0.06141804879497838,
+      "tg_c": 277.16542308314547,
+      "tg_90_percent_range_c": 87.784109626014,
+      "chance": 0.9258954277792675,
+      "tg_judge_c": 244.78435358932887,
+      "tg_steering_c": 264.59623454318046,
+      "nearest_any_measured": 0.3015613,
+      "sa_score": 2.8597528571439543,
+      "steps_to_monomers": 4,
+      "found_by": [
+        "genetic_seed0"
+      ]
+    },
+    {
+      "name": "L12",
+      "rank": 49,
+      "smiles": "*Nc1ccc(C2(c3ccc(C(*)=O)cc3)CCC(C)(C)C2)cc1C(C)(C)C",
+      "hydrogen_mass_fraction": 0.08412037916328538,
+      "aromatic_atom_fraction": 0.46153846153846156,
+      "mac_60_kev": 0.18894392665365956,
+      "mac_100_kev": 0.163660023827201,
+      "mac_662_kev": 0.08355512405683997,
+      "mac_1250_kev": 0.06161517326518985,
+      "tg_c": 273.9939709800931,
+      "tg_90_percent_range_c": 90.38402437813573,
+      "chance": 0.9109421092318883,
+      "tg_judge_c": 224.68250722101018,
+      "tg_steering_c": 267.70901326194615,
+      "nearest_any_measured": 0.3685975,
+      "sa_score": 2.5577998680753264,
+      "steps_to_monomers": 4,
+      "found_by": [
+        "conditioning_loop_seed0"
+      ]
+    },
+    {
+      "name": "L13",
+      "rank": 51,
+      "smiles": "*c1ccc(-c2cc(*)c(C)c(C)c2-c2ccc(C(C)(C)C)cc2)c(C)c1",
+      "hydrogen_mass_fraction": 0.08027370490959714,
+      "aromatic_atom_fraction": 0.72,
+      "mac_60_kev": 0.1873972473298763,
+      "mac_100_kev": 0.16287913980207241,
+      "mac_662_kev": 0.08325598515083482,
+      "mac_1250_kev": 0.06139532747493744,
+      "tg_c": 271.06073821335406,
+      "tg_90_percent_range_c": 86.88303285547791,
+      "chance": 0.910737241555778,
+      "tg_judge_c": 319.4179261547808,
+      "tg_steering_c": 258.1429677619426,
+      "nearest_any_measured": 0.36255926,
+      "sa_score": 1.9489080923639328,
+      "steps_to_monomers": 3,
+      "found_by": [
+        "conditioning_loop_seed0",
+        "loop_seed0"
+      ]
+    },
+    {
+      "name": "L14",
+      "rank": 69,
+      "smiles": "*C(=O)Nc1ccc(C2(c3ccc(*)cc3)CCCCCCC2)cc1C(C)(C)C",
+      "hydrogen_mass_fraction": 0.08643290026526226,
+      "aromatic_atom_fraction": 0.4444444444444444,
+      "mac_60_kev": 0.18925490541560983,
+      "mac_100_kev": 0.1639817591396541,
+      "mac_662_kev": 0.08373046444406951,
+      "mac_1250_kev": 0.06174450248804383,
+      "tg_c": 267.6756992438746,
+      "tg_90_percent_range_c": 86.78014696129469,
+      "chance": 0.9002089216390563,
+      "tg_judge_c": 219.2720959046584,
+      "tg_steering_c": 257.20550520318636,
+      "nearest_any_measured": 0.35626537,
+      "sa_score": 1.9051551326671916,
+      "steps_to_monomers": 4,
+      "found_by": [
+        "conditioning_loop_seed2"
+      ]
+    },
+    {
+      "name": "L15",
+      "rank": 100,
+      "smiles": "*c1cc(C)c(-c2cc(C)c(*)cc2-c2ccc(C(C)(C)C)cc2)cc1C",
+      "hydrogen_mass_fraction": 0.08027370490959714,
+      "aromatic_atom_fraction": 0.72,
+      "mac_60_kev": 0.1873972473298763,
+      "mac_100_kev": 0.16287913980207241,
+      "mac_662_kev": 0.08325598515083482,
+      "mac_1250_kev": 0.06139532747493744,
+      "tg_c": 263.77863096158546,
+      "tg_90_percent_range_c": 85.89836346911895,
+      "chance": 0.8890112202185071,
+      "tg_judge_c": 271.4028046645393,
+      "tg_steering_c": 273.4142885145486,
+      "nearest_any_measured": 0.4221075,
+      "sa_score": 1.8715963866783145,
+      "steps_to_monomers": 2,
+      "found_by": [
+        "conditioning_loop_seed0",
+        "conditioning_loop_seed1",
+        "conditioning_loop_seed2",
+        "genetic_seed2"
+      ]
+    },
+    {
+      "name": "L16",
+      "rank": 106,
+      "smiles": "*c1ccc(C(C)(C)c2cc(C)c(NC(=O)c3cc(*)cc(C(C)(C)C)c3)c(C)c2C)cc1",
+      "hydrogen_mass_fraction": 0.08081848640269786,
+      "aromatic_atom_fraction": 0.5806451612903226,
+      "mac_60_kev": 0.18829576567886896,
+      "mac_100_kev": 0.163151914652724,
+      "mac_662_kev": 0.08330328487884761,
+      "mac_1250_kev": 0.06142957717528894,
+      "tg_c": 264.24279857795716,
+      "tg_90_percent_range_c": 88.1212186511348,
+      "chance": 0.8847639541373791,
+      "tg_judge_c": 248.38848465210086,
+      "tg_steering_c": 259.1308415661974,
+      "nearest_any_measured": 0.35953638,
+      "sa_score": 2.169474582723277,
+      "steps_to_monomers": 3,
+      "found_by": [
+        "conditioning_loop_seed2"
+      ]
+    },
+    {
+      "name": "L17",
+      "rank": 148,
+      "smiles": "*c1ccc(-c2cc(*)c(-c3ccc(C(C)(C)C)cc3)c(C(C)C)c2)cc1",
+      "hydrogen_mass_fraction": 0.08027370490959714,
+      "aromatic_atom_fraction": 0.72,
+      "mac_60_kev": 0.1873972473298763,
+      "mac_100_kev": 0.16287913980207241,
+      "mac_662_kev": 0.08325598515083482,
+      "mac_1250_kev": 0.06139532747493744,
+      "tg_c": 257.0581251625563,
+      "tg_90_percent_range_c": 81.89820608173926,
+      "chance": 0.8740946432514227,
+      "tg_judge_c": 231.25231480530417,
+      "tg_steering_c": 247.79662074312972,
+      "nearest_any_measured": 0.38637745,
+      "sa_score": 1.847647499912906,
+      "steps_to_monomers": 2,
+      "found_by": [
+        "conditioning_loop_seed2"
+      ]
+    },
+    {
+      "name": "L18",
+      "rank": 149,
+      "smiles": "*c1cc(C(=O)Nc2ccc(-c3cc(*)c(-c4ccc(C(C)(C)C)cc4)c(C)c3)c(C)c2C)cc(C(C)(C)C)c1C",
+      "hydrogen_mass_fraction": 0.08013324517538843,
+      "aromatic_atom_fraction": 0.6153846153846154,
+      "mac_60_kev": 0.1880276268514623,
+      "mac_100_kev": 0.16301457165515248,
+      "mac_662_kev": 0.08325005031595316,
+      "mac_1250_kev": 0.06139044799618413,
+      "tg_c": 262.6449888474283,
+      "tg_90_percent_range_c": 90.04569762854643,
+      "chance": 0.8737562376379854,
+      "tg_judge_c": 314.285751803777,
+      "tg_steering_c": 257.80968588040275,
+      "nearest_any_measured": 0.32319757,
+      "sa_score": 2.4508495670068147,
+      "steps_to_monomers": 5,
+      "found_by": [
+        "conditioning_loop_seed2"
+      ]
+    },
+    {
+      "name": "L19",
+      "rank": 158,
+      "smiles": "*c1cc(-c2ccc(-c3cc(*)c(C)c(C)c3)cc2C(C)C)c(C)cc1-c1ccc(C(C)(C)C)cc1",
+      "hydrogen_mass_fraction": 0.08160805285812595,
+      "aromatic_atom_fraction": 0.7058823529411765,
+      "mac_60_kev": 0.1875983335657196,
+      "mac_100_kev": 0.163069951558712,
+      "mac_662_kev": 0.08335731553404609,
+      "mac_1250_kev": 0.06147005096005505,
+      "tg_c": 260.2065622015584,
+      "tg_90_percent_range_c": 87.55155846546593,
+      "chance": 0.8709968972753839,
+      "tg_judge_c": 299.0723440647691,
+      "tg_steering_c": 269.34211139772907,
+      "nearest_any_measured": 0.3655867,
+      "sa_score": 2.231253760180792,
+      "steps_to_monomers": 6,
+      "found_by": [
+        "conditioning_loop_seed2"
+      ]
+    },
+    {
+      "name": "L20",
+      "rank": 162,
+      "smiles": "*c1cc(-c2ccc(-c3ccc(*)c(C)c3C)cc2C(C)(C)C)ccc1C",
+      "hydrogen_mass_fraction": 0.08027370490959714,
+      "aromatic_atom_fraction": 0.72,
+      "mac_60_kev": 0.1873972473298763,
+      "mac_100_kev": 0.16287913980207241,
+      "mac_662_kev": 0.08325598515083482,
+      "mac_1250_kev": 0.06139532747493744,
+      "tg_c": 262.07971304011755,
+      "tg_90_percent_range_c": 90.44311929833836,
+      "chance": 0.8705551863920006,
+      "tg_judge_c": 336.18833950511765,
+      "tg_steering_c": 267.0047164086378,
+      "nearest_any_measured": 0.33606,
+      "sa_score": 1.9448706341699538,
+      "steps_to_monomers": 3,
+      "found_by": [
+        "conditioning_loop_seed2"
+      ]
+    },
+    {
+      "name": "L21",
+      "rank": 188,
+      "smiles": "*c1ccc(C2(C)CCc3cc(-c4cc(*)c(-c5ccc(C(C)(C)C)cc5)cc4C(C)(C)C)ccc32)cc1",
+      "hydrogen_mass_fraction": 0.08137667304015297,
+      "aromatic_atom_fraction": 0.6666666666666666,
+      "mac_60_kev": 0.18756346462715107,
+      "mac_100_kev": 0.1630368642447419,
+      "mac_662_kev": 0.08333974455066923,
+      "mac_1250_kev": 0.06145709369024857,
+      "tg_c": 258.56489115756057,
+      "tg_90_percent_range_c": 87.70140660469661,
+      "chance": 0.8639836967428137,
+      "tg_judge_c": 215.79715701072465,
+      "tg_steering_c": 270.5661521575153,
+      "nearest_any_measured": 0.3759868,
+      "sa_score": 2.9054706906644583,
+      "steps_to_monomers": 7,
+      "found_by": [
+        "genetic_seed1"
+      ]
+    },
+    {
+      "name": "L22",
+      "rank": 304,
+      "smiles": "*c1ccc(C2(c3ccc(*)cc3)CC(C(C)C)C2)cc1",
+      "hydrogen_mass_fraction": 0.08116955014514694,
+      "aromatic_atom_fraction": 0.631578947368421,
+      "mac_60_kev": 0.18753225120687367,
+      "mac_100_kev": 0.163007245670756,
+      "mac_662_kev": 0.08332401563802247,
+      "mac_1250_kev": 0.061445494808128234,
+      "tg_c": 252.175804613914,
+      "tg_90_percent_range_c": 87.08132099472644,
+      "chance": 0.837818964444739,
+      "tg_judge_c": 210.86595148182604,
+      "tg_steering_c": 253.0894310959479,
+      "nearest_any_measured": 0.49019608,
+      "sa_score": 1.8112925332681087,
+      "steps_to_monomers": 4,
+      "found_by": [
+        "genetic_seed0"
+      ]
+    },
+    {
+      "name": "L23",
+      "rank": 315,
+      "smiles": "*c1cc(-c2ccc(C(C)(C)C)cc2)cc(-c2ccc(-c3cc(*)c(C)c(C)c3)cc2C(C)(C)C)c1",
+      "hydrogen_mass_fraction": 0.08160805285812595,
+      "aromatic_atom_fraction": 0.7058823529411765,
+      "mac_60_kev": 0.1875983335657196,
+      "mac_100_kev": 0.163069951558712,
+      "mac_662_kev": 0.08335731553404609,
+      "mac_1250_kev": 0.06147005096005505,
+      "tg_c": 252.735458396882,
+      "tg_90_percent_range_c": 88.49107169727036,
+      "chance": 0.8365151136544393,
+      "tg_judge_c": 282.1048609748697,
+      "tg_steering_c": 267.9378055332832,
+      "nearest_any_measured": 0.33646664,
+      "sa_score": 2.1896622708190883,
+      "steps_to_monomers": 4,
+      "found_by": [
+        "conditioning_loop_seed2"
+      ]
+    },
+    {
+      "name": "L24",
+      "rank": 342,
+      "smiles": "*c1ccc(-c2cc(C(C)(C)C)c(-c3cc(C)c(*)c(C)c3)cc2-c2ccc(C(C)(C)C)cc2)cc1",
+      "hydrogen_mass_fraction": 0.08160805285812595,
+      "aromatic_atom_fraction": 0.7058823529411765,
+      "mac_60_kev": 0.1875983335657196,
+      "mac_100_kev": 0.163069951558712,
+      "mac_662_kev": 0.08335731553404609,
+      "mac_1250_kev": 0.06147005096005505,
+      "tg_c": 249.97057679005354,
+      "tg_90_percent_range_c": 85.50822182343191,
+      "chance": 0.8317853078789395,
+      "tg_judge_c": 278.1097166111229,
+      "tg_steering_c": 257.3584000640161,
+      "nearest_any_measured": 0.37676066,
+      "sa_score": 2.105280749592337,
+      "steps_to_monomers": 6,
+      "found_by": [
+        "conditioning_loop_seed0"
+      ]
+    },
+    {
+      "name": "L25",
+      "rank": 359,
+      "smiles": "*c1ccc(C2(c3ccc(*)cc3)CC(C3CCCC3)C2)cc1",
+      "hydrogen_mass_fraction": 0.08081426494222087,
+      "aromatic_atom_fraction": 0.5714285714285714,
+      "mac_60_kev": 0.18747870972679273,
+      "mac_100_kev": 0.1629564398867376,
+      "mac_662_kev": 0.08329703527971227,
+      "mac_1250_kev": 0.06142559883676437,
+      "tg_c": 249.844616642245,
+      "tg_90_percent_range_c": 86.17074955350317,
+      "chance": 0.8293118254122165,
+      "tg_judge_c": 217.1306219873081,
+      "tg_steering_c": 254.745883109198,
+      "nearest_any_measured": 0.49777123,
+      "sa_score": 1.8397724045512778,
+      "steps_to_monomers": 4,
+      "found_by": [
+        "genetic_seed0"
+      ]
+    },
+    {
+      "name": "L26",
+      "rank": 361,
+      "smiles": "*NC1CCC(NC(=O)c2cc(C(*)=O)cc(C(C)(C)C)c2)CC1",
+      "hydrogen_mass_fraction": 0.08053208700341542,
+      "aromatic_atom_fraction": 0.2727272727272727,
+      "mac_60_kev": 0.1896733836658877,
+      "mac_100_kev": 0.16345008488625243,
+      "mac_662_kev": 0.08329185371602053,
+      "mac_1250_kev": 0.0614200507320191,
+      "tg_c": 250.1819616857698,
+      "tg_90_percent_range_c": 86.80198838730847,
+      "chance": 0.8291781927689936,
+      "tg_judge_c": 201.79337383717507,
+      "tg_steering_c": 254.00554863418,
+      "nearest_any_measured": 0.45454553,
+      "sa_score": 2.0277856648790653,
+      "steps_to_monomers": 0,
+      "found_by": [
+        "conditioning_loop_seed1"
+      ]
+    },
+    {
+      "name": "L27",
+      "rank": 367,
+      "smiles": "*c1ccc(-c2c(C)cc(-c3ccc(-c4ccc(*)c(C(C)(C)C)c4)c(C(C)(C)C)c3)cc2C)cc1",
+      "hydrogen_mass_fraction": 0.08160805285812595,
+      "aromatic_atom_fraction": 0.7058823529411765,
+      "mac_60_kev": 0.1875983335657196,
+      "mac_100_kev": 0.163069951558712,
+      "mac_662_kev": 0.08335731553404609,
+      "mac_1250_kev": 0.06147005096005505,
+      "tg_c": 249.86944122485855,
+      "tg_90_percent_range_c": 87.01798782830204,
+      "chance": 0.8270712716281132,
+      "tg_judge_c": 271.3639850292187,
+      "tg_steering_c": 264.9270326312484,
+      "nearest_any_measured": 0.34980765,
+      "sa_score": 2.217777803602159,
+      "steps_to_monomers": 5,
+      "found_by": [
+        "conditioning_loop_seed0"
+      ]
+    },
+    {
+      "name": "L28",
+      "rank": 373,
+      "smiles": "*c1ccc(C(C)(C)c2cc(C)c(NC(=O)c3cc(*)c(C)c(C(C)(C)C)c3)cc2C)cc1",
+      "hydrogen_mass_fraction": 0.08081848640269786,
+      "aromatic_atom_fraction": 0.5806451612903226,
+      "mac_60_kev": 0.18829576567886896,
+      "mac_100_kev": 0.163151914652724,
+      "mac_662_kev": 0.08330328487884761,
+      "mac_1250_kev": 0.06142957717528894,
+      "tg_c": 250.88772622401947,
+      "tg_90_percent_range_c": 89.33943548632311,
+      "chance": 0.8255971422746811,
+      "tg_judge_c": 230.82271432271762,
+      "tg_steering_c": 249.77059816341205,
+      "nearest_any_measured": 0.37642804,
+      "sa_score": 2.1842850222837153,
+      "steps_to_monomers": 4,
+      "found_by": [
+        "conditioning_loop_seed2"
+      ]
+    },
+    {
+      "name": "L29",
+      "rank": 403,
+      "smiles": "*c1cc(-c2cc(*)c(C)c(CC)c2C)ccc1-c1ccc(C(C)(C)C)cc1",
+      "hydrogen_mass_fraction": 0.08288743355554903,
+      "aromatic_atom_fraction": 0.6923076923076923,
+      "mac_60_kev": 0.18779113623682125,
+      "mac_100_kev": 0.16325290299844353,
+      "mac_662_kev": 0.0834544717042084,
+      "mac_1250_kev": 0.06154169627911075,
+      "tg_c": 248.67505579137497,
+      "tg_90_percent_range_c": 87.56099273703317,
+      "chance": 0.8197393613157353,
+      "tg_judge_c": 341.611134388429,
+      "tg_steering_c": 240.30652187424948,
+      "nearest_any_measured": 0.4000736,
+      "sa_score": 2.0038025663867387,
+      "steps_to_monomers": 3,
+      "found_by": [
+        "loop_seed0"
+      ]
+    },
+    {
+      "name": "L30",
+      "rank": 416,
+      "smiles": "*c1ccc(-c2cc(C(=O)Nc3cc(*)c(C(C)(C)C)cc3-c3ccc(C(C)(C)C)cc3)cc(C(C)(C)C)c2)cc1",
+      "hydrogen_mass_fraction": 0.08013324517538843,
+      "aromatic_atom_fraction": 0.6153846153846154,
+      "mac_60_kev": 0.1880276268514623,
+      "mac_100_kev": 0.16301457165515248,
+      "mac_662_kev": 0.08325005031595316,
+      "mac_1250_kev": 0.06139044799618413,
+      "tg_c": 246.6637266252309,
+      "tg_90_percent_range_c": 84.85178071696724,
+      "chance": 0.8171553336560229,
+      "tg_judge_c": 216.593285278572,
+      "tg_steering_c": 255.3410371644589,
+      "nearest_any_measured": 0.35831916,
+      "sa_score": 2.357229692612121,
+      "steps_to_monomers": 3,
+      "found_by": [
+        "genetic_seed2"
+      ]
+    },
+    {
+      "name": "L31",
+      "rank": 419,
+      "smiles": "*c1ccc(-c2ccc(C3(*)CCCCCCCCCCC3)cc2)c(-c2ccc(-c3ccccc3)cc2)c1",
+      "hydrogen_mass_fraction": 0.08137667304015297,
+      "aromatic_atom_fraction": 0.6666666666666666,
+      "mac_60_kev": 0.18756346462715107,
+      "mac_100_kev": 0.1630368642447419,
+      "mac_662_kev": 0.08333974455066923,
+      "mac_1250_kev": 0.06145709369024857,
+      "tg_c": 247.02896333555026,
+      "tg_90_percent_range_c": 85.56543385312251,
+      "chance": 0.8170165791806296,
+      "tg_judge_c": 202.1294836876116,
+      "tg_steering_c": 255.83425610641183,
+      "nearest_any_measured": 0.44723624,
+      "sa_score": 2.2044459544407395,
+      "steps_to_monomers": 4,
+      "found_by": [
+        "genetic_seed1",
+        "genetic_seed2"
+      ]
+    },
+    {
+      "name": "L32",
+      "rank": 421,
+      "smiles": "*c1cc(C(=O)Nc2ccc(-c3cc(C)c(*)c(CC)c3)cc2C(C)(C)C)cc(C(C)(C)C)c1",
+      "hydrogen_mass_fraction": 0.08289162061576633,
+      "aromatic_atom_fraction": 0.5625,
+      "mac_60_kev": 0.18858128030901095,
+      "mac_100_kev": 0.16344195049058305,
+      "mac_662_kev": 0.08346052328859818,
+      "mac_1250_kev": 0.061545549368444794,
+      "tg_c": 249.05131432207662,
+      "tg_90_percent_range_c": 89.42745831677408,
+      "chance": 0.8165269969580996,
+      "tg_judge_c": 235.16475339564712,
+      "tg_steering_c": 239.58728315326454,
+      "nearest_any_measured": 0.31785586,
+      "sa_score": 2.2517033869582708,
+      "steps_to_monomers": 4,
+      "found_by": [
+        "conditioning_loop_seed1"
+      ]
+    },
+    {
+      "name": "L33",
+      "rank": 510,
+      "smiles": "*c1ccc(-c2cc(CC)c(-c3ccc(*)c(C(C)(C)C)c3)cc2C)cc1",
+      "hydrogen_mass_fraction": 0.08027370490959714,
+      "aromatic_atom_fraction": 0.72,
+      "mac_60_kev": 0.1873972473298763,
+      "mac_100_kev": 0.16287913980207241,
+      "mac_662_kev": 0.08325598515083482,
+      "mac_1250_kev": 0.06139532747493744,
+      "tg_c": 245.38013716055883,
+      "tg_90_percent_range_c": 88.30172916391203,
+      "chance": 0.8010353725952803,
+      "tg_judge_c": 255.50135533688805,
+      "tg_steering_c": 247.6584147184065,
+      "nearest_any_measured": 0.336789,
+      "sa_score": 1.8837424449678526,
+      "steps_to_monomers": 3,
+      "found_by": [
+        "conditioning_loop_seed0"
+      ]
+    },
+    {
+      "name": "L34",
+      "rank": 515,
+      "smiles": "*c1ccc(C(C)(C)c2ccc(-c3cc(*)c(C)c(C)c3C)c(C)c2)cc1",
+      "hydrogen_mass_fraction": 0.08027370490959714,
+      "aromatic_atom_fraction": 0.72,
+      "mac_60_kev": 0.1873972473298763,
+      "mac_100_kev": 0.16287913980207241,
+      "mac_662_kev": 0.08325598515083482,
+      "mac_1250_kev": 0.06139532747493744,
+      "tg_c": 245.0655222994917,
+      "tg_90_percent_range_c": 87.91350764335071,
+      "chance": 0.8004338077355907,
+      "tg_judge_c": 301.54177462030174,
+      "tg_steering_c": 239.0110326600011,
+      "nearest_any_measured": 0.3117283,
+      "sa_score": 2.0226117712936986,
+      "steps_to_monomers": 2,
+      "found_by": [
+        "conditioning_loop_seed1",
+        "loop_seed1"
+      ]
     }
+  ],
+  "easiest": [
+    "L3",
+    "L4",
+    "L6",
+    "L15",
+    "L17",
+    "L26",
+    "L34"
   ],
   "known": {
     "Polyethylene": {

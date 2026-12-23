@@ -118,7 +118,7 @@ This filter removes odd structures. All three rules come from polymers that have
 | Measured polymers, each checked against the others | 91% | 4% | 1% | 5% |
 | PI1M, 2,000 polymers | 62% | 37% | 2% | 2% |
 
-Passing does not prove that a polymer can be made. A plausible route from known monomers will be checked by hand for the final leads.
+Passing does not prove that a polymer can be made. For the final [leads](LEADS.md), a [route from known compounds](ROUTES.md) was checked by hand.
 
 ## Settings
 

@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 from rdkit import DataStructs
 
-from polyshield import config, leads, scoring
+from polyshield import config, leads, routes, scoring
 
 
 def read(name):
@@ -67,44 +67,61 @@ def checks():
 
 def test_verdicts_follow_from_the_answers():
     table = checks()
-    assert table["rank"].tolist() == list(range(1, config.load()["leads"]["checked_by_hand"] + 1))
-    assert [r == "yes" for r in table.room] == [leads.has_room(s) for s in table.smiles]
+    assert table["rank"].tolist() == list(range(1, len(table) + 1)) and (table.reason != "").all()
     answers = table[["room", "link", "monomers", "clean"]]
-    assert ((answers == "yes").all(axis=1) == (table.lead == "yes")).all() and (table.reason != "").all()
+    assert ((answers == "yes").all(axis=1) == (table.lead == "yes")).all() and ((table.name != "") == (table.lead == "yes")).all()
+    one_way = {entry["rank"] for entry in routes.load()["room_only_one_way"]}
+    drawn = {r.rank for r in table.itertuples() if leads.has_room(r.smiles)}
+    assert set(table["rank"][table.room == "yes"]) == drawn - one_way and one_way <= drawn
+
+
+def test_each_lead_has_one_route():
+    table = checks()
+    assert {(r["name"], r["rank"], r["repeat_unit"]) for r in routes.load()["leads"]} == \
+        set(table[table.lead == "yes"][["name", "rank", "smiles"]].itertuples(index=False, name=None))
+
+
+def page():
+    return (config.ROOT / "LEADS.md").read_text().replace("**", "")
 
 
 def test_page_lists_the_leads():
-    page, found = (config.ROOT / "LEADS.md").read_text().replace("**", ""), read("leads.json")
+    text, found = page(), read("leads.json")
     makers = {"loop": "Generator, `loop`", "conditioning_loop": "Generator, `conditioning_loop`", "genetic": "`genetic`"}
-    rows, seven = [], found["leads"]
-    assert [r["smiles"] for r in seven] == checks().query("lead == 'yes'").smiles.tolist() and len(seven) == 7
-    for r in seven:
+    rows = {}
+    for r in found["leads"]:
         low, high = r["tg_c"] - r["tg_90_percent_range_c"], r["tg_c"] + r["tg_90_percent_range_c"]
-        assert len(r["found_by"]) == 1
-        rows.append(f"| {r['name']} | {r['hydrogen_mass_fraction']:.1%} | {r['tg_c']:.0f} °C ({low:.0f}–{high:.0f}) | {r['chance']:.0%} | "
-                    f"{r['tg_judge_c']:.0f} °C | {r['aromatic_atom_fraction']:.0%} | {makers[r['found_by'][0].rsplit('_', 1)[0]]} |")
-    assert not [text for text in rows if text not in page]
+        methods = "; ".join(makers[m] for m in sorted({f.rsplit("_", 1)[0] for f in r["found_by"]}))
+        rows[r["name"]] = (f"| {r['name']} | {r['hydrogen_mass_fraction']:.1%} | {r['tg_c']:.0f} °C ({low:.0f}–{high:.0f}) | {r['chance']:.0%} | "
+                           f"{r['tg_judge_c']:.0f} °C | {r['aromatic_atom_fraction']:.0%} | {r['steps_to_monomers']} | {methods} |")
+    assert set(rows) == set(checks().query("lead == 'yes'").name)
+    assert [name for name, row in rows.items() if text.count(row) != (2 if name in found["easiest"] else 1)] == []
 
 
 def test_page_compares_with_known_materials():
-    page, found = (config.ROOT / "LEADS.md").read_text().replace("**", ""), read("leads.json")
-    whole = found["known"]["Polyethylene"]["mac_662_kev"]
-    line = {next(iter(l.split("|")[1:2])).strip(): l for l in page.splitlines() if l.startswith("|")}
+    found = read("leads.json")
+    whole, count = found["known"]["Polyethylene"]["mac_662_kev"], len(found["leads"])
+    line = {l.split("|")[1].strip(): l for l in page().splitlines() if l.startswith("|")}
     for name, k in found["known"].items():
         assert line[name].startswith(f"| {name} | {k['hydrogen_mass_fraction']:.1%} |")
         assert line[name].endswith(f"| {k['aromatic_atom_fraction']:.0%} | {k['mac_662_kev'] / whole:.0%} |")
-    span = lambda key, scale=1: [f(scale * r[key] for r in found["leads"]) for f in (min, max)]
-    h, t, a, m = span("hydrogen_mass_fraction", 100), span("tg_c"), span("aromatic_atom_fraction", 100), span("mac_662_kev", 100 / whole)
-    assert line["The seven leads"] == (f"| The seven leads | {h[0]:.1f}–{h[1]:.1f}% | {t[0]:.0f}–{t[1]:.0f} °C, predicted | "
-                                       f"{a[0]:.0f}–{a[1]:.0f}% | {m[0]:.0f}% |") and f"{m[0]:.0f}" == f"{m[1]:.0f}"
+
+    def span(key, scale=1, digits=0):
+        low, high = (f"{f(scale * r[key] for r in found['leads']):.{digits}f}" for f in (min, max))
+        return low if low == high else f"{low}–{high}"
+    assert line[f"The {count} leads"] == (
+        f"| The {count} leads | {span('hydrogen_mass_fraction', 100, 1)}% | {span('tg_c')} °C, predicted | "
+        f"{span('aromatic_atom_fraction', 100)}% | {span('mac_662_kev', 100 / whole)}% |")
 
 
 def test_page_counts_each_step():
-    page, steps, table = (config.ROOT / "LEADS.md").read_text().replace("**", ""), read("lead_steps.json")["steps"], checks()
-    counts = list(steps.values())
+    text, steps, table, found = page(), read("lead_steps.json")["steps"], checks(), read("leads.json")["leads"]
+    counts, roomy, passed = list(steps.values()), int((table.room == "yes").sum()), len(found)
     names = ["Dependable hits from all searches", "Both models agree, familiar to both", "At least an 80% chance", "Not in PI1M", "One per group"]
-    crowded = int((table.room == "no").sum())
-    expected = [*(f"| {n} | {c:,} |" for n, c in zip(names, counts, strict=True)), f"| Checked by hand | {len(table)} |",
-                f"{crowded} of the {len(table)} failed on crowding and {len(table) - crowded - 7} on another",
-                f"{counts[-1] - len(table)} groups passed the bar but were not checked"]
-    assert not [text for text in expected if text not in page]
+    methods = [{f.rsplit("_", 1)[0] for f in r["found_by"]} for r in found]
+    generator, genetic = (sum(m in each for each in methods) for m in ("conditioning_loop", "genetic"))
+    expected = [*(f"| {n} | {c:,} |" for n, c in zip(names, counts, strict=True)), f"| Room for the bonds to form | {roomy} |",
+                f"| Can plausibly be made | {passed} |", f"Crowding removed {counts[-1] - roomy} of the {counts[-1]} groups",
+                f"the other three questions removed {roomy - passed}", f"{generator} of {passed}, against {genetic} by the genetic method",
+                f"about {passed - sum(r['chance'] for r in found):.0f} of the {passed} would turn out below 200"]
+    assert len(table) == counts[-1] and not [e for e in expected if e not in text]

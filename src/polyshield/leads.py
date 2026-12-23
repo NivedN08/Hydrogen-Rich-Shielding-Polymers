@@ -4,7 +4,7 @@ The rule is in LEADS.md and was fixed before any candidate was ranked. A third T
 trained on all measured polymers, estimates the chance that a polymer's real Tg meets the goal.
 Run: python -m polyshield.leads bar         how far those chances can be trusted (measured polymers only)
      python -m polyshield.leads shortlist   rank the candidates
-     python -m polyshield.leads compare     describe the leads that passed the check by hand (results/lead_checks.csv)
+     python -m polyshield.leads compare     describe the leads that passed the check by hand, draw them and write ROUTES.md
 """
 
 import json
@@ -17,7 +17,7 @@ import pandas as pd
 from rdkit import Chem, DataStructs
 from rdkit.Chem import Draw
 
-from . import config, features, polymer, scoring, shielding, tg
+from . import config, features, polymer, routes, scoring, shielding, tg
 from .build_tg import two_halves
 from .compare_tg import load_measured
 from .evaluate_generator import already_in, measured_identities
@@ -27,6 +27,8 @@ LIKE_CANDIDATES = (0.3, 0.6)        # similarity to the training data, about whe
 KNOWN = {"Polyethylene": "*CC*", "Addition polynorbornene": "*C1C2CCC(C2)C1*",
          "PEEK": "*Oc1ccc(Oc2ccc(C(=O)c3ccc(*)cc3)cc2)cc1",
          "Kapton": "*c1ccc(Oc2ccc(N3C(=O)c4cc5c(cc4C3=O)C(=O)N(*)C5=O)cc2)cc1"}
+
+EASY_STEPS = 2       # leads needing at most this many steps in total are listed as the easiest to make
 
 
 def chance(value, spread):
@@ -147,25 +149,35 @@ def has_room(smiles):
     return found["rings"] <= 2 and found["hinge"] <= 1
 
 
+def draw(rows, name, per_row):
+    """Draw repeat units to figures/<name>.svg."""
+    picture = Draw.MolsToGridImage(
+        [Chem.MolFromSmiles(r["smiles"]) for r in rows], molsPerRow=per_row, subImgSize=(380, 280), useSVG=True,
+        legends=[f"{r['name']}: {r['hydrogen_mass_fraction']:.1%} hydrogen, predicted Tg {r['tg_c']:.0f} C" for r in rows])
+    folder = config.ROOT / "figures"
+    folder.mkdir(exist_ok=True)
+    (folder / f"{name}.svg").write_text(getattr(picture, "data", picture))
+
+
 def compare():
     """The leads and four known materials, with everything calculated from their formulas."""
     listed = pd.read_csv(config.local_dir() / "lead_shortlist.csv")
     checks = pd.read_csv(config.ROOT / "results" / "lead_checks.csv", keep_default_na=False)
-    top = listed.head(config.load()["leads"]["checked_by_hand"])
-    assert checks.identity.tolist() == top.identity.tolist(), "the check by hand is for a different shortlist"
-    best = top[(checks.lead == "yes").to_numpy()]
+    assert checks.identity.tolist() == listed.identity.tolist(), "the check by hand is for a different shortlist"
+    steps = {r["name"]: sum(len(m["steps"]) for m in r["monomers"]) for r in routes.load()["leads"]}
     rows = []
-    for number, (_, r) in enumerate(best.iterrows(), 1):
-        rows.append({"name": f"L{number}", "rank": int(checks["rank"][checks.identity == r.identity].iloc[0]), "smiles": r.smiles,
-                     **shielding.properties(r.smiles), "tg_c": r.tg_final_c, "tg_90_percent_range_c": r.tg_final_range_c,
-                     "chance": r.chance, "tg_judge_c": r.tg_c, "tg_steering_c": r.tg_steering_c,
-                     "nearest_any_measured": r.nearest_any_measured, "sa_score": r.sa_score, "found_by": r.found_by.split()})
-    picture = Draw.MolsToGridImage([Chem.MolFromSmiles(r["smiles"]) for r in rows], molsPerRow=3, subImgSize=(420, 300), useSVG=True,
-                                   legends=[f"{r['name']}: {r['hydrogen_mass_fraction']:.1%} hydrogen, predicted Tg {r['tg_c']:.0f} C" for r in rows])
-    folder = config.ROOT / "figures"
-    folder.mkdir(exist_ok=True)
-    (folder / "leads.svg").write_text(getattr(picture, "data", picture))
-    return {"leads": rows, "known": {name: shielding.properties(s) for name, s in KNOWN.items()}}
+    for check, (_, r) in zip(checks.itertuples(), listed.iterrows(), strict=True):
+        if check.lead == "yes":
+            rows.append({"name": check.name, "rank": check.rank, "smiles": r.smiles, **shielding.properties(r.smiles),
+                         "tg_c": r.tg_final_c, "tg_90_percent_range_c": r.tg_final_range_c, "chance": r.chance,
+                         "tg_judge_c": r.tg_c, "tg_steering_c": r.tg_steering_c, "nearest_any_measured": r.nearest_any_measured,
+                         "sa_score": r.sa_score, "steps_to_monomers": steps[check.name], "found_by": r.found_by.split()})
+    rows.sort(key=lambda r: int(r["name"][1:]))
+    easiest = [r["name"] for r in rows if r["steps_to_monomers"] <= EASY_STEPS]
+    draw(rows, "leads", 4)
+    draw([r for r in rows if r["name"] in easiest], "easiest_leads", 4)
+    (config.ROOT / "ROUTES.md").write_text(routes.page())
+    return {"leads": rows, "easiest": easiest, "known": {name: shielding.properties(s) for name, s in KNOWN.items()}}
 
 
 if __name__ == "__main__":

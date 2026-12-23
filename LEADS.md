@@ -1,50 +1,87 @@
 # The leads
 
-This page lists the leads and says how they were chosen from everything the [searches](LOOP.md) found. There was no fixed number: every checked polymer that passed became a lead.
+This page lists the leads and says how they were chosen from everything the [searches](LOOP.md) found. There was no fixed number: every polymer that passed all the checks became a lead.
 
-> **Status:** seven leads. Every Tg given for them is a prediction. None has been made or simulated yet.
+> **Status:** 34 leads. Every Tg given for them is a prediction. None has been made or simulated yet.
 
-## The seven leads
+## The easiest to make
 
-![The repeat units of the seven leads](figures/leads.svg)
+These seven need at most two steps in total to make their monomers from known compounds.
 
-| Lead | Hydrogen | Predicted Tg (90% range) | Chance of 200 °C or more | Judge's Tg | Aromatic atoms | Found by |
-|---|---|---|---|---|---|---|
-| L1 | 8.0% | 291 °C (201–380) | 95% | 353 °C | 72% | Generator, `loop` |
-| L2 | 8.0% | 282 °C (198–367) | 95% | 214 °C | 67% | `genetic` |
-| L3 | 8.0% | 286 °C (197–375) | 94% | 338 °C | 72% | Generator, `conditioning_loop` |
-| L4 | 8.0% | 281 °C (194–367) | 94% | 368 °C | 72% | Generator, `conditioning_loop` |
-| L5 | 8.2% | 277 °C (190–365) | 93% | 234 °C | 48% | `genetic` |
-| L6 | 8.0% | 276 °C (190–362) | 93% | 256 °C | 67% | Generator, `conditioning_loop` |
-| L7 | 8.1% | 273 °C (189–357) | 92% | 201 °C | 67% | `genetic` |
+![The repeat units of the easiest leads](figures/easiest_leads.svg)
 
-They are in order of chance, but the differences are far too small to say that one is better than another. None is in PI1M or the measured data. That does not prove nobody has ever made them.
+| Lead | Hydrogen | Predicted Tg (90% range) | Chance of 200 °C or more | Judge's Tg | Aromatic atoms | Steps to the monomers | Found by |
+|---|---|---|---|---|---|---|---|
+| L3 | 8.0% | 286 °C (197–375) | 94% | 338 °C | 72% | 2 | Generator, `conditioning_loop` |
+| L4 | 8.0% | 281 °C (194–367) | 94% | 368 °C | 72% | 2 | Generator, `conditioning_loop` |
+| L6 | 8.0% | 276 °C (190–362) | 93% | 256 °C | 67% | 2 | Generator, `conditioning_loop` |
+| L15 | 8.0% | 264 °C (178–350) | 89% | 271 °C | 72% | 2 | Generator, `conditioning_loop`; `genetic` |
+| L17 | 8.0% | 257 °C (175–339) | 87% | 231 °C | 72% | 2 | Generator, `conditioning_loop` |
+| L26 | 8.1% | 250 °C (163–337) | 83% | 202 °C | 27% | 0 | Generator, `conditioning_loop` |
+| L34 | 8.0% | 245 °C (157–333) | 80% | 302 °C | 72% | 2 | Generator, `conditioning_loop`; Generator, `loop` |
 
-**L6 has the best support.** A measured polymer with the same backbone, without the extra methyl-bearing ring, already passes 200 °C, and both monomers start from known compounds. That polymer has just under 8% hydrogen. L2 is related to it too.
+- **L26 needs no steps at all.** Both of its monomers are known compounds. Polyamides made from the same acid and aromatic amines have a measured [Tg of 250–330 °C](https://doi.org/10.1002/pola.1989.080271202). L26 uses a non-aromatic amine, so its own Tg could be lower.
 
-### How each could be made
+## All 34 leads
 
-| Lead | Route |
-|---|---|
-| L1 | [Suzuki coupling](https://doi.org/10.1002/marc.200900063) of two dibromides, one first turned into its boronic ester. One takes 4 steps from 2-bromo-6-nitrotoluene, the other is 1,4-dibromo-2,3-dimethylbenzene. The most crowded lead, so chains may stay short |
-| L2 | [Nickel coupling](https://doi.org/10.1021/ma00032a031) of a bisphenol triflate. The bisphenol takes 2 steps from 2-cyclopentenone, 4-tert-butylphenylboronic acid ([known type of addition](https://doi.org/10.1021/ja980666h)) and phenol |
-| L3 | Suzuki coupling of 1,3-dibromo-5-(4-tert-butylphenyl)benzene and 1,4-dibromo-2,3,5-trimethylbenzene, one first turned into its boronic ester |
-| L4 | Suzuki coupling of 2,5-dibromo-4'-tert-butylbiphenyl and 1,5-dibromo-2,3,4-trimethylbenzene, one first turned into its boronic ester |
-| L5 | [Direct amide formation](https://doi.org/10.1002/pol.1975.170130609) from one amino acid monomer, which takes 5 steps from 2-cyclopentenone, 1,4-dibromobenzene and o-toluidine |
-| L6 | Suzuki coupling of the triflate of bisphenol Z, an industrial compound, and the boronic ester of 1,5-dibromo-2,3,4-trimethylbenzene |
-| L7 | Suzuki coupling with 1,4-benzenediboronic acid. The other monomer takes 4 steps from 5,5-dimethyl-2-cyclohexenone, with a hinge like that of [bisphenol TMC](https://doi.org/10.1002/marc.1991.030120205) |
+| Lead | Hydrogen | Predicted Tg (90% range) | Chance of 200 °C or more | Judge's Tg | Aromatic atoms | Steps to the monomers | Found by |
+|---|---|---|---|---|---|---|---|
+| L1 | 8.0% | 291 °C (201–380) | 95% | 353 °C | 72% | 5 | Generator, `loop` |
+| L2 | 8.0% | 282 °C (198–367) | 95% | 214 °C | 67% | 3 | `genetic` |
+| L3 | 8.0% | 286 °C (197–375) | 94% | 338 °C | 72% | 2 | Generator, `conditioning_loop` |
+| L4 | 8.0% | 281 °C (194–367) | 94% | 368 °C | 72% | 2 | Generator, `conditioning_loop` |
+| L5 | 8.2% | 277 °C (190–365) | 93% | 234 °C | 48% | 4 | `genetic` |
+| L6 | 8.0% | 276 °C (190–362) | 93% | 256 °C | 67% | 2 | Generator, `conditioning_loop` |
+| L7 | 8.1% | 273 °C (189–357) | 92% | 201 °C | 67% | 4 | `genetic` |
+| L8 | 8.0% | 286 °C (198–373) | 95% | 269 °C | 67% | 5 | Generator, `conditioning_loop` |
+| L9 | 8.2% | 283 °C (197–369) | 94% | 209 °C | 48% | 5 | Generator, `conditioning_loop` |
+| L10 | 8.2% | 284 °C (194–373) | 94% | 327 °C | 71% | 8 | Generator, `conditioning_loop` |
+| L11 | 8.1% | 277 °C (189–365) | 93% | 245 °C | 55% | 4 | `genetic` |
+| L12 | 8.4% | 274 °C (184–364) | 91% | 225 °C | 46% | 4 | Generator, `conditioning_loop` |
+| L13 | 8.0% | 271 °C (184–358) | 91% | 319 °C | 72% | 3 | Generator, `conditioning_loop`; Generator, `loop` |
+| L14 | 8.6% | 268 °C (181–354) | 90% | 219 °C | 44% | 4 | Generator, `conditioning_loop` |
+| L15 | 8.0% | 264 °C (178–350) | 89% | 271 °C | 72% | 2 | Generator, `conditioning_loop`; `genetic` |
+| L16 | 8.1% | 264 °C (176–352) | 88% | 248 °C | 58% | 3 | Generator, `conditioning_loop` |
+| L17 | 8.0% | 257 °C (175–339) | 87% | 231 °C | 72% | 2 | Generator, `conditioning_loop` |
+| L18 | 8.0% | 263 °C (173–353) | 87% | 314 °C | 62% | 5 | Generator, `conditioning_loop` |
+| L19 | 8.2% | 260 °C (173–348) | 87% | 299 °C | 71% | 6 | Generator, `conditioning_loop` |
+| L20 | 8.0% | 262 °C (172–353) | 87% | 336 °C | 72% | 3 | Generator, `conditioning_loop` |
+| L21 | 8.1% | 259 °C (171–346) | 86% | 216 °C | 67% | 7 | `genetic` |
+| L22 | 8.1% | 252 °C (165–339) | 84% | 211 °C | 63% | 4 | `genetic` |
+| L23 | 8.2% | 253 °C (164–341) | 84% | 282 °C | 71% | 4 | Generator, `conditioning_loop` |
+| L24 | 8.2% | 250 °C (164–335) | 83% | 278 °C | 71% | 6 | Generator, `conditioning_loop` |
+| L25 | 8.1% | 250 °C (164–336) | 83% | 217 °C | 57% | 4 | `genetic` |
+| L26 | 8.1% | 250 °C (163–337) | 83% | 202 °C | 27% | 0 | Generator, `conditioning_loop` |
+| L27 | 8.2% | 250 °C (163–337) | 83% | 271 °C | 71% | 5 | Generator, `conditioning_loop` |
+| L28 | 8.1% | 251 °C (162–340) | 83% | 231 °C | 58% | 4 | Generator, `conditioning_loop` |
+| L29 | 8.3% | 249 °C (161–336) | 82% | 342 °C | 69% | 3 | Generator, `loop` |
+| L30 | 8.0% | 247 °C (162–332) | 82% | 217 °C | 62% | 3 | `genetic` |
+| L31 | 8.1% | 247 °C (161–333) | 82% | 202 °C | 67% | 4 | `genetic` |
+| L32 | 8.3% | 249 °C (160–338) | 82% | 235 °C | 56% | 4 | Generator, `conditioning_loop` |
+| L33 | 8.0% | 245 °C (157–334) | 80% | 256 °C | 72% | 3 | Generator, `conditioning_loop` |
+| L34 | 8.0% | 245 °C (157–333) | 80% | 302 °C | 72% | 2 | Generator, `conditioning_loop`; Generator, `loop` |
 
-These are proposed routes based on known types of reaction. They have not been tried or reviewed by a synthetic chemist. In all but L5 and L6, some units can join either way round, so the chain would be less regular than the drawing.
+[Drawings of all 34](figures/leads.svg) and [how each could be made](ROUTES.md).
 
-Related polymers are real: polyphenylenes like L3 and L4 have been made by Suzuki coupling, and one is [tough with a high Tg](https://doi.org/10.1002/anie.200700966). Others of that kind have a [Tg between 125 and 240 °C](https://doi.org/10.1002/macp.201600561), lower than predicted here, so L3 and L4 could turn out lower too.
+- **The order is not a ranking.** The differences in chance are far too small to say that one lead is better than another.
+- **Some will be wrong.** If the chances are right, about 4 of the 34 would turn out below 200 °C. It could be more, because picking the best predictions favors lucky errors.
+- **Most were found by the generator that takes a request and learns:** 23 of 34, against 10 by the genetic method. Some were found by more than one method.
+- **None is in PI1M or the measured data.** That does not prove nobody has ever made them.
+- **25 of the 34 routes carry a warning,** such as a slow step or chains that may stay short. No chemist has reviewed them yet.
+- **Only 11 would give one exact sequence.** In the others, units can join either way round, so a real chain would be a mix.
 
-### Compared with known materials
+### What related polymers show
+
+- **Bulky amines can form long chains.** 2-tert-butylaniline has been joined to a hinge carbon and made into [polyimides with a Tg above 340 °C](https://doi.org/10.1002/pola.27933). L12, L14 and L32 use the same bulky amine group.
+- **Polyphenylenes may come in lower than predicted.** One made by Suzuki coupling is [tough with a high Tg](https://doi.org/10.1002/anie.200700966), but others have a [Tg between 125 and 240 °C](https://doi.org/10.1002/macp.201600561). Leads made only of rings joined directly, such as L3, L4 and L15, could turn out lower too.
+
+## Compared with known materials
 
 | Material | Hydrogen | Tg | Aromatic atoms | Gamma shielding per gram at 662 keV, against polyethylene |
 |---|---|---|---|---|
 | Polyethylene | 14.4% | -78 °C | 0% | 100% |
 | Addition polynorbornene | 10.7% | about [350](https://patents.google.com/patent/US6350832B1/en)–[370 °C](https://patents.google.com/patent/US5468819A/en) | 0% | 97% |
-| **The seven leads** | **8.0–8.2%** | **273–291 °C, predicted** | **48–72%** | **95%** |
+| **The 34 leads** | **8.0–8.6%** | **245–291 °C, predicted** | **27–72%** | **95%** |
 | PEEK | 4.2% | 146 °C | 82% | 91% |
 | Kapton | 2.6% | 399 °C | 83% | 90% |
 
@@ -52,10 +89,10 @@ Tg values for polyethylene, PEEK and Kapton are from Bicerano's dataset. Gamma s
 
 - **Against PEEK:** about twice the hydrogen, and a higher Tg if the predictions hold.
 - **Against Kapton:** about three times the hydrogen, but a lower Tg.
-- **Against polyethylene:** just over half the hydrogen, but they should stay rigid well above the temperature where polyethylene melts, if the predictions hold.
+- **Against polyethylene:** a little over half the hydrogen, but they should stay rigid well above the temperature where polyethylene melts, if the predictions hold.
 - **Addition polynorbornene beats every lead on both hydrogen and Tg.** What the leads add is aromatic content, a rough proxy for radiation tolerance. If that turns out not to matter, polynorbornene is the better choice.
 
-### From all candidates to seven
+## From all candidates to 34
 
 | Step | Polymers left |
 |---|---|
@@ -64,12 +101,12 @@ Tg values for polyethylene, PEEK and Kapton are from Bicerano's dataset. Gamma s
 | At least an 80% chance | 1,790 |
 | Not in PI1M | 1,790 |
 | One per group | 515 |
-| Checked by hand | 40 |
-| **Can plausibly be made** | **7** |
+| Room for the bonds to form | 134 |
+| **Can plausibly be made** | **34** |
 
-- **25 of the 40 failed on crowding** and 8 on another question. Every verdict and reason is in [`results/lead_checks.csv`](results/lead_checks.csv).
-- **475 groups passed the bar but were not checked by hand**, so there are probably more leads among them.
+- **Crowding removed 381 of the 515 groups**, and the other three questions removed 100. Every verdict and reason is in [`results/lead_checks.csv`](results/lead_checks.csv).
 - **No polymer from plain screening or random picks passed the bar.**
+- **Only the best member of each group was checked.** Some groups turned down for crowding may contain a less crowded relative.
 
 ## How they were chosen
 
@@ -84,7 +121,7 @@ Start with every dependable hit from all 18 searches and from plain screening, w
 3. **At least an 80% chance of a real Tg of 200 °C or more**, estimated by a third model trained on all 7,101 measured polymers.
 4. **New:** not in PI1M.
 5. **One per group.** Of polymers with a similarity of 0.6 or more, only the one with the best chance stays.
-6. **Can plausibly be made**, checked by hand as described below. At most 40 are checked, best chance first.
+6. **Can plausibly be made**, checked by hand as described below. At most 40 are checked, best chance first. This limit was [lifted later](#checking-the-rest).
 
 ### Why 80%
 
@@ -99,7 +136,7 @@ Measured polymers were held back from the model, which then estimated their chan
 Two limits:
 
 - Few of these are hydrogen-rich. Of those with at least 8% hydrogen, the three tests gave 6, 1 and 1 polymers a chance of 80% or more. All of them passed, but that is a very small sample.
-- The searches looked for high predictions, so they favour polymers the models overestimate. The real success rate for leads will probably be lower than in the table.
+- The searches looked for high predictions, so they favor polymers the models overestimate. The real success rate for leads will probably be lower than in the table.
 
 ### The check by hand
 
@@ -128,10 +165,18 @@ The first seven leads came from the best 40. The limit of 40 was then lifted, af
 
 An earlier answer changes only if new evidence shows that the reason given for it was wrong. Any change is listed.
 
+**Four answers changed from no to yes**, all among the best 40:
+
+- **L8:** its small cyclobutane ring was expected to break open, but [similar compounds have been made](https://doi.org/10.1002/ejoc.201900498) in a similar way.
+- **L9:** its eight-membered ring was expected to rearrange, but the parent [bisphenol](https://pubchem.ncbi.nlm.nih.gov/compound/22708553) is known.
+- **L10 and L11:** closer starting compounds turned up in PubChem, which brought each monomer within five steps.
+
+**Every route was then checked a second time, step by step.** Five polymers that had passed were turned down, because their crowded ends would probably keep the chains short. Four routes were corrected or improved, and warnings were added to [the routes](ROUTES.md) where a step could be difficult.
+
 ## Running it
 
 ```bash
 uv run python -m polyshield.leads bar         # the table above
 uv run python -m polyshield.leads shortlist   # steps 1 to 5
-uv run python -m polyshield.leads compare     # the tables and drawing of the leads
+uv run python -m polyshield.leads compare     # the numbers and drawings of the leads, and ROUTES.md
 ```
