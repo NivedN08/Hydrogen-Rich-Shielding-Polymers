@@ -47,7 +47,12 @@ uv run python -m polyshield.compare_tg summary
 uv run python -m polyshield.build_tg     # build the steering and judge models
 ```
 
-PolyInfo data cannot be shared here because its terms do not allow it. Request access from [NIMS](https://polymer.nims.go.jp/).
+## Data sources
+
+- **Measured Tg, PolyInfo:** a public copy of a table of median Tg values. The values come from [PolyInfo](https://polymer.nims.go.jp/), run by NIMS, whose terms do not allow the data to be passed on, so the file is not included here. Many of the same values are in the [PolyMetriX dataset](https://doi.org/10.5281/zenodo.15210035), where they are labelled GREA.
+- **Measured Tg, Bicerano:** from [Choi et al., *Scientific Data* 2024](https://doi.org/10.1038/s41597-024-03212-4), which describes them as experimentally verified.
+- **JCIM table:** from the same paper, which describes its Tg values as machine-derived. It is not used for training.
+- **PI1M:** about one million machine-generated polymers, from [Ma and Luo](https://github.com/RUIMINMA1996/PI1M).
 
 ## Author
 
