@@ -118,6 +118,16 @@ Three details were settled while checking:
 - **"A few steps" means at most five** for each monomer, from compounds listed in PubChem.
 - **A doubtful answer counts as no.**
 
+### Checking the rest
+
+The first seven leads came from the best 40. The limit of 40 was then lifted, after those leads were known, to see how many more there are. The other 475 groups get the same four questions. Room is checked first by code, and 123 of them have it. Three things are stricter or clearer this time, and the first two also apply to the first 40:
+
+- **Room must hold whichever way round the units can join**, not only as drawn.
+- **Proposed monomers are joined by a program**, which confirms that they give the intended polymer.
+- **All steps count towards the limit of five**, including those that prepare a second piece of the same monomer.
+
+An earlier answer changes only if new evidence shows that the reason given for it was wrong. Any change is listed.
+
 ## Running it
 
 ```bash
