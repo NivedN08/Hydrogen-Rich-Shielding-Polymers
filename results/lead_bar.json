@@ -1,0 +1,33 @@
+{
+  "min_chance": 0.8,
+  "random": {
+    "like_candidates": {
+      "called": 132,
+      "correct": 119
+    },
+    "hydrogen_rich": {
+      "called": 6,
+      "correct": 6
+    }
+  },
+  "rings": {
+    "like_candidates": {
+      "called": 769,
+      "correct": 737
+    },
+    "hydrogen_rich": {
+      "called": 1,
+      "correct": 1
+    }
+  },
+  "family": {
+    "like_candidates": {
+      "called": 1051,
+      "correct": 997
+    },
+    "hydrogen_rich": {
+      "called": 1,
+      "correct": 1
+    }
+  }
+}

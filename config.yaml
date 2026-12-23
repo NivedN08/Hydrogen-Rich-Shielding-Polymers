@@ -93,6 +93,11 @@ loop:
     genetic: [{genetic_mutation_rate: 0.2}, {genetic_mutation_rate: 0.5}, {genetic_mutation_rate: 0.9}]
   arms: [random_pi1m, generator_plain, conditioning, loop, conditioning_loop, genetic]
 
+# How leads are chosen from everything the searches found (leads.py). Fixed before any candidate was ranked.
+leads:
+  min_chance: 0.80              # estimated chance that the real Tg meets the goal, from a model of all measured data
+  checked_by_hand: 40           # at most this many go on to the check by hand, best chance first
+
 diversity:
   fingerprint_radius: 2
   fingerprint_bits: 2048
