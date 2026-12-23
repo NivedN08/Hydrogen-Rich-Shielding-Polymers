@@ -14,15 +14,21 @@ from . import config, features
 CHAIN = len(features.CHAIN_NAMES)
 
 
-def similarity(a, b, block=1000):
-    """Tanimoto similarity of count fingerprints (rows of features.table), from 0 to 1."""
-    a, b = (torch.as_tensor(np.asarray(x)[:, CHAIN:]) for x in (a, b))
+def similarity(a, b):
+    """Tanimoto similarity of count fingerprints (rows of features.table), from 0 to 1.
+
+    Only the columns filled in for each row of `a` are compared, since the rest share nothing.
+    """
+    a = np.asarray(a, dtype=np.float32)[:, CHAIN:]
+    b = np.asfortranarray(np.asarray(b, dtype=np.float32)[:, CHAIN:])
+    total_a, total_b = a.sum(1), b.sum(1)
     out = np.empty((len(a), len(b)), dtype=np.float32)
-    for i in range(0, len(a), block):
-        part = a[i:i + block]
-        gap = torch.cdist(part, b, p=1)
-        total = part.sum(1, keepdim=True) + b.sum(1)
-        out[i:i + block] = ((total - gap) / (total + gap)).numpy()
+    for i, row in enumerate(a):
+        filled = np.flatnonzero(row)
+        shared = np.zeros(len(b), dtype=np.float32)
+        for column in filled:
+            shared += np.minimum(b[:, column], row[column])
+        out[i] = shared / (total_a[i] + total_b - shared)
     return out
 
 

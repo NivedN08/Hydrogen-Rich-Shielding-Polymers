@@ -14,11 +14,12 @@ def x():
 
 
 def test_similarity(x):
-    s = tg.similarity(x, x, block=7)
+    s = tg.similarity(x, x)
     assert np.allclose(s.diagonal(), 1) and np.allclose(s, s.T, atol=1e-6)
     assert s.min() >= 0 and s.max() <= 1 + 1e-6
-    a, b = x[3, tg.CHAIN:], x[20, tg.CHAIN:]
-    assert s[3, 20] == pytest.approx(np.minimum(a, b).sum() / np.maximum(a, b).sum(), abs=1e-5)
+    f = x[:, tg.CHAIN:]
+    by_hand = [[np.minimum(a, b).sum() / np.maximum(a, b).sum() for b in f] for a in f]
+    assert np.allclose(s, by_hand, atol=1e-5)
 
 
 def test_gaussian_process_matches_a_ready_made_similarity(x):
