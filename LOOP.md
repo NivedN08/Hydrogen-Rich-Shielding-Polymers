@@ -2,7 +2,7 @@
 
 This page describes how version 2 searches for hydrogen-rich, heat-resistant polymers, how the methods were compared, and what was found. The rules were fixed before any full search was run, and were not changed afterwards.
 
-> **Status:** all 18 searches (six methods, three seeds each) are finished and scored. The leads have not been chosen yet. Every Tg on this page is a prediction, not a measurement.
+> **Status:** all 18 searches (six methods, three seeds each) are finished and scored. The [leads](LEADS.md) have been chosen from them. Every Tg on this page is a prediction, not a measurement.
 
 ## The question
 
@@ -10,7 +10,7 @@ Does a generator that learns from its own best polymers find more polymers that 
 
 ## Results
 
-**The generator that is given a request and also learns found the most.** Its worst seed found more than the best seed of any other method.
+**The generator that is given a request and also learns found the most.** Its worst seed found more than the best seed of any other method. **But much of that lead is in polymers that would be hard to make.** Counting only those with [room for their bonds to form](LEADS.md#the-check-by-hand), it finds about 1.2 times as many as the genetic method instead of 2.2, though still 1.9 times as many different groups.
 
 | Method | Dependable hits in 20,000 strings | Groups of similar structures | Not in PI1M | Not beaten by a measured polymer |
 |---|---|---|---|---|
@@ -50,9 +50,12 @@ These checks were added after the results were known. They test the main result 
 | Tg of at least 250 °C | **531** (272–795) | 235 (98–399) | 157 (121–183) |
 | Similarity of at least 0.40 | **64** (58–69) | 21 (17–27) | 41 (29–63) |
 | Hydrogen of at least 9% | 25 (10–53) | 24 (14–36) | **38** (19–49) |
+| Room for the bonds to form | **368** (302–403) | 306 (280–326) | 179 (170–193) |
+| Groups of similar structures, with room | **169** (160–176) | 90 (78–105) | 90 (80–98) |
 | Share of the different polymers written | **13.1%** (9.7–17.2) | 8.7% (6.3–11.3) | 4.3% (3.1–5.5) |
 
-- It leads on average in three of the four, but **not when more hydrogen is required**. There, the methods are about equal.
+- It leads on average in five of the six, but **not when more hydrogen is required**. There, the methods are about equal.
+- **Only 21% of its hits have room for their bonds to form**, against 38% for the genetic method. The feasibility filter does not look at crowding, so the generator learned to pack bulky groups together, which raises the predicted Tg. With this rule the two methods' ranges overlap. The generator's advantage is then mainly variety.
 - Over half of the strings from the genetic method repeated earlier ones, and repeats count against it. Counting each polymer once, `conditioning_loop` still leads on average, but the seeds overlap.
 
 ### What these results do not show

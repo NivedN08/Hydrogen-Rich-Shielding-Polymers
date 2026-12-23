@@ -4,6 +4,7 @@ The rule is in LEADS.md and was fixed before any candidate was ranked. A third T
 trained on all measured polymers, estimates the chance that a polymer's real Tg meets the goal.
 Run: python -m polyshield.leads bar         how far those chances can be trusted (measured polymers only)
      python -m polyshield.leads shortlist   rank the candidates
+     python -m polyshield.leads compare     describe the leads that passed the check by hand (results/lead_checks.csv)
 """
 
 import json
@@ -13,14 +14,19 @@ from statistics import NormalDist
 
 import numpy as np
 import pandas as pd
-from rdkit import DataStructs
+from rdkit import Chem, DataStructs
+from rdkit.Chem import Draw
 
-from . import config, features, scoring, tg
+from . import config, features, polymer, scoring, shielding, tg
 from .build_tg import two_halves
 from .compare_tg import load_measured
 from .evaluate_generator import already_in, measured_identities
 
 LIKE_CANDIDATES = (0.3, 0.6)        # similarity to the training data, about where generated polymers fall
+
+KNOWN = {"Polyethylene": "*CC*", "Addition polynorbornene": "*C1C2CCC(C2)C1*",
+         "PEEK": "*Oc1ccc(Oc2ccc(C(=O)c3ccc(*)cc3)cc2)cc1",
+         "Kapton": "*c1ccc(Oc2ccc(N3C(=O)c4cc5c(cc4C3=O)C(=O)N(*)C5=O)cc2)cc1"}
 
 
 def chance(value, spread):
@@ -100,11 +106,77 @@ def shortlist(workers=3):
     return table, {"trained_on": len(y), "steps": steps}
 
 
+def crowding(smiles):
+    """How many places next to the hard-to-form bonds are taken, at the most crowded one of each kind.
+
+    rings   the four places beside a bond between two rings, or beside an oxygen joining two rings
+    hinge   the two places beside a ring's bond to a carbon that joins it to another ring
+    A carbon without hydrogen, such as a tert-butyl group, takes two places.
+    """
+    mol = polymer.chain(smiles, 6)[0]
+    Chem.FastFindRings(mol)
+    bare = lambda atom: atom.GetSymbol() == "C" and not atom.GetIsAromatic() and atom.GetTotalNumHs() == 0
+
+    def taken(atom, bond_to):
+        count = 0
+        for beside in atom.GetNeighbors():
+            if beside.GetIdx() == bond_to or not beside.GetIsAromatic():
+                continue
+            for group in beside.GetNeighbors():
+                bond = mol.GetBondBetweenAtoms(beside.GetIdx(), group.GetIdx())
+                if group.GetAtomicNum() and not bond.GetIsAromatic():
+                    count += 2 if bare(group) else 1
+        return count
+
+    out = {"rings": 0, "hinge": 0}
+    for atom in mol.GetAtoms():
+        rings = [n for n in atom.GetNeighbors() if n.GetIsAromatic()
+                 and not mol.GetBondBetweenAtoms(atom.GetIdx(), n.GetIdx()).IsInRing()]
+        if atom.GetIsAromatic():
+            for other in rings:
+                out["rings"] = max(out["rings"], taken(atom, other.GetIdx()) + taken(other, atom.GetIdx()))
+        elif atom.GetSymbol() == "O" and len(rings) == 2:
+            out["rings"] = max(out["rings"], sum(taken(r, atom.GetIdx()) for r in rings))
+        elif bare(atom) and any(n.GetTotalNumHs() < 3 for n in atom.GetNeighbors() if n not in rings[:1]):
+            out["hinge"] = max([out["hinge"], *(taken(r, atom.GetIdx()) for r in rings)])
+    return out
+
+
+def has_room(smiles):
+    found = crowding(smiles)
+    return found["rings"] <= 2 and found["hinge"] <= 1
+
+
+def compare():
+    """The leads and four known materials, with everything calculated from their formulas."""
+    listed = pd.read_csv(config.local_dir() / "lead_shortlist.csv")
+    checks = pd.read_csv(config.ROOT / "results" / "lead_checks.csv", keep_default_na=False)
+    top = listed.head(config.load()["leads"]["checked_by_hand"])
+    assert checks.identity.tolist() == top.identity.tolist(), "the check by hand is for a different shortlist"
+    best = top[(checks.lead == "yes").to_numpy()]
+    rows = []
+    for number, (_, r) in enumerate(best.iterrows(), 1):
+        rows.append({"name": f"L{number}", "rank": int(checks["rank"][checks.identity == r.identity].iloc[0]), "smiles": r.smiles,
+                     **shielding.properties(r.smiles), "tg_c": r.tg_final_c, "tg_90_percent_range_c": r.tg_final_range_c,
+                     "chance": r.chance, "tg_judge_c": r.tg_c, "tg_steering_c": r.tg_steering_c,
+                     "nearest_any_measured": r.nearest_any_measured, "sa_score": r.sa_score, "found_by": r.found_by.split()})
+    picture = Draw.MolsToGridImage([Chem.MolFromSmiles(r["smiles"]) for r in rows], molsPerRow=3, subImgSize=(420, 300), useSVG=True,
+                                   legends=[f"{r['name']}: {r['hydrogen_mass_fraction']:.1%} hydrogen, predicted Tg {r['tg_c']:.0f} C" for r in rows])
+    folder = config.ROOT / "figures"
+    folder.mkdir(exist_ok=True)
+    (folder / "leads.svg").write_text(getattr(picture, "data", picture))
+    return {"leads": rows, "known": {name: shielding.properties(s) for name, s in KNOWN.items()}}
+
+
 if __name__ == "__main__":
     results = config.ROOT / "results"
     if sys.argv[1] == "bar":
         found = bar()
         (results / "lead_bar.json").write_text(json.dumps(found, indent=2) + "\n")
+        print(json.dumps(found, indent=2))
+    elif sys.argv[1] == "compare":
+        found = compare()
+        (results / "leads.json").write_text(json.dumps(found, indent=2) + "\n")
         print(json.dumps(found, indent=2))
     else:
         best, notes = shortlist()

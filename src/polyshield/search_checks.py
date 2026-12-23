@@ -6,6 +6,7 @@ Run: python -m polyshield.search_checks
 """
 
 import json
+from multiprocessing import Pool
 
 import numpy as np
 import pandas as pd
@@ -14,6 +15,7 @@ from . import config, scoring
 from .build_tg import two_halves
 from .evaluate_generator import across_runs, groups, measured_identities
 from .label_pi1m import folders
+from .leads import has_room
 
 SIMILARITIES = (0.35, 0.40, 0.50)       # stricter than the 0.3 used for a dependable hit
 HOTTER_C, RICHER = 250.0, 0.09          # stricter than the goal of 200 °C and 8% hydrogen
@@ -31,13 +33,15 @@ def dependable(hits, known):
     return hits[~hits.identity.isin(known) & (hits.nearest_judged >= limit) & hits.not_feasible.isna()]
 
 
-def check(sure, measured, last_round, per_round):
+def check(sure, measured, last_round, per_round, run=map):
     """Counts of dependable hits under each stricter rule."""
+    roomy = sure[np.array(list(run(has_room, sure.smiles)), dtype=bool)]
     low = scoring.cautious_tg(sure.tg_steering_c, sure.tg_steering_spread_c)
     out = {"dependable_hits": len(sure), "groups_of_similar_structures": groups(sure.smiles) if len(sure) else 0,
            f"tg_at_least_{HOTTER_C:.0f}_c": int((sure.tg_c >= HOTTER_C).sum()),
            f"hydrogen_at_least_{RICHER:.0%}": int((sure.hydrogen_mass_fraction >= RICHER).sum()),
            **{f"similarity_at_least_{s:.2f}": int((sure.nearest_judged >= s).sum()) for s in SIMILARITIES},
+           "room_for_bonds_to_form": len(roomy), "groups_with_room": groups(roomy.smiles) if len(roomy) else 0,
            "steering_model_agrees": int((sure.tg_steering_c >= config.load()["goal"]["tg_min_c"]).sum()),
            "steering_low_end_passes_too": int((low >= config.load()["goal"]["tg_min_c"]).sum()),
            "unbeaten_on_hydrogen_and_tg_alone": unbeaten(sure, measured),
@@ -59,19 +63,20 @@ def every_labelled_pi1m(shortlist, known):
     return {"polymers": len(table), "hits": len(hits), "hits_missed_by_the_shortlist": int((~hits.identity.isin(shortlist)).sum())}
 
 
-def main(version="mac_version"):
+def main(version="mac_version", workers=3):
     c, known, measured = config.load(), measured_identities(), two_halves()[0]
     where, s, goal = config.local_dir() / "loop" / version, c["loop"], c["goal"]
     good = measured[(measured.hydrogen_mass_fraction >= goal["hydrogen_mass_fraction_min"]) & (measured.tg_c >= goal["tg_min_c"])]
     main_result = json.loads((config.ROOT / "results" / "search.json").read_text())["each_seed"]
     each, repeats = {}, {}
-    for arm in s["arms"]:
-        sure = [dependable(pd.read_csv(where / f"hits_{arm}_seed{seed}.csv"), known) for seed in c["seeds"]]
-        each[arm] = [{**check(h, measured, s["rounds"], s["samples_per_round"]), "share_of_different_polymers": len(h) / r["different"]}
-                     for h, r in zip(sure, main_result[arm], strict=True)]
-        assert [r["dependable_hits"] for r in each[arm]] == [r["dependable_hits"] for r in main_result[arm]]
-        seen = pd.concat(sure).identity.value_counts()
-        repeats[arm] = {"different_polymers": len(seen), "found_by_more_than_one_seed": int((seen > 1).sum())}
+    with Pool(workers) as pool:
+        for arm in s["arms"]:
+            sure = [dependable(pd.read_csv(where / f"hits_{arm}_seed{seed}.csv"), known) for seed in c["seeds"]]
+            each[arm] = [{**check(h, measured, s["rounds"], s["samples_per_round"], pool.map),
+                          "share_of_different_polymers": len(h) / r["different"]} for h, r in zip(sure, main_result[arm], strict=True)]
+            assert [r["dependable_hits"] for r in each[arm]] == [r["dependable_hits"] for r in main_result[arm]]
+            seen = pd.concat(sure).identity.value_counts()
+            repeats[arm] = {"different_polymers": len(seen), "found_by_more_than_one_seed": int((seen > 1).sum())}
     out = {"version": version, "measured_polymers_meeting_the_goal": len(good),
            "measured_polymers_meeting_all_three_goals": int((good.aromatic_atom_fraction >= goal["aromatic_atom_fraction_min"]).sum()),
            "methods": {arm: across_runs(rows) for arm, rows in each.items()}, "all_seeds_together": repeats, "each_seed": each,

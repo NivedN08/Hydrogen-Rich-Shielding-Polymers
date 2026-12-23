@@ -1,0 +1,185 @@
+{
+  "leads": [
+    {
+      "name": "L1",
+      "rank": 1,
+      "smiles": "*c1ccc(-c2ccc(*)c(-c3ccc(C(C)(C)C)cc3)c2C)c(C)c1C",
+      "hydrogen_mass_fraction": 0.08027370490959714,
+      "aromatic_atom_fraction": 0.72,
+      "mac_60_kev": 0.1873972473298763,
+      "mac_100_kev": 0.16287913980207241,
+      "mac_662_kev": 0.08325598515083482,
+      "mac_1250_kev": 0.06139532747493744,
+      "tg_c": 290.55113668102246,
+      "tg_90_percent_range_c": 89.58634560833048,
+      "chance": 0.9518005005609964,
+      "tg_judge_c": 352.6994302961322,
+      "tg_steering_c": 276.14014596568893,
+      "nearest_any_measured": 0.34803936,
+      "sa_score": 1.9660151157753045,
+      "found_by": [
+        "loop_seed0"
+      ]
+    },
+    {
+      "name": "L2",
+      "rank": 9,
+      "smiles": "*c1ccc(C2(c3ccc(*)cc3)CCC(c3ccc(C(C)(C)C)cc3)C2)cc1",
+      "hydrogen_mass_fraction": 0.08006331537695628,
+      "aromatic_atom_fraction": 0.6666666666666666,
+      "mac_60_kev": 0.1873655416273073,
+      "mac_100_kev": 0.16284905409890477,
+      "mac_662_kev": 0.08324000816972607,
+      "mac_1250_kev": 0.061383545661109554,
+      "tg_c": 282.4678617403798,
+      "tg_90_percent_range_c": 84.36248410206811,
+      "chance": 0.946072917390868,
+      "tg_judge_c": 214.15616943735887,
+      "tg_steering_c": 277.1027518316977,
+      "nearest_any_measured": 0.4025974,
+      "sa_score": 2.6004482908581465,
+      "found_by": [
+        "genetic_seed0"
+      ]
+    },
+    {
+      "name": "L3",
+      "rank": 13,
+      "smiles": "*c1cc(-c2ccc(C(C)(C)C)cc2)cc(-c2cc(C)c(*)c(C)c2C)c1",
+      "hydrogen_mass_fraction": 0.08027370490959714,
+      "aromatic_atom_fraction": 0.72,
+      "mac_60_kev": 0.1873972473298763,
+      "mac_100_kev": 0.16287913980207241,
+      "mac_662_kev": 0.08325598515083482,
+      "mac_1250_kev": 0.06139532747493744,
+      "tg_c": 285.6803906080237,
+      "tg_90_percent_range_c": 89.09944633652431,
+      "chance": 0.9431449456988669,
+      "tg_judge_c": 338.4108003252958,
+      "tg_steering_c": 270.1264771983889,
+      "nearest_any_measured": 0.33526856,
+      "sa_score": 1.918233844872292,
+      "found_by": [
+        "conditioning_loop_seed2"
+      ]
+    },
+    {
+      "name": "L4",
+      "rank": 17,
+      "smiles": "*c1ccc(-c2cc(*)c(C)c(C)c2C)cc1-c1ccc(C(C)(C)C)cc1",
+      "hydrogen_mass_fraction": 0.08027370490959714,
+      "aromatic_atom_fraction": 0.72,
+      "mac_60_kev": 0.1873972473298763,
+      "mac_100_kev": 0.16287913980207241,
+      "mac_662_kev": 0.08325598515083482,
+      "mac_1250_kev": 0.06139532747493744,
+      "tg_c": 280.5329104089809,
+      "tg_90_percent_range_c": 86.40572156580592,
+      "chance": 0.937369028070613,
+      "tg_judge_c": 367.88365936583557,
+      "tg_steering_c": 266.9140926069107,
+      "nearest_any_measured": 0.40575096,
+      "sa_score": 1.900751570624804,
+      "found_by": [
+        "conditioning_loop_seed2"
+      ]
+    },
+    {
+      "name": "L5",
+      "rank": 27,
+      "smiles": "*Nc1ccc(C2(c3ccc(C(*)=O)cc3)CCC(C(C)(C)C)C2)cc1C",
+      "hydrogen_mass_fraction": 0.08161331434140491,
+      "aromatic_atom_fraction": 0.48,
+      "mac_60_kev": 0.18860678641577333,
+      "mac_100_kev": 0.1633112221305945,
+      "mac_662_kev": 0.08336503294100009,
+      "mac_1250_kev": 0.06147496406027438,
+      "tg_c": 277.45721377921336,
+      "tg_90_percent_range_c": 87.50536471244928,
+      "chance": 0.9273004804625873,
+      "tg_judge_c": 233.5996655010902,
+      "tg_steering_c": 256.5818393628675,
+      "nearest_any_measured": 0.3638185,
+      "sa_score": 2.6255558306236466,
+      "found_by": [
+        "genetic_seed0"
+      ]
+    },
+    {
+      "name": "L6",
+      "rank": 28,
+      "smiles": "*c1ccc(C2(c3ccc(-c4cc(*)c(C)c(C)c4C)cc3)CCCCC2)cc1",
+      "hydrogen_mass_fraction": 0.08006331537695628,
+      "aromatic_atom_fraction": 0.6666666666666666,
+      "mac_60_kev": 0.1873655416273073,
+      "mac_100_kev": 0.16284905409890477,
+      "mac_662_kev": 0.08324000816972607,
+      "mac_1250_kev": 0.061383545661109554,
+      "tg_c": 275.8818472455847,
+      "tg_90_percent_range_c": 85.72653754856594,
+      "chance": 0.9272983580235169,
+      "tg_judge_c": 256.0741051054507,
+      "tg_steering_c": 278.8809310435285,
+      "nearest_any_measured": 0.4496644,
+      "sa_score": 2.0488981511871334,
+      "found_by": [
+        "conditioning_loop_seed1"
+      ]
+    },
+    {
+      "name": "L7",
+      "rank": 35,
+      "smiles": "*c1ccc(-c2ccc(-c3ccc(C4(c5ccc(C(C)(C)C)cc5)CC(*)CC(C)(C)C4)cc3)cc2)cc1",
+      "hydrogen_mass_fraction": 0.08137667304015297,
+      "aromatic_atom_fraction": 0.6666666666666666,
+      "mac_60_kev": 0.18756346462715107,
+      "mac_100_kev": 0.1630368642447419,
+      "mac_662_kev": 0.08333974455066923,
+      "mac_1250_kev": 0.06145709369024857,
+      "tg_c": 273.2799909525367,
+      "tg_90_percent_range_c": 84.06184949424433,
+      "chance": 0.9241971763727131,
+      "tg_judge_c": 201.3133961114299,
+      "tg_steering_c": 281.55916492464394,
+      "nearest_any_measured": 0.3714286,
+      "sa_score": 2.816480939943432,
+      "found_by": [
+        "genetic_seed1"
+      ]
+    }
+  ],
+  "known": {
+    "Polyethylene": {
+      "hydrogen_mass_fraction": 0.14372282027518357,
+      "aromatic_atom_fraction": 0.0,
+      "mac_60_kev": 0.1969590290154702,
+      "mac_100_kev": 0.17195236329935126,
+      "mac_662_kev": 0.08807431097169745,
+      "mac_1250_kev": 0.06494847793541028
+    },
+    "Addition polynorbornene": {
+      "hydrogen_mass_fraction": 0.10705523752880827,
+      "aromatic_atom_fraction": 0.0,
+      "mac_60_kev": 0.19143322429559143,
+      "mac_100_kev": 0.16670889896661956,
+      "mac_662_kev": 0.08528977473793771,
+      "mac_1250_kev": 0.06289509330161326
+    },
+    "PEEK": {
+      "hydrogen_mass_fraction": 0.04195600446753752,
+      "aromatic_atom_fraction": 0.8181818181818182,
+      "mac_60_kev": 0.1841865876754237,
+      "mac_100_kev": 0.1580156908380795,
+      "mac_662_kev": 0.08036278714681133,
+      "mac_1250_kev": 0.05926118996746467
+    },
+    "Kapton": {
+      "hydrogen_mass_fraction": 0.02636458984492495,
+      "aromatic_atom_fraction": 0.8275862068965517,
+      "mac_60_kev": 0.18296421922365702,
+      "mac_100_kev": 0.1560541936175722,
+      "mac_662_kev": 0.07918744621806759,
+      "mac_1250_kev": 0.05839326125791527
+    }
+  }
+}

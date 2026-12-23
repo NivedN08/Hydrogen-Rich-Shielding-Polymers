@@ -1,0 +1,10 @@
+{
+  "trained_on": 7101,
+  "steps": {
+    "dependable hits from all searches": 8945,
+    "both models agree, familiar to both": 7770,
+    "chance high enough": 1790,
+    "not in PI1M": 1790,
+    "one per group of similar structures": 515
+  }
+}

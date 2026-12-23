@@ -39,6 +39,16 @@
         "lowest": 0,
         "highest": 0
       },
+      "room_for_bonds_to_form": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "groups_with_room": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
       "steering_model_agrees": {
         "mean": 0.0,
         "lowest": 0,
@@ -97,6 +107,16 @@
         "highest": 0
       },
       "similarity_at_least_0.50": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "room_for_bonds_to_form": {
+        "mean": 0.0,
+        "lowest": 0,
+        "highest": 0
+      },
+      "groups_with_room": {
         "mean": 0.0,
         "lowest": 0,
         "highest": 0
@@ -162,6 +182,16 @@
         "mean": 0.6666666666666666,
         "lowest": 0,
         "highest": 1
+      },
+      "room_for_bonds_to_form": {
+        "mean": 53.0,
+        "lowest": 41,
+        "highest": 62
+      },
+      "groups_with_room": {
+        "mean": 44.666666666666664,
+        "lowest": 37,
+        "highest": 53
       },
       "steering_model_agrees": {
         "mean": 77.0,
@@ -240,6 +270,16 @@
         "lowest": 0,
         "highest": 2
       },
+      "room_for_bonds_to_form": {
+        "mean": 179.33333333333334,
+        "lowest": 170,
+        "highest": 193
+      },
+      "groups_with_room": {
+        "mean": 90.33333333333333,
+        "lowest": 80,
+        "highest": 98
+      },
       "steering_model_agrees": {
         "mean": 655.0,
         "lowest": 465,
@@ -317,6 +357,16 @@
         "lowest": 1,
         "highest": 5
       },
+      "room_for_bonds_to_form": {
+        "mean": 368.3333333333333,
+        "lowest": 302,
+        "highest": 403
+      },
+      "groups_with_room": {
+        "mean": 169.33333333333334,
+        "lowest": 160,
+        "highest": 176
+      },
       "steering_model_agrees": {
         "mean": 1676.6666666666667,
         "lowest": 1205,
@@ -393,6 +443,16 @@
         "mean": 0.6666666666666666,
         "lowest": 0,
         "highest": 2
+      },
+      "room_for_bonds_to_form": {
+        "mean": 306.0,
+        "lowest": 280,
+        "highest": 326
+      },
+      "groups_with_room": {
+        "mean": 90.0,
+        "lowest": 78,
+        "highest": 105
       },
       "steering_model_agrees": {
         "mean": 776.6666666666666,
@@ -472,6 +532,8 @@
         "similarity_at_least_0.35": 0,
         "similarity_at_least_0.40": 0,
         "similarity_at_least_0.50": 0,
+        "room_for_bonds_to_form": 0,
+        "groups_with_room": 0,
         "steering_model_agrees": 0,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 0,
@@ -486,6 +548,8 @@
         "similarity_at_least_0.35": 0,
         "similarity_at_least_0.40": 0,
         "similarity_at_least_0.50": 0,
+        "room_for_bonds_to_form": 0,
+        "groups_with_room": 0,
         "steering_model_agrees": 0,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 0,
@@ -500,6 +564,8 @@
         "similarity_at_least_0.35": 0,
         "similarity_at_least_0.40": 0,
         "similarity_at_least_0.50": 0,
+        "room_for_bonds_to_form": 0,
+        "groups_with_room": 0,
         "steering_model_agrees": 0,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 0,
@@ -516,6 +582,8 @@
         "similarity_at_least_0.35": 0,
         "similarity_at_least_0.40": 0,
         "similarity_at_least_0.50": 0,
+        "room_for_bonds_to_form": 0,
+        "groups_with_room": 0,
         "steering_model_agrees": 0,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 0,
@@ -530,6 +598,8 @@
         "similarity_at_least_0.35": 0,
         "similarity_at_least_0.40": 0,
         "similarity_at_least_0.50": 0,
+        "room_for_bonds_to_form": 0,
+        "groups_with_room": 0,
         "steering_model_agrees": 0,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 0,
@@ -544,6 +614,8 @@
         "similarity_at_least_0.35": 0,
         "similarity_at_least_0.40": 0,
         "similarity_at_least_0.50": 0,
+        "room_for_bonds_to_form": 0,
+        "groups_with_room": 0,
         "steering_model_agrees": 0,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 0,
@@ -560,6 +632,8 @@
         "similarity_at_least_0.35": 21,
         "similarity_at_least_0.40": 7,
         "similarity_at_least_0.50": 1,
+        "room_for_bonds_to_form": 56,
+        "groups_with_room": 44,
         "steering_model_agrees": 72,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 0,
@@ -577,6 +651,8 @@
         "similarity_at_least_0.35": 24,
         "similarity_at_least_0.40": 7,
         "similarity_at_least_0.50": 1,
+        "room_for_bonds_to_form": 62,
+        "groups_with_room": 53,
         "steering_model_agrees": 88,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 0,
@@ -594,6 +670,8 @@
         "similarity_at_least_0.35": 20,
         "similarity_at_least_0.40": 7,
         "similarity_at_least_0.50": 0,
+        "room_for_bonds_to_form": 41,
+        "groups_with_room": 37,
         "steering_model_agrees": 71,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 0,
@@ -613,6 +691,8 @@
         "similarity_at_least_0.35": 165,
         "similarity_at_least_0.40": 32,
         "similarity_at_least_0.50": 0,
+        "room_for_bonds_to_form": 170,
+        "groups_with_room": 80,
         "steering_model_agrees": 465,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 2,
@@ -630,6 +710,8 @@
         "similarity_at_least_0.35": 134,
         "similarity_at_least_0.40": 29,
         "similarity_at_least_0.50": 2,
+        "room_for_bonds_to_form": 193,
+        "groups_with_room": 98,
         "steering_model_agrees": 659,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 2,
@@ -647,6 +729,8 @@
         "similarity_at_least_0.35": 251,
         "similarity_at_least_0.40": 63,
         "similarity_at_least_0.50": 0,
+        "room_for_bonds_to_form": 175,
+        "groups_with_room": 93,
         "steering_model_agrees": 841,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 0,
@@ -666,6 +750,8 @@
         "similarity_at_least_0.35": 523,
         "similarity_at_least_0.40": 69,
         "similarity_at_least_0.50": 3,
+        "room_for_bonds_to_form": 400,
+        "groups_with_room": 172,
         "steering_model_agrees": 2234,
         "steering_low_end_passes_too": 1,
         "unbeaten_on_hydrogen_and_tg_alone": 13,
@@ -683,6 +769,8 @@
         "similarity_at_least_0.35": 283,
         "similarity_at_least_0.40": 58,
         "similarity_at_least_0.50": 5,
+        "room_for_bonds_to_form": 302,
+        "groups_with_room": 160,
         "steering_model_agrees": 1205,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 1,
@@ -700,6 +788,8 @@
         "similarity_at_least_0.35": 368,
         "similarity_at_least_0.40": 66,
         "similarity_at_least_0.50": 1,
+        "room_for_bonds_to_form": 403,
+        "groups_with_room": 176,
         "steering_model_agrees": 1591,
         "steering_low_end_passes_too": 1,
         "unbeaten_on_hydrogen_and_tg_alone": 6,
@@ -719,6 +809,8 @@
         "similarity_at_least_0.35": 121,
         "similarity_at_least_0.40": 17,
         "similarity_at_least_0.50": 2,
+        "room_for_bonds_to_form": 326,
+        "groups_with_room": 105,
         "steering_model_agrees": 538,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 0,
@@ -736,6 +828,8 @@
         "similarity_at_least_0.35": 216,
         "similarity_at_least_0.40": 18,
         "similarity_at_least_0.50": 0,
+        "room_for_bonds_to_form": 312,
+        "groups_with_room": 87,
         "steering_model_agrees": 773,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 0,
@@ -753,6 +847,8 @@
         "similarity_at_least_0.35": 293,
         "similarity_at_least_0.40": 27,
         "similarity_at_least_0.50": 0,
+        "room_for_bonds_to_form": 280,
+        "groups_with_room": 78,
         "steering_model_agrees": 1019,
         "steering_low_end_passes_too": 0,
         "unbeaten_on_hydrogen_and_tg_alone": 2,
