@@ -65,7 +65,7 @@ The widening factor was checked on families that were not used to set it. Versio
 
 All 60 therefore stay out of the two models below.
 
-Three other high-hydrogen values had already been removed as probable melting points, and the check supports that. Two are above the polymer's melting point, which is impossible for a Tg: one polymer [melts at about 110 °C](https://patents.google.com/patent/US4833183A/en), and the other lies between two nylons that melt at 164 and 167 °C (*Review of Physical Chemistry of Japan* 37, 1967, p. 108). The third is far above two related polymers, but no published value was found for it.
+Three other high-hydrogen values had already been removed as probable melting points, and the check supports that. Two are above the polymer's melting point, which is impossible for a Tg: one polymer [melts at about 110 °C](https://patents.google.com/patent/US4833183A/en), and the other lies between two nylons that melt at 164 and 167 °C (*Review of Physical Chemistry of Japan* 37, 1967, p. 108). The third is far above its closest relative, nylon 4,2, which has a [published Tg of about 120 °C](https://doi.org/10.1002/pol.1984.170220618). A longer, more flexible chain should lower Tg, not raise it. No published value was found for the polymer itself.
 
 ## Steering and judge models
 
