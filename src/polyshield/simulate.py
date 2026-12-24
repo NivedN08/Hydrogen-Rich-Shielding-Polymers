@@ -9,8 +9,10 @@ extra packages: uv sync --extra md
 
 import json
 import sys
+import tempfile
 import time
 from contextlib import nullcontext
+from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
@@ -295,7 +297,8 @@ class Block:
         """Set the simulation up afresh for the present box size.
 
         The grid for long-range charges is otherwise fixed at the start, when the chains are far apart. As the
-        block shrinks, that makes it several times slower, and it crashed in tests under high pressure.
+        block shrinks, that makes it several times slower, and it crashed in tests under high pressure. When the
+        block expands again, the old grid is too coarse.
         """
         self.system.setDefaultPeriodicBoxVectors(*self.context.getState().getPeriodicBoxVectors())
         self.seed += 100_000                        # new random numbers, not the same ones again
@@ -323,7 +326,7 @@ class Block:
         for _ in range(int(picoseconds)):
             self.motion.step(round(1000 / femtoseconds))
             found.append(self.density())
-            if found[-1] > 1.1 * self.fitted:
+            if abs(found[-1] / self.fitted - 1) > 0.1:
                 self.refit()
         return found
 
@@ -394,6 +397,30 @@ def hot_step_test(block, celsius):
             for step, rows in seen.items()}
 
 
+def step_test(settings):
+    """Which time steps survive in a polystyrene block that is far too hot? A crash that is rare at `hot_c` shows up fast."""
+    from openmm import OpenMMException
+    smiles, folder, rows = "*CC(*)c1ccccc1", Path(tempfile.mkdtemp()), []
+    block = Block.build(smiles, settings, seed=1)
+    settle(block, settings["hot_c"], scale=0.3)
+    block.save(folder)
+    for celsius in (1000, 1400):
+        for femtoseconds in (4.0, 3.0, 2.0):
+            lasted = []
+            for seed in (1, 2):
+                block, done = Block.load(folder, settings["platform"], seed), 0
+                try:
+                    while done < 20:
+                        block.go(1, celsius, 2000, femtoseconds)        # the pressure keeps it liquid
+                        done += 1
+                except OpenMMException:
+                    pass
+                lasted.append(done)
+            rows.append({"celsius": celsius, "femtoseconds": femtoseconds, "picoseconds_before_crash": lasted, "stopped_at": 20})
+            print(rows[-1], flush=True)
+    return rows
+
+
 def speed_test(settings):
     """Time a block of polystyrene, and see how close it gets to its measured density after a short settling."""
     say = lambda text: print(f"{time.time() - start:6.0f} s  {text}", flush=True)
@@ -419,6 +446,6 @@ def speed_test(settings):
 
 if __name__ == "__main__":
     kind = sys.argv[1]
-    outcome = {"speed": speed_test, "liquids": liquid_test}[kind](config.load()["simulation"])
+    outcome = {"speed": speed_test, "liquids": liquid_test, "steps": step_test}[kind](config.load()["simulation"])
     (config.ROOT / "results" / f"simulation_{kind}.json").write_text(json.dumps(outcome, indent=2) + "\n")
     print(json.dumps(outcome, indent=2))

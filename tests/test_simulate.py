@@ -160,16 +160,34 @@ def test_liquid_is_only_measured_once_settled(monkeypatch):
         simulate.liquid_density(STYRENE, 25, {})
 
 
+def test_grid_is_matched_again_when_the_block_expands():
+    block = simulate.Block.__new__(simulate.Block)
+    from types import SimpleNamespace as Fake
+    sizes, fits = iter([1.05, 1.0, 0.85, 0.80, 0.75, 0.95]), []
+    now = [1.0]
+    block.context, block.motion = Fake(setParameter=lambda *a: None), Fake(
+        setTemperature=lambda k: None, setStepSize=lambda f: None, step=lambda n: now.__setitem__(0, next(sizes)))
+    block.barostat = Fake(Temperature=lambda: "t", Pressure=lambda: "p")
+    block.fitted, block.density = 1.0, lambda: now[0]
+    block.refit = lambda: (fits.append(now[0]), setattr(block, "fitted", now[0]))
+    block.go(6, 25)
+    assert fits == [0.85, 0.75, 0.95]
+
+
 def test_page_matches_the_results():
     page = (config.ROOT / "SIMULATION.md").read_text()
     speed, liquids = (json.loads((config.ROOT / "results" / f"simulation_{k}.json").read_text()) for k in ("speed", "liquids"))
-    rate = speed["nanoseconds_per_day"]["4 fs"]
+    rate = speed["nanoseconds_per_day"][f"{config.load()['simulation']['femtoseconds']:g} fs"]
     hours = 27 / rate * 24
     expected = [f"about {rate:.0f} nanoseconds a day", f"{speed['atoms']:,} atoms", f"came out at {speed['density_25_c']:.2f}",
                 f"about {hours:.1f} hours", *(f"| about {runs * hours:.0f} hours |" for runs in (15, 21, 70))]
-    two, four = (speed["hot_steps"][k] for k in ("2 fs", "4 fs"))
-    expected += [f"the density was {four['density']:.3f} g/cm³, against {two['density']:.3f} with 2 femtoseconds",
-                 f"the temperature was {four['celsius']:.0f} °C against {two['celsius']:.0f} °C"]
+    two, four = (speed["hot_steps"][k]["density"] for k in ("2 fs", "4 fs"))
+    assert four == pytest.approx(two, rel=0.005)                                            # "the same density"
+    steps = json.loads((config.ROOT / "results" / "simulation_steps.json").read_text())
+    tries = {fs: [n for r in steps if r["femtoseconds"] == fs for n in r["picoseconds_before_crash"]] for fs in (4.0, 2.0)}
+    crashed = {fs: sum(n < steps[0]["stopped_at"] for n in found) for fs, found in tries.items()}
+    expected += [f"about {speed['nanoseconds_per_day']['4 fs']:.0f} nanoseconds a day)",
+                 f"4 femtoseconds crashed in {crashed[4.0]} of {len(tries[4.0])} tries and 2 femtoseconds in {crashed[2.0]} of {len(tries[2.0])}"]
     for row in liquids:
         expected += [f"| {row['liquid']}, {row['celsius']} °C | {row['measured']:.3f} |", *(f"{v:.3f} (" for v in row["simulated"].values())]
         assert (row["celsius"], row["measured"]) == simulate.LIQUIDS[row["liquid"]][1:]

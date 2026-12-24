@@ -4,7 +4,7 @@
     python -m polyshield.cooling report              compare the finished runs with the measured values
 
 Each run is saved after every temperature, in local/simulations/. To stop a run early, create the file
-local/simulations/stop. It then ends at the next temperature, a few minutes later.
+local/simulations/stop. It then ends at the next temperature, up to about 10 minutes later.
 """
 
 import argparse
@@ -54,7 +54,11 @@ def temperatures(settings):
 
 
 def cool(name, smiles, number, settings, stop):
-    """One run: build, settle, then cool in steps. Returns True once finished, False if told to stop."""
+    """One run: build, settle, then cool in steps. Returns True once finished, False if told to stop.
+
+    A step that crashes is tried again from the last saved state with new random numbers, up to three times.
+    """
+    from openmm import OpenMMException
     folder = config.local_dir() / "simulations" / f"{name}_run{number}"
     record = folder / "densities.json"
     done = json.loads(record.read_text()) if record.exists() else []
@@ -76,10 +80,18 @@ def cool(name, smiles, number, settings, stop):
         say("built and settled")
     picoseconds = settings["nanoseconds_per_step"] * 1000
     for celsius in plan[len(done):]:
-        if stop():
-            return False
-        found = block.go(picoseconds, celsius)
-        done.append({"celsius": celsius, "density": float(np.mean(found[len(found) // 2:]))})
+        for crashes in range(4):
+            if stop():
+                return False
+            try:
+                found = block.go(picoseconds, celsius, femtoseconds=settings["femtoseconds"])
+                break
+            except OpenMMException as problem:
+                if crashes == 3:
+                    raise
+                say(f"{celsius} C: crashed, trying again from the last saved state ({str(problem)[:40]})")
+                block = Block.load(folder, settings["platform"], number * 1000 + len(done) + 100 * (crashes + 1))
+        done.append({"celsius": celsius, "density": float(np.mean(found[len(found) // 2:])), "crashes": crashes})
         block.save(folder)
         (folder / "part").write_text(json.dumps(done, indent=1))
         (folder / "part").replace(record)

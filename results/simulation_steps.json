@@ -1,0 +1,56 @@
+[
+  {
+    "celsius": 1000,
+    "femtoseconds": 4.0,
+    "picoseconds_before_crash": [
+      6,
+      5
+    ],
+    "stopped_at": 20
+  },
+  {
+    "celsius": 1000,
+    "femtoseconds": 3.0,
+    "picoseconds_before_crash": [
+      20,
+      20
+    ],
+    "stopped_at": 20
+  },
+  {
+    "celsius": 1000,
+    "femtoseconds": 2.0,
+    "picoseconds_before_crash": [
+      20,
+      20
+    ],
+    "stopped_at": 20
+  },
+  {
+    "celsius": 1400,
+    "femtoseconds": 4.0,
+    "picoseconds_before_crash": [
+      2,
+      3
+    ],
+    "stopped_at": 20
+  },
+  {
+    "celsius": 1400,
+    "femtoseconds": 3.0,
+    "picoseconds_before_crash": [
+      20,
+      20
+    ],
+    "stopped_at": 20
+  },
+  {
+    "celsius": 1400,
+    "femtoseconds": 2.0,
+    "picoseconds_before_crash": [
+      20,
+      20
+    ],
+    "stopped_at": 20
+  }
+]

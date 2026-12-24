@@ -2,11 +2,11 @@
 
 The Tg values of the [leads](LEADS.md) come from a model trained on measured polymers. Simulating a polymer atom by atom is a separate check that uses no Tg data at all: heat a block, cool it, and see at what temperature it stops shrinking like a liquid.
 
-> **Status:** stage 1, the known polymers, is set up but not run. No Tg has been simulated yet, for any polymer.
+> **Status:** stage 1, the known polymers, is running. No Tg has been read yet, for any polymer.
 
 ## What the speed test showed
 
-**An M2 MacBook Pro can do this.** It simulates about 372 nanoseconds a day for a block of 6,100 atoms (10 chains of polystyrene, 38 units each).
+**An M2 MacBook Pro can do this.** It simulates about 203 nanoseconds a day for a block of 6,100 atoms (10 chains of polystyrene, 38 units each).
 
 **The forces look right for simple liquids.** These two are built like parts of the leads. Densities are in g/cm³:
 
@@ -21,13 +21,13 @@ Version 2.3.0 is used because it was made for the charge model used here, not be
 
 ## How long the full check would take
 
-One run settles the block, then cools it from 625 to 0 °C in steps of 25 °C, with 1 nanosecond at each of the 26 temperatures. That takes about as long as 27 nanoseconds at the speed above, or about 1.7 hours.
+One run settles the block, then cools it from 625 to 0 °C in steps of 25 °C, with 1 nanosecond at each of the 26 temperatures. That takes about as long as 27 nanoseconds at the speed above, or about 3.2 hours.
 
 | Stage | Runs | Time on the Mac |
 |---|---|---|
-| 1. Five known polymers, 3 runs each | 15 | about 26 hours |
-| 2. The seven easiest leads, 3 runs each | 21 | about 37 hours |
-| 2. The same with 10 runs each | 70 | about 122 hours |
+| 1. Five known polymers, 3 runs each | 15 | about 48 hours |
+| 2. The seven easiest leads, 3 runs each | 21 | about 67 hours |
+| 2. The same with 10 runs each | 70 | about 223 hours |
 
 - **Known polymers go first.** Published errors range from [under 10 to about 100 °C](https://doi.org/10.1021/acs.iecr.3c03038), depending on the polymer. If the simulation can't put known polymers in the right order, it says nothing about the leads, and stage 2 should not be run.
 - **Three runs give only a rough answer.** One study needed [at least 10 runs](https://doi.org/10.1021/acs.jctc.4c01364) to pin Tg down to within 20 °C, with about 6 nanoseconds at each temperature. That would be better suited to a cluster.
@@ -66,7 +66,8 @@ The volume of the block shrinks along one straight line when it is liquid and al
 - **Forces:** OpenFF 2.3.0, with charges from its neural network. Simulated with OpenMM. One slow search in the charge step is skipped because it never finishes for long Kapton chains. The charges are identical without it, and a test checks this.
 - **Block:** 10 chains of about 600 atoms, each built one unit at a time with random twists. Every settled block is checked for bonds passing through rings.
 - **Settling:** squeezed to 50,000 bar and back, hot and cold in turn. This is a simplified form of a [published 21-step method](https://doi.org/10.1021/ma200345v).
-- **Time step:** 4 femtoseconds, using heavier hydrogens. At 625 °C the density was 0.747 g/cm³, against 0.746 with 2 femtoseconds, and the temperature was 630 °C against 625 °C.
+- **Time step:** 2 femtoseconds at every temperature. Steps of 4 femtoseconds run faster (about 372 nanoseconds a day) and gave the same density at 625 °C, but the first attempt at stage 1 crashed with them. In a block overheated to 1,000 and 1,400 °C, 4 femtoseconds crashed in 4 of 4 tries and 2 femtoseconds in 0 of 4.
+- **Crashes:** a step that crashes is tried again from the last saved temperature, up to three times, and the number of crashes is saved with the result.
 
 ## Running it
 
@@ -74,10 +75,11 @@ The volume of the block shrinks along one straight line when it is liquid and al
 uv sync --extra md
 uv run python -m polyshield.simulate liquids   # about 7 minutes
 uv run python -m polyshield.simulate speed     # about 10 minutes
+uv run python -m polyshield.simulate steps     # about 3 minutes
 caffeinate -i uv run python -m polyshield.cooling known --hours 8   # stage 1. Run again to carry on
 uv run python -m polyshield.cooling report     # Tg of every finished run
 ```
 
-Stage 1 saves after every temperature, so it can be stopped at any time and loses at most a few minutes. It stops by itself when the time is up, the charger is unplugged or the Mac slows down from heat. To stop it by hand, create the file `local/simulations/stop`. `caffeinate` keeps a Mac awake while it runs, as long as the lid is open.
+Stage 1 saves after every temperature, so it can be stopped at any time and loses at most about 10 minutes. It stops by itself when the time is up, the charger is unplugged or the Mac slows down from heat. To stop it by hand, create the file `local/simulations/stop`. `caffeinate` keeps a Mac awake while it runs, as long as the lid is open.
 
 `platform` in `config.yaml` chooses the graphics chip: `OpenCL` on a Mac, `CUDA` on a cluster.

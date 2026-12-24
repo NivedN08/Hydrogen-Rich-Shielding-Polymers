@@ -50,12 +50,14 @@ class FakeBlock:
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "state.xml").write_text("")
 
-    def go(self, picoseconds, celsius):
+    def go(self, picoseconds, celsius, femtoseconds):
+        assert femtoseconds == SETTINGS["femtoseconds"]
         self.asked.append(celsius)
         return [9.0] * (int(picoseconds) // 2) + [1.0] * (int(picoseconds) // 2)
 
 
 def test_a_stopped_run_picks_up_where_it_left_off(tmp_path, monkeypatch):
+    pytest.importorskip("openmm")
     monkeypatch.setattr(config, "local_dir", lambda: tmp_path)
     monkeypatch.setattr(cooling, "Block", FakeBlock)
     monkeypatch.setattr(cooling, "settle", lambda block, hot: block.asked.append("settle"))
@@ -68,6 +70,30 @@ def test_a_stopped_run_picks_up_where_it_left_off(tmp_path, monkeypatch):
     done = json.loads((tmp_path / "simulations" / "x_run1" / "densities.json").read_text())
     assert [d["celsius"] for d in done] == list(CELSIUS)
     assert all(d["density"] == 1.0 for d in done)                       # only the second half of each step counts
+
+
+@pytest.mark.parametrize("crashes", [2, 4])
+def test_a_crashed_step_is_tried_again_and_counted(tmp_path, monkeypatch, crashes):
+    openmm = pytest.importorskip("openmm")
+    left = [crashes]
+
+    class Crashing(FakeBlock):
+        def go(self, picoseconds, celsius, femtoseconds):
+            if celsius == CELSIUS[1] and left[0]:
+                left[0] -= 1
+                raise openmm.OpenMMException("Particle coordinate is NaN")
+            return super().go(picoseconds, celsius, femtoseconds)
+    monkeypatch.setattr(config, "local_dir", lambda: tmp_path)
+    monkeypatch.setattr(cooling, "Block", Crashing)
+    monkeypatch.setattr(cooling, "settle", lambda block, hot: None)
+    monkeypatch.setattr(FakeBlock, "asked", [])
+    if crashes == 4:                                                    # gives up after three more tries
+        with pytest.raises(openmm.OpenMMException):
+            cooling.cool("x", "*CC*", 1, SETTINGS, lambda: False)
+        return
+    assert cooling.cool("x", "*CC*", 1, SETTINGS, lambda: False) is True
+    done = json.loads((tmp_path / "simulations" / "x_run1" / "densities.json").read_text())
+    assert [d["crashes"] for d in done] == [0, 2] + [0] * (len(CELSIUS) - 2) and FakeBlock.asked.count("load") == 2
 
 
 def test_one_failed_run_does_not_end_the_night(monkeypatch):

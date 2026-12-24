@@ -113,6 +113,7 @@ simulation:
   atoms_per_chain: 600
   platform: OpenCL              # the Mac's graphics chip. Use CUDA on a cluster
   # Slow cooling (cooling.py)
+  femtoseconds: 2.0             # 4 is faster but crashes when hot (results/simulation_steps.json)
   hot_c: 625                    # every polymer is cooled over the same range
   cold_c: 0
   step_c: 25
