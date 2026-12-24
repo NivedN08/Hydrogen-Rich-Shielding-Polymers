@@ -4,8 +4,8 @@
     "celsius": 25,
     "measured": 0.8626,
     "simulated": {
-      "openff-2.2.1.offxml": 0.8437121253623274,
-      "openff-2.3.0.offxml": 0.8688104924662541
+      "openff-2.2.1.offxml": 0.8435590939571139,
+      "openff-2.3.0.offxml": 0.8705090055432432
     }
   },
   {
@@ -13,8 +13,8 @@
     "celsius": 20,
     "measured": 0.8665,
     "simulated": {
-      "openff-2.2.1.offxml": 0.8676735399644357,
-      "openff-2.3.0.offxml": 0.8907508683381296
+      "openff-2.2.1.offxml": 0.8697403727689658,
+      "openff-2.3.0.offxml": 0.8910652401428638
     }
   }
 ]

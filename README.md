@@ -19,7 +19,7 @@ Hydrogen-rich polymers such as polyethylene are good shields against neutrons an
 | `LOOP.md` | How the search for better polymers works, how methods were compared, and the results |
 | `LEADS.md` | The 34 leads, how they were chosen, and how they compare with known materials |
 | `ROUTES.md` | How each lead could be made from known compounds |
-| `SIMULATION.md` | Speed test for checking Tg by simulation, and the plan for it |
+| `SIMULATION.md` | Checking Tg by simulation: speed test, the known polymers to run first, and the pass mark |
 | `results/` | Generated numbers and the checks on each lead, with no individual PolyInfo values |
 | `scripts/` | Rebuilds the NIST table |
 | `DOWNLOADS.md` | Large files fetched for the project, and which are safe to delete |
