@@ -1,0 +1,306 @@
+{
+ "polymers": [
+  {
+   "name": "polystyrene",
+   "smiles": "*CC(*)c1ccccc1",
+   "measured_tg_c": 100,
+   "runs": [
+    {
+     "tg_c": 256.0,
+     "cooling": [
+      {
+       "celsius": 625,
+       "density": 0.7376650811509353,
+       "crashes": 0
+      },
+      {
+       "celsius": 600,
+       "density": 0.7510028785566151,
+       "crashes": 0
+      },
+      {
+       "celsius": 575,
+       "density": 0.7645534653587934,
+       "crashes": 0
+      },
+      {
+       "celsius": 550,
+       "density": 0.7819433551015121,
+       "crashes": 0
+      },
+      {
+       "celsius": 525,
+       "density": 0.7946104658372283,
+       "crashes": 0
+      },
+      {
+       "celsius": 500,
+       "density": 0.8167894862084788,
+       "crashes": 0
+      },
+      {
+       "celsius": 475,
+       "density": 0.8192304010114067,
+       "crashes": 0
+      },
+      {
+       "celsius": 450,
+       "density": 0.8408453266242737,
+       "crashes": 0
+      },
+      {
+       "celsius": 425,
+       "density": 0.8523162115234098,
+       "crashes": 0
+      },
+      {
+       "celsius": 400,
+       "density": 0.862527109785564,
+       "crashes": 0
+      },
+      {
+       "celsius": 375,
+       "density": 0.8867878300714748,
+       "crashes": 0
+      },
+      {
+       "celsius": 350,
+       "density": 0.8853234264270398,
+       "crashes": 0
+      },
+      {
+       "celsius": 325,
+       "density": 0.9014951046957792,
+       "crashes": 0
+      },
+      {
+       "celsius": 300,
+       "density": 0.9218375298765457,
+       "crashes": 0
+      },
+      {
+       "celsius": 275,
+       "density": 0.9348023466568489,
+       "crashes": 0
+      },
+      {
+       "celsius": 250,
+       "density": 0.9446463924070936,
+       "crashes": 0
+      },
+      {
+       "celsius": 225,
+       "density": 0.9522590401292634,
+       "crashes": 0
+      },
+      {
+       "celsius": 200,
+       "density": 0.962176956933949,
+       "crashes": 0
+      },
+      {
+       "celsius": 175,
+       "density": 0.9706567421963451,
+       "crashes": 0
+      },
+      {
+       "celsius": 150,
+       "density": 0.9794147048933045,
+       "crashes": 0
+      },
+      {
+       "celsius": 125,
+       "density": 0.9832324355908367,
+       "crashes": 0
+      },
+      {
+       "celsius": 100,
+       "density": 0.9904560161581613,
+       "crashes": 0
+      },
+      {
+       "celsius": 75,
+       "density": 0.9959280769738686,
+       "crashes": 0
+      },
+      {
+       "celsius": 50,
+       "density": 1.0023066213369582,
+       "crashes": 0
+      },
+      {
+       "celsius": 25,
+       "density": 1.0098907811639237,
+       "crashes": 0
+      },
+      {
+       "celsius": 0,
+       "density": 1.015707957727941,
+       "crashes": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bisphenol_z_polycarbonate",
+   "smiles": "*Oc1ccc(C2(c3ccc(OC(*)=O)cc3)CCCCC2)cc1",
+   "measured_tg_c": 171,
+   "runs": [
+    {
+     "tg_c": 260.0,
+     "cooling": [
+      {
+       "celsius": 625,
+       "density": 0.9061461238021534,
+       "crashes": 0
+      },
+      {
+       "celsius": 600,
+       "density": 0.9119660862591797,
+       "crashes": 0
+      },
+      {
+       "celsius": 575,
+       "density": 0.9287248196025496,
+       "crashes": 0
+      },
+      {
+       "celsius": 550,
+       "density": 0.94877372015883,
+       "crashes": 0
+      },
+      {
+       "celsius": 525,
+       "density": 0.9685897746339462,
+       "crashes": 0
+      },
+      {
+       "celsius": 500,
+       "density": 0.9729077527602076,
+       "crashes": 0
+      },
+      {
+       "celsius": 475,
+       "density": 0.9941843035054844,
+       "crashes": 0
+      },
+      {
+       "celsius": 450,
+       "density": 0.9975489580747048,
+       "crashes": 0
+      },
+      {
+       "celsius": 425,
+       "density": 1.0152711797859477,
+       "crashes": 0
+      },
+      {
+       "celsius": 400,
+       "density": 1.0272144851563625,
+       "crashes": 0
+      },
+      {
+       "celsius": 375,
+       "density": 1.0408193772973222,
+       "crashes": 0
+      },
+      {
+       "celsius": 350,
+       "density": 1.0545154697542516,
+       "crashes": 0
+      },
+      {
+       "celsius": 325,
+       "density": 1.0686498880373299,
+       "crashes": 0
+      },
+      {
+       "celsius": 300,
+       "density": 1.0845831977145182,
+       "crashes": 0
+      },
+      {
+       "celsius": 275,
+       "density": 1.0876559129488388,
+       "crashes": 0
+      },
+      {
+       "celsius": 250,
+       "density": 1.1052271177434767,
+       "crashes": 0
+      },
+      {
+       "celsius": 225,
+       "density": 1.11046062004954,
+       "crashes": 0
+      },
+      {
+       "celsius": 200,
+       "density": 1.11763804820618,
+       "crashes": 0
+      },
+      {
+       "celsius": 175,
+       "density": 1.12528235361945,
+       "crashes": 0
+      },
+      {
+       "celsius": 150,
+       "density": 1.1311304157773425,
+       "crashes": 0
+      },
+      {
+       "celsius": 125,
+       "density": 1.1387193784263936,
+       "crashes": 0
+      },
+      {
+       "celsius": 100,
+       "density": 1.1426782587787907,
+       "crashes": 0
+      },
+      {
+       "celsius": 75,
+       "density": 1.147794175284723,
+       "crashes": 0
+      },
+      {
+       "celsius": 50,
+       "density": 1.1523140061958521,
+       "crashes": 0
+      },
+      {
+       "celsius": 25,
+       "density": 1.1574070459633607,
+       "crashes": 0
+      },
+      {
+       "celsius": 0,
+       "density": 1.161591644823273,
+       "crashes": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tricyclodecane_polycarbonate",
+   "smiles": "*Oc1ccc(C2(c3ccc(OC(*)=O)cc3)CC3CC2C2CCCC32)cc1",
+   "measured_tg_c": 247,
+   "runs": []
+  },
+  {
+   "name": "polyquinoxaline",
+   "smiles": "*c1ccc(-c2cnc3ccc(C(=O)c4ccc5ncc(*)nc5c4)cc3n2)cc1",
+   "measured_tg_c": 318,
+   "runs": []
+  },
+  {
+   "name": "kapton",
+   "smiles": "*Oc1ccc(-n2c(=O)c3cc4c(=O)n(-c5ccc(*)cc5)c(=O)c4cc3c2=O)cc1",
+   "measured_tg_c": 399,
+   "runs": []
+  }
+ ]
+}

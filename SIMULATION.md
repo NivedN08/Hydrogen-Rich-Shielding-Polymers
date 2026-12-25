@@ -2,7 +2,7 @@
 
 The Tg values of the [leads](LEADS.md) come from a model trained on measured polymers. Simulating a polymer atom by atom is a separate check that uses no Tg data at all: heat a block, cool it, and see at what temperature it stops shrinking like a liquid.
 
-> **Status:** stage 1, the known polymers, is running. No Tg has been read yet, for any polymer.
+> **Status:** stage 1, the known polymers, is under way: 2 of 15 runs are finished. There is no pass or fail yet, and no lead has been simulated. See [progress so far](#progress-so-far).
 
 ## What the speed test showed
 
@@ -17,7 +17,7 @@ The Tg values of the [leads](LEADS.md) come from a model trained on measured pol
 
 Version 2.3.0 is used because it was made for the charge model used here, not because it fits these two liquids better.
 
-**The polystyrene block is still too light.** It came out at 1.00 g/cm³ at 25 °C, and the measured value is [1.04–1.065](https://srd.nist.gov/jpcrdreprint/1.555663.pdf). Its density when hot was steady, so the likely cause is cooling: this test cooled it by about 300 °C in 0.35 nanoseconds. The real runs would be about 35 times slower. The first of them will show whether that closes the gap. A density within 2% of the real one [matters for an accurate Tg](https://doi.org/10.1039/D2SM00851C).
+**The polystyrene block is still too light.** It came out at 1.00 g/cm³ at 25 °C, and the measured value is [1.04–1.065](https://srd.nist.gov/jpcrdreprint/1.555663.pdf). Its density when hot was steady, so the likely cause is cooling: this test cooled it by about 300 °C in 0.35 nanoseconds. Slower cooling closed only a little of the gap: the first stage 1 run cooled about 35 times more slowly and reached 1.01. A density within 2% of the real one [matters for an accurate Tg](https://doi.org/10.1039/D2SM00851C).
 
 ## How long the full check would take
 
@@ -56,6 +56,19 @@ A run that shows no glass transition at all also counts as a fail.
 If it passes, the same line will be used to correct the leads. If it fails, the result will be reported here and stage 2 will not be run.
 
 **One limit to keep in mind:** the leads contain 8.0 to 8.6% hydrogen, which is more than any of these five. The public table has no polymer with that much hydrogen and a Tg above 170 °C.
+
+### Progress so far
+
+The first 8 hours finished two runs and part of a third, with no crashes. At that pace, stage 1 needs about 42 more hours.
+
+| Polymer | Simulated Tg, run 1 (°C) | Measured Tg (°C) | Difference (°C) |
+|---|---|---|---|
+| Polystyrene | 256 | 100 | +156 |
+| Bisphenol Z polycarbonate | 260 | 171 | +89 |
+
+These two were read early, only to check that the reading step works on real runs. The rule, the settings and the choice of polymers have not changed since. The numbers are before calibration and come from one run each, so they decide nothing yet.
+
+They are an early warning, though. Readings that are too high were expected, and calibration can correct that. It cannot correct readings that barely differ: these two are 4 °C apart, and the measured values are 71 °C apart. The other three polymers and the repeat runs will show whether that is chance.
 
 ### Reading Tg from a run
 

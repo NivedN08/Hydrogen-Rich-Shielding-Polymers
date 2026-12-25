@@ -182,3 +182,17 @@ def test_page_states_the_rule_in_use():
     for known in SETTINGS["known"]:
         assert f"| {known['tg_c']} |" in page
     assert f"{SETTINGS['largest_error_c']} °C or less" in page
+
+
+def test_page_shows_every_finished_run_so_far():
+    page = (config.ROOT / "SIMULATION.md").read_text()
+    saved = json.loads((config.ROOT / "results" / "simulation_known.json").read_text())
+    assert [p["name"] for p in saved["polymers"]] == [k["name"] for k in SETTINGS["known"]]
+    if "verdict" in saved:
+        return
+    finished = [p for p in saved["polymers"] if p["runs"]]
+    assert f"{sum(len(p['runs']) for p in finished)} of 15 runs are finished" in page
+    for p in finished:
+        for number, run in enumerate(p["runs"], 1):
+            assert cooling.glass_transition([d["celsius"] for d in run["cooling"]], [d["density"] for d in run["cooling"]]) == run["tg_c"]
+            assert f"| {run['tg_c']:.0f} | {p['measured_tg_c']} | {run['tg_c'] - p['measured_tg_c']:+.0f} |" in page
