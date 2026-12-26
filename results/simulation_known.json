@@ -288,19 +288,433 @@
    "name": "tricyclodecane_polycarbonate",
    "smiles": "*Oc1ccc(C2(c3ccc(OC(*)=O)cc3)CC3CC2C2CCCC32)cc1",
    "measured_tg_c": 247,
-   "runs": []
+   "runs": [
+    {
+     "tg_c": 437.0,
+     "cooling": [
+      {
+       "celsius": 625,
+       "density": 0.924460886978245,
+       "crashes": 0
+      },
+      {
+       "celsius": 600,
+       "density": 0.9460540684801513,
+       "crashes": 0
+      },
+      {
+       "celsius": 575,
+       "density": 0.9560717390976556,
+       "crashes": 0
+      },
+      {
+       "celsius": 550,
+       "density": 0.9753326777409245,
+       "crashes": 0
+      },
+      {
+       "celsius": 525,
+       "density": 0.9836398616132337,
+       "crashes": 0
+      },
+      {
+       "celsius": 500,
+       "density": 0.9998129872195353,
+       "crashes": 0
+      },
+      {
+       "celsius": 475,
+       "density": 1.0173837925927474,
+       "crashes": 0
+      },
+      {
+       "celsius": 450,
+       "density": 1.0305388999549272,
+       "crashes": 0
+      },
+      {
+       "celsius": 425,
+       "density": 1.0438303809671865,
+       "crashes": 0
+      },
+      {
+       "celsius": 400,
+       "density": 1.0516076832092112,
+       "crashes": 0
+      },
+      {
+       "celsius": 375,
+       "density": 1.0588519810618888,
+       "crashes": 0
+      },
+      {
+       "celsius": 350,
+       "density": 1.0708242388757152,
+       "crashes": 0
+      },
+      {
+       "celsius": 325,
+       "density": 1.0778624815486897,
+       "crashes": 0
+      },
+      {
+       "celsius": 300,
+       "density": 1.085725513029133,
+       "crashes": 0
+      },
+      {
+       "celsius": 275,
+       "density": 1.0907089782463488,
+       "crashes": 0
+      },
+      {
+       "celsius": 250,
+       "density": 1.0985040897628089,
+       "crashes": 0
+      },
+      {
+       "celsius": 225,
+       "density": 1.1044937837688893,
+       "crashes": 0
+      },
+      {
+       "celsius": 200,
+       "density": 1.113568556649943,
+       "crashes": 0
+      },
+      {
+       "celsius": 175,
+       "density": 1.1187455338619843,
+       "crashes": 0
+      },
+      {
+       "celsius": 150,
+       "density": 1.1242189554333297,
+       "crashes": 0
+      },
+      {
+       "celsius": 125,
+       "density": 1.1305578175399982,
+       "crashes": 0
+      },
+      {
+       "celsius": 100,
+       "density": 1.134991618044549,
+       "crashes": 0
+      },
+      {
+       "celsius": 75,
+       "density": 1.13995463139306,
+       "crashes": 0
+      },
+      {
+       "celsius": 50,
+       "density": 1.1463352332412213,
+       "crashes": 0
+      },
+      {
+       "celsius": 25,
+       "density": 1.1515171109280726,
+       "crashes": 0
+      },
+      {
+       "celsius": 0,
+       "density": 1.1557495599018983,
+       "crashes": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "polyquinoxaline",
    "smiles": "*c1ccc(-c2cnc3ccc(C(=O)c4ccc5ncc(*)nc5c4)cc3n2)cc1",
    "measured_tg_c": 318,
-   "runs": []
+   "runs": [
+    {
+     "tg_c": 341.0,
+     "cooling": [
+      {
+       "celsius": 625,
+       "density": 1.0773286671462001,
+       "crashes": 0
+      },
+      {
+       "celsius": 600,
+       "density": 1.0947524562274789,
+       "crashes": 0
+      },
+      {
+       "celsius": 575,
+       "density": 1.1091872734788553,
+       "crashes": 0
+      },
+      {
+       "celsius": 550,
+       "density": 1.1170672141928188,
+       "crashes": 0
+      },
+      {
+       "celsius": 525,
+       "density": 1.1151645270625972,
+       "crashes": 0
+      },
+      {
+       "celsius": 500,
+       "density": 1.118619246804862,
+       "crashes": 0
+      },
+      {
+       "celsius": 475,
+       "density": 1.1242253041432506,
+       "crashes": 0
+      },
+      {
+       "celsius": 450,
+       "density": 1.1292456889776832,
+       "crashes": 0
+      },
+      {
+       "celsius": 425,
+       "density": 1.1409495895592876,
+       "crashes": 0
+      },
+      {
+       "celsius": 400,
+       "density": 1.1501221532129984,
+       "crashes": 0
+      },
+      {
+       "celsius": 375,
+       "density": 1.1551923538969922,
+       "crashes": 0
+      },
+      {
+       "celsius": 350,
+       "density": 1.1640165024991025,
+       "crashes": 0
+      },
+      {
+       "celsius": 325,
+       "density": 1.168053652946943,
+       "crashes": 0
+      },
+      {
+       "celsius": 300,
+       "density": 1.1731460280580595,
+       "crashes": 0
+      },
+      {
+       "celsius": 275,
+       "density": 1.1775101007783002,
+       "crashes": 0
+      },
+      {
+       "celsius": 250,
+       "density": 1.1826834801971846,
+       "crashes": 0
+      },
+      {
+       "celsius": 225,
+       "density": 1.1881356198588233,
+       "crashes": 0
+      },
+      {
+       "celsius": 200,
+       "density": 1.191824350475778,
+       "crashes": 0
+      },
+      {
+       "celsius": 175,
+       "density": 1.195300578083057,
+       "crashes": 0
+      },
+      {
+       "celsius": 150,
+       "density": 1.2004243866326327,
+       "crashes": 0
+      },
+      {
+       "celsius": 125,
+       "density": 1.2033884213457273,
+       "crashes": 0
+      },
+      {
+       "celsius": 100,
+       "density": 1.2068915352099188,
+       "crashes": 0
+      },
+      {
+       "celsius": 75,
+       "density": 1.2119016579368553,
+       "crashes": 0
+      },
+      {
+       "celsius": 50,
+       "density": 1.2161249896346276,
+       "crashes": 0
+      },
+      {
+       "celsius": 25,
+       "density": 1.2198641781799588,
+       "crashes": 0
+      },
+      {
+       "celsius": 0,
+       "density": 1.2235228541836358,
+       "crashes": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "kapton",
    "smiles": "*Oc1ccc(-n2c(=O)c3cc4c(=O)n(-c5ccc(*)cc5)c(=O)c4cc3c2=O)cc1",
    "measured_tg_c": 399,
-   "runs": []
+   "runs": [
+    {
+     "tg_c": 497.0,
+     "cooling": [
+      {
+       "celsius": 625,
+       "density": 1.162225491595929,
+       "crashes": 0
+      },
+      {
+       "celsius": 600,
+       "density": 1.1651761714205242,
+       "crashes": 0
+      },
+      {
+       "celsius": 575,
+       "density": 1.184096177067216,
+       "crashes": 0
+      },
+      {
+       "celsius": 550,
+       "density": 1.1971474265880861,
+       "crashes": 0
+      },
+      {
+       "celsius": 525,
+       "density": 1.204025693170473,
+       "crashes": 0
+      },
+      {
+       "celsius": 500,
+       "density": 1.220257206244384,
+       "crashes": 0
+      },
+      {
+       "celsius": 475,
+       "density": 1.2225879035698812,
+       "crashes": 0
+      },
+      {
+       "celsius": 450,
+       "density": 1.2315787193846321,
+       "crashes": 0
+      },
+      {
+       "celsius": 425,
+       "density": 1.2384955244832085,
+       "crashes": 0
+      },
+      {
+       "celsius": 400,
+       "density": 1.246893586171491,
+       "crashes": 0
+      },
+      {
+       "celsius": 375,
+       "density": 1.2535850211386927,
+       "crashes": 0
+      },
+      {
+       "celsius": 350,
+       "density": 1.2548687451745446,
+       "crashes": 0
+      },
+      {
+       "celsius": 325,
+       "density": 1.263743219135713,
+       "crashes": 0
+      },
+      {
+       "celsius": 300,
+       "density": 1.2647789514560346,
+       "crashes": 0
+      },
+      {
+       "celsius": 275,
+       "density": 1.2712679594566898,
+       "crashes": 0
+      },
+      {
+       "celsius": 250,
+       "density": 1.2746715762699214,
+       "crashes": 0
+      },
+      {
+       "celsius": 225,
+       "density": 1.2849683623424157,
+       "crashes": 0
+      },
+      {
+       "celsius": 200,
+       "density": 1.29433149936043,
+       "crashes": 0
+      },
+      {
+       "celsius": 175,
+       "density": 1.297020738614768,
+       "crashes": 0
+      },
+      {
+       "celsius": 150,
+       "density": 1.3027290446197943,
+       "crashes": 0
+      },
+      {
+       "celsius": 125,
+       "density": 1.3094065607493752,
+       "crashes": 0
+      },
+      {
+       "celsius": 100,
+       "density": 1.3139364530827724,
+       "crashes": 0
+      },
+      {
+       "celsius": 75,
+       "density": 1.317761928962546,
+       "crashes": 0
+      },
+      {
+       "celsius": 50,
+       "density": 1.3214812303596504,
+       "crashes": 0
+      },
+      {
+       "celsius": 25,
+       "density": 1.3253689496899428,
+       "crashes": 0
+      },
+      {
+       "celsius": 0,
+       "density": 1.3292692201642944,
+       "crashes": 0
+      }
+     ]
+    }
+   ]
   }
- ]
+ ],
+ "chance_of_passing": {
+  "20": 0.0,
+  "40": 0.005,
+  "60": 0.01375,
+  "80": 0.0195
+ }
 }

@@ -148,6 +148,17 @@ def test_pass_mark(simulated, passed):
     assert cooling.verdict(measured, simulated, SETTINGS["largest_error_c"])["passed"] is passed
 
 
+def test_chance_of_passing_follows_the_readings():
+    def rows(readings):
+        return [{"measured_tg_c": k["tg_c"], "runs": [{"tg_c": r}]} for k, r in zip(SETTINGS["known"], readings)]
+    good, bad = rows([150, 220, 300, 370, 450]), rows([150, 370, 300, 220, 450])
+    assert cooling.chance_of_passing(SETTINGS, good, 5, 300) == 1 and cooling.chance_of_passing(SETTINGS, bad, 5, 300) == 0
+    assert 0 < cooling.chance_of_passing(SETTINGS, good, 60, 300) < 1
+    for row in bad:                                                     # nothing left to run: only the verdict counts
+        row["runs"] *= SETTINGS["runs"]
+    assert cooling.chance_of_passing(SETTINGS, bad, 1e-9, 10) == 0
+
+
 def test_report_needs_every_run_and_a_bend_in_each(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "local_dir", lambda: tmp_path)
     rng = np.random.default_rng(0)
@@ -193,6 +204,12 @@ def test_page_shows_every_finished_run_so_far():
     finished = [p for p in saved["polymers"] if p["runs"]]
     assert f"{sum(len(p['runs']) for p in finished)} of 15 runs are finished" in page
     for p in finished:
-        for number, run in enumerate(p["runs"], 1):
+        for run in p["runs"]:
             assert cooling.glass_transition([d["celsius"] for d in run["cooling"]], [d["density"] for d in run["cooling"]]) == run["tg_c"]
-            assert f"| {run['tg_c']:.0f} | {p['measured_tg_c']} | {run['tg_c'] - p['measured_tg_c']:+.0f} |" in page
+        readings = [run["tg_c"] for run in p["runs"]]
+        assert f"| {p['measured_tg_c']} | {', '.join(f'{r:.0f}' for r in readings)} | {np.mean(readings) - p['measured_tg_c']:+.0f} |" in page
+    for spread in ("40", "80"):
+        assert f"{100 * saved['chance_of_passing'][spread]:.1f}% if they differ by {spread} °C" in page
+    now = cooling.verdict([p["measured_tg_c"] for p in finished], [np.mean([r["tg_c"] for r in p["runs"]]) for p in finished],
+                          SETTINGS["largest_error_c"])
+    assert not now["right_order"] and f"the average error after calibration is {now['average_error_c']:.0f} °C" in page

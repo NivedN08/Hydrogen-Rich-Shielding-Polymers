@@ -145,6 +145,23 @@ def verdict(measured, simulated, largest_error):
             "passed": ordered and error <= largest_error}
 
 
+def chance_of_passing(settings, polymers, spread, draws=4000):
+    """How often stage 1 would still pass if repeat runs of one polymer differ by `spread` degrees (one standard deviation).
+
+    The readings so far are kept and the missing ones are drawn at random around them. This is a forecast to help
+    decide whether to go on. It is not part of the pass mark.
+    """
+    rng = np.random.default_rng(0)
+    averages = np.empty((draws, len(polymers)))
+    for i, row in enumerate(polymers):
+        seen = np.array([x["tg_c"] for x in row["runs"]], float)
+        missing = settings["runs"] - len(seen)
+        true = seen.mean() + rng.normal(0, spread / np.sqrt(len(seen)), draws)
+        averages[:, i] = (seen.sum() + (true[:, None] + rng.normal(0, spread, (draws, missing))).sum(1)) / settings["runs"]
+    measured = [row["measured_tg_c"] for row in polymers]
+    return float(np.mean([verdict(measured, a, settings["largest_error_c"])["passed"] for a in averages]))
+
+
 def report(settings):
     rows, points = [], temperatures(settings)
     for known in settings["known"]:
@@ -157,6 +174,8 @@ def report(settings):
         rows.append({"name": known["name"], "smiles": known["smiles"], "measured_tg_c": known["tg_c"], "runs": runs})
     outcome = {"polymers": rows}
     if any(len(r["runs"]) < settings["runs"] for r in rows):
+        if all(r["runs"] and all(x["tg_c"] is not None for x in r["runs"]) for r in rows):
+            outcome["chance_of_passing"] = {str(s): chance_of_passing(settings, rows, s) for s in (20, 40, 60, 80)}
         return outcome
     if any(x["tg_c"] is None for r in rows for x in r["runs"]):
         outcome["verdict"] = {"passed": False, "reason": "a run showed no glass transition"}
@@ -178,4 +197,4 @@ if __name__ == "__main__":
         (config.ROOT / "results" / "simulation_known.json").write_text(json.dumps(outcome, indent=1) + "\n")
         for row in outcome["polymers"]:
             print(row["name"], "measured", row["measured_tg_c"], "simulated", [x["tg_c"] for x in row["runs"]])
-        print(outcome.get("verdict", "not every run is finished"))
+        print(outcome.get("verdict", "not every run is finished"), outcome.get("chance_of_passing", ""))

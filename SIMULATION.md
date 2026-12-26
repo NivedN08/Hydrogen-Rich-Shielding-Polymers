@@ -2,7 +2,7 @@
 
 The Tg values of the [leads](LEADS.md) come from a model trained on measured polymers. Simulating a polymer atom by atom is a separate check that uses no Tg data at all: heat a block, cool it, and see at what temperature it stops shrinking like a liquid.
 
-> **Status:** stage 1, the known polymers, is under way: 2 of 15 runs are finished. There is no pass or fail yet, and no lead has been simulated. See [progress so far](#progress-so-far).
+> **Status:** stage 1, the known polymers, is under way: 5 of 15 runs are finished, one for each polymer. A pass now looks very unlikely, but the rule needs all 15 runs. No lead has been simulated. See [progress so far](#progress-so-far).
 
 ## What the speed test showed
 
@@ -59,16 +59,24 @@ If it passes, the same line will be used to correct the leads. If it fails, the 
 
 ### Progress so far
 
-The first 8 hours finished two runs and part of a third, with no crashes. At that pace, stage 1 needs about 42 more hours.
+Every polymer has finished its first run, with no crashes. At this pace, the other 10 runs need about 33 more hours.
 
-| Polymer | Simulated Tg, run 1 (°C) | Measured Tg (°C) | Difference (°C) |
+| Polymer | Measured Tg (°C) | Simulated Tg, each run (°C) | Average difference (°C) |
 |---|---|---|---|
-| Polystyrene | 256 | 100 | +156 |
-| Bisphenol Z polycarbonate | 260 | 171 | +89 |
+| Polystyrene | 100 | 256 | +156 |
+| Bisphenol Z polycarbonate | 171 | 260 | +89 |
+| Tricyclodecane polycarbonate | 247 | 437 | +190 |
+| A polyquinoxaline | 318 | 341 | +23 |
+| Kapton-type polyimide | 399 | 497 | +98 |
 
-These two were read early, only to check that the reading step works on real runs. The rule, the settings and the choice of polymers have not changed since. The numbers are before calibration and come from one run each, so they decide nothing yet.
+These are early readings, before calibration. The rule, the settings and the choice of polymers have not changed since the first run.
 
-They are an early warning, though. Readings that are too high were expected, and calibration can correct that. It cannot correct readings that barely differ: these two are 4 °C apart, and the measured values are 71 °C apart. The other three polymers and the repeat runs will show whether that is chance.
+**So far, both parts of the pass mark are missed.**
+
+- **Order:** tricyclodecane polycarbonate came out 96 °C above the polyquinoxaline. It should be 71 °C below.
+- **Error:** the average error after calibration is 80 °C, and the limit is 38 °C. Readings that are all too high by a similar amount can be corrected. These are too high by anything from 23 to 190 °C.
+
+**Repeat runs are unlikely to change that.** If the readings so far are typical, the chance of still passing is 0.5% if they differ by 40 °C from run to run, and 1.9% if they differ by 80 °C. The second runs will show how much they really differ. This forecast is not part of the pass mark.
 
 ### Reading Tg from a run
 
